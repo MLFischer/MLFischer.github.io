@@ -19,7 +19,7 @@ The next step belongs to us humans again: understanding the proof, simplifying i
 
 What is our task in climate research when we work with data and code? Do we prove things with code? Do we consider our code checked because we understand every single step, while still building in errors and false assumptions along the way? Or because it has been tested and returns the expected results on synthetic data? But if code does exactly what we expect, does it confirm anything more than our own expectation?
 
-Modelling has two terms for this question. Verification checks whether we are solving the equations right. Validation asks whether we are solving the right equations. In mathematics, both can largely be secured: for the Riemann proof, for example, it was checked separately whether the formalised statement really is the intended one. For models of natural systems, there is no such certainty. As early as 1994, Naomi Oreskes and colleagues argued that such models can never be definitively verified or validated, only confirmed, and even that only in part.
+Modelling has two terms for this question. Verification checks whether we are solving the equations right. Validation asks whether we are solving the right equations. In mathematics, both can largely be secured: for the Riemann proof, for example, it was checked separately whether the formalised statement really is the intended one. For models of natural systems, there is no such certainty.
 
 There are surely brilliant, highly complex methods that overlay as many climate datasets as possible and explain why this or that happens at a particular place: why, for instance, we suddenly find more or less potassium in the sediments of Chew Bahir in southern Ethiopia, where it is a measure of how dry it was. But hardly anyone will use such methods if their complexity yields answers that can be neither condensed nor communicated.
 
@@ -44,10 +44,3 @@ For teaching, this means that the handwriting of programming still has to be lea
 Anyone working in the geosciences still does not need detailed knowledge of functional or object-oriented programming. But knowing that these concepts exist remains important. What matters more is understanding how the closed logic of an analysis can be checked. Here we geoscientists should keep drawing on methods from computer science and mathematics, rather than trusting that an AI agent’s audit will work as well as it possibly can.
 
 We should expand and generalise our skills with synthetic, simplified experiments and systematic code checks. And we should seize the opportunity to carve out a scientific niche of our own: the verification, interpretation and distillation of complex analyses. Perhaps that is the neocartography of our time: not showing everything, but showing what matters.
-
-## Sources {.sources}
-
-- [Quanta Magazine: Update on Alpöge’s proof of the Riemann hypothesis](https://www.quantamagazine.org/update/169054/)
-- [Lean FRO and Mathlib Initiative: Lean verification of the Riemann Hypothesis (21 November 2026)](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
-- [Science News: Math’s holy grail, the Riemann hypothesis, appears solved with AI’s help](https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai)
-- Oreskes, N., Shrader-Frechette, K. and Belitz, K. (1994): Verification, validation, and confirmation of numerical models in the Earth sciences. *Science* 263, 641–646. [doi:10.1126/science.263.5147.641](https://doi.org/10.1126/science.263.5147.641)

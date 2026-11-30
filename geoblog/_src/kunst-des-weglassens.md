@@ -19,7 +19,7 @@ Der nächste Schritt gehört wieder uns Menschen: den Beweis zu verstehen, zu ve
 
 Welche Aufgabe haben wir in der Klimaforschung, wenn wir mit Daten und Code arbeiten? Beweisen wir mit Code? Gilt unser Code als geprüft, weil wir jeden einzelnen Schritt verstehen und dabei trotzdem Fehler und falsche Annahmen einbauen können? Oder weil er getestet ist und mit synthetischen Daten die erwarteten Ergebnisse liefert? Wenn ein Code aber genau das tut, was wir erwarten: Bestätigt er dann mehr als unsere eigene Erwartung?
 
-Die Modellierung kennt für diese Frage zwei Begriffe. Verifikation prüft, ob wir die Gleichungen richtig lösen. Validierung fragt, ob wir die richtigen Gleichungen lösen. In der Mathematik lässt sich beides weitgehend absichern: Beim Riemann-Beweis wurde zum Beispiel extra geprüft, ob die formalisierte Aussage wirklich die gemeinte ist. Für Modelle natürlicher Systeme gibt es diese Gewissheit nicht. Naomi Oreskes und Kollegen haben schon 1994 argumentiert, dass sie sich nie endgültig verifizieren oder validieren, sondern nur bestätigen lassen, und auch das nur teilweise.
+Die Modellierung kennt für diese Frage zwei Begriffe. Verifikation prüft, ob wir die Gleichungen richtig lösen. Validierung fragt, ob wir die richtigen Gleichungen lösen. In der Mathematik lässt sich beides weitgehend absichern: Beim Riemann-Beweis wurde zum Beispiel extra geprüft, ob die formalisierte Aussage wirklich die gemeinte ist. Für Modelle natürlicher Systeme gibt es diese Gewissheit nicht.
 
 Es gibt sicher großartige, hochkomplexe Verfahren, die möglichst viele Klimadaten miteinander verschneiden und erklären, warum an einem bestimmten Ort dies oder jenes geschieht: warum wir etwa in den Sedimenten von Chew Bahir in Südäthiopien plötzlich mehr oder weniger Kalium finden, dort ein Maß dafür, wie trocken es war. Aber kaum jemand wird solche Verfahren nutzen, wenn ihre Komplexität zwar Antworten liefert, diese sich aber weder verdichten noch vermitteln lassen.
 
@@ -44,10 +44,3 @@ Für die Lehre heißt das: Die Handschrift des Programmierens muss weiter gelern
 Wer Geowissenschaften betreibt, braucht dabei nach wie vor kein Detailwissen über funktionale oder objektorientierte Programmierung. Zu wissen, dass es diese Konzepte gibt, bleibt aber wichtig. Wichtiger wird, zu verstehen, wie sich die geschlossene Logik einer Analyse überprüfen lässt. Hier sollten wir Geowissenschaftler uns bei Informatik und Mathematik stets Methoden heranholen, statt darauf zu vertrauen, dass das Audit eines KI-Agenten schon bestmöglich funktioniert.
 
 Wir sollten den Umgang mit synthetischen, vereinfachten Experimenten und systematischen Code-Kontrollen ausbauen und verallgemeinern. Und wir sollten die Chance nutzen, uns eine eigene wissenschaftliche Nische zu schaffen: Verifikation, Interpretation und Destillation komplexer Analysen. Vielleicht ist das die Neokartographie unserer Zeit: nicht alles zeigen, sondern das Richtige.
-
-## Quellen {.sources}
-
-- [Quanta Magazine: Update zu Alpöges Beweis der Riemannschen Vermutung](https://www.quantamagazine.org/update/169054/)
-- [Lean FRO und Mathlib Initiative: Lean verification of the Riemann Hypothesis (21. November 2026)](https://leanprover-community.github.io/blog/posts/riemann-hypothesis/)
-- [Science News: Math’s holy grail, the Riemann hypothesis, appears solved with AI’s help](https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai)
-- Oreskes, N., Shrader-Frechette, K. und Belitz, K. (1994): Verification, Validation, and Confirmation of Numerical Models in the Earth Sciences. *Science* 263, 641–646. [doi:10.1126/science.263.5147.641](https://doi.org/10.1126/science.263.5147.641)
