@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Die Kunst des Weglassens · GeoBlog · Markus Fischer</title>
+<meta name="description" content="Ein Beweis, den eine Maschine prüft, muss nicht schön sein, um zu stimmen. Was heißt das für eine datengetriebene Geowissenschaft, deren Analysen bald niemand mehr ganz überblickt? Ein paar Gedanken zu Verifikation, Interpretation und der Kunst des Weglassens.">
+<link rel="canonical" href="https://mlfischer.github.io/geoblog/kunst-des-weglassens/">
+<link rel="alternate" hreflang="de" href="https://mlfischer.github.io/geoblog/kunst-des-weglassens/">
+<link rel="alternate" hreflang="en" href="https://mlfischer.github.io/geoblog/art-of-omission/">
+<link rel="alternate" type="application/atom+xml" title="GeoBlog · Markus Fischer" href="/geoblog/feed.xml">
+<meta name="theme-color" content="#e8eef0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111523" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<meta name="author" content="Markus Fischer">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Markus Fischer">
+<meta property="og:title" content="Die Kunst des Weglassens">
+<meta property="og:description" content="Ein Beweis, den eine Maschine prüft, muss nicht schön sein, um zu stimmen. Was heißt das für eine datengetriebene Geowissenschaft, deren Analysen bald niemand mehr ganz überblickt? Ein paar Gedanken zu Verifikation, Interpretation und der Kunst des Weglassens.">
+<meta property="og:url" content="https://mlfischer.github.io/geoblog/kunst-des-weglassens/">
+<meta property="og:image" content="https://mlfischer.github.io/assets/og-card-v2.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="de_DE">
+<meta property="article:published_time" content="2026-11-30">
+<meta property="article:author" content="Markus Fischer">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Die Kunst des Weglassens", "description": "Ein Beweis, den eine Maschine prüft, muss nicht schön sein, um zu stimmen. Was heißt das für eine datengetriebene Geowissenschaft, deren Analysen bald niemand mehr ganz überblickt? Ein paar Gedanken zu Verifikation, Interpretation und der Kunst des Weglassens.", "datePublished": "2026-11-30", "inLanguage": "de", "mainEntityOfPage": "https://mlfischer.github.io/geoblog/kunst-des-weglassens/", "url": "https://mlfischer.github.io/geoblog/kunst-des-weglassens/", "author": {"@type": "Person", "name": "Markus Fischer", "url": "https://mlfischer.github.io/"}, "isPartOf": {"@type": "Blog", "name": "GeoBlog", "url": "https://mlfischer.github.io/#geoblog"}}</script>
+<style>
+  /* Kelani · GeoBlog post (same tokens, type and grid as mlfischer.github.io) */
+  @font-face{font-family:"Inter";font-style:normal;font-weight:400 600;font-display:swap;src:url("/assets/fonts/inter-var.woff2") format("woff2")}
+  @font-face{font-family:"Inter";font-style:italic;font-weight:400 600;font-display:swap;src:url("/assets/fonts/inter-italic-var.woff2") format("woff2")}
+  :root{
+    color-scheme:light dark;
+    --fr-cloud:#e4d5b0;--fr-mist:#c2bcb0;--fr-shade:#4b3516;--fr-olive:#715c23;--fr-umber:#2d1a0e;
+    --fr-moss:#a18b3a;--fr-khaki:#9a8e75;--fr-sage:#6a675b;--fr-slate:#464549;--fr-rust:#863b1b;
+    --bg:#fbf4ef;--surface:#fffbf8;--soft:#f4ece6;--line:#e7ddd5;--line-2:#d6c9bf;
+    --ink:#2e241e;--ink-2:#5c534c;--ink-3:#675e57;--accent:#33407a;--accent-2:#24306a;--sun:#c0613b;
+    --sky-0:#e8eef0;--sky-1:#f1eef4;--sky-2:#f9e3d7;--water-0:#f1dcd5;--water-1:#f7f0ee;
+    --m1:#464549;--m2:#6a675b;--m3:#9a8e75;--m4:#a18b3a;--m5:#c0613b;--m-line:#2e241e;
+    --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    --fs-micro:.8125rem;--fs-small:.9375rem;--fs-body:clamp(1rem,.97rem + .15vw,1.0625rem);
+    --fs-lead:clamp(1.125rem,1.04rem + .45vw,1.3125rem);--fs-head:clamp(1.375rem,1.27rem + .5vw,1.625rem);
+    --fs-title:clamp(2.125rem,1.55rem + 2.4vw,2.875rem);
+    --page:1240px;--pad:clamp(20px,4.4vw,56px);--gap:clamp(20px,3vw,40px);--head-h:68px;--r:4px;--ease:cubic-bezier(.2,.7,.2,1);
+  }
+  @media (prefers-color-scheme:dark){:root{
+    --bg:#171b29;--surface:#1e2233;--soft:#20253a;--line:#2d3245;--line-2:#3c4257;
+    --ink:#efe8df;--ink-2:#c4bfcb;--ink-3:#a7a2b0;--accent:#f3bb93;--accent-2:#f8d0b2;--sun:#ec9577;
+    --sky-0:#111523;--sky-1:#1c1b2f;--sky-2:#3c2733;--water-0:#2a1b25;--water-1:#1b1c2c;
+    --m1:#7d7a86;--m2:#8f8a7c;--m3:#9a8e75;--m4:#c3b063;--m5:#ec9577;--m-line:#efe8df;
+  }}
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--head-h) + 20px)}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs-body);line-height:1.65;font-optical-sizing:auto;
+       letter-spacing:-.011em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  img,svg{display:block;max-width:100%;height:auto}
+  p{margin:0 0 1em;text-wrap:pretty}
+  h1,h2,h3{margin:0;font-weight:500;text-wrap:balance}
+  b,strong{font-weight:600}
+  a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em;
+    text-decoration-color:color-mix(in srgb,currentColor 32%,transparent);transition:color .15s,text-decoration-color .15s}
+  a:hover{text-decoration-color:currentColor}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+  ::selection{background:color-mix(in srgb,var(--sun) 24%,var(--bg))}
+  .wrap{width:100%;max-width:var(--page);margin-inline:auto;padding-inline:var(--pad)}
+  .skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:var(--r);font-size:var(--fs-small);text-decoration:none}
+  .skip:focus{top:12px}
+
+  /* header */
+  .site-head{position:sticky;top:0;z-index:40;height:var(--head-h);transition:background-color .3s var(--ease),box-shadow .3s var(--ease)}
+  .site-head.is-stuck{background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:saturate(160%) blur(16px);backdrop-filter:saturate(160%) blur(16px);box-shadow:0 1px 0 var(--line)}
+  .head{display:flex;align-items:center;gap:clamp(18px,2.4vw,36px);height:100%}
+  .brand{display:inline-flex;align-items:center;gap:12px;margin-right:auto;color:var(--ink);text-decoration:none}
+  .brand .mark{width:48px;height:33px;flex:none}
+  .brand-name{font-size:1.0625rem;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+  .mark .s1{fill:var(--m1)}.mark .s2{fill:var(--m2)}.mark .s3{fill:var(--m3)}.mark .s4{fill:var(--m4)}.mark .s5{fill:var(--m5)}.mark .hz{fill:var(--m-line)}
+  .nav{display:flex;align-items:center;gap:clamp(14px,1.75vw,26px)}
+  .nav a{position:relative;color:var(--ink-2);text-decoration:none;font-size:var(--fs-small);padding:8px 0;white-space:nowrap}
+  .nav a:hover,.nav a[aria-current="page"]{color:var(--ink)}
+  .nav a::after{content:"";position:absolute;left:50%;bottom:-3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--sun);opacity:0}
+  .nav a[aria-current="page"]::after{opacity:1}
+  .back{display:none;font-size:var(--fs-small);font-weight:500;color:var(--ink);text-decoration:none;border:1px solid var(--line-2);border-radius:999px;padding:7px 15px}
+  @media (max-width:1060px){.nav{display:none}.back{display:inline-flex}}
+  @media (max-width:600px){.brand .mark{width:42px;height:29px}}
+
+  /* page head on the horizon */
+  .sky{margin-top:calc(-1 * var(--head-h));padding:calc(var(--head-h) + clamp(44px,7vh,88px)) 0 clamp(48px,7vh,84px);
+       background:linear-gradient(180deg,var(--sky-0) 0%,var(--sky-1) 56%,var(--sky-2) 100%)}
+  .water{padding-bottom:clamp(72px,11vh,136px);
+         background:linear-gradient(180deg,var(--water-0) 0,var(--water-1) 170px,color-mix(in oklab,var(--water-1) 38%,var(--bg)) 400px,var(--bg) 620px) no-repeat}
+  .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;font-size:var(--fs-small);color:var(--ink-3);margin:0 0 20px}
+  .crumbs a{color:var(--ink-2);text-decoration:none}
+  .crumbs a:hover{color:var(--ink)}
+  .crumbs .other{margin-left:auto;color:var(--accent)}
+  .draft{display:inline-block;font-size:var(--fs-micro);line-height:1.4;font-weight:500;color:var(--ink);border:1px solid var(--sun);border-radius:999px;padding:1px 9px}
+  h1.title{font-size:var(--fs-title);line-height:1.08;letter-spacing:-.026em;font-weight:400;max-width:17em}
+  .title-sub{display:block;color:var(--ink-2)}
+  .vh{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .lead{font-size:var(--fs-lead);line-height:1.5;letter-spacing:-.016em;color:var(--ink-2);max-width:33em;margin:clamp(18px,2.6vh,28px) 0 0}
+  .byline{font-size:var(--fs-small);color:var(--ink-3);margin:22px 0 0}
+  .byline b{color:var(--ink);font-weight:500}
+
+  /* post: contents | text */
+  .post-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);column-gap:var(--gap);padding-top:clamp(40px,6vh,64px)}
+  .toc{position:sticky;top:calc(var(--head-h) + 24px);align-self:start;display:flex;flex-direction:column;gap:2px;font-size:var(--fs-small)}
+  .toc>span{display:flex;align-items:baseline;gap:10px;font-weight:500;color:var(--ink);margin-bottom:10px}
+  .toc>span::before{content:"";width:6px;height:6px;border-radius:1.5px;background:var(--sun);flex:none;transform:translateY(-1px)}
+  .toc a{color:var(--ink-2);text-decoration:none;padding:4px 0 4px 16px;border-left:1px solid var(--line);margin-left:2px}
+  .toc a:hover{color:var(--ink);border-left-color:var(--ink-3)}
+  .toc a.is-here{color:var(--ink);border-left-color:var(--sun)}
+  .post{min-width:0;max-width:38em}
+  .post>*:first-child{margin-top:0}
+  .post p{margin:0 0 1.05em}
+  .post h2{font-size:var(--fs-lead);line-height:1.3;letter-spacing:-.018em;margin:2.1em 0 .7em;hyphens:manual}
+  .post ul,.post ol{padding-left:1.25em;margin:0 0 1em}
+  .post li{margin:0 0 8px}
+  .post li::marker{color:var(--ink-3)}
+  .post blockquote{margin:1.4em 0;padding:2px 0 2px 20px;border-left:2px solid var(--sun);color:var(--ink-2)}
+  .post blockquote p:last-child{margin-bottom:0}
+  .post hr{border:0;border-top:1px solid var(--line);margin:2.2em 0}
+  .post h2.sources{font-size:var(--fs-small);font-weight:500;margin-top:3em;padding-top:22px;border-top:1px solid var(--line);color:var(--ink)}
+  .post h2.sources+ul,.post h2.sources+ol{font-size:var(--fs-small);line-height:1.55;color:var(--ink-2);hyphens:manual}
+  .post .footnote{font-size:var(--fs-small);line-height:1.55;color:var(--ink-2);margin-top:3em;padding-top:22px;border-top:1px solid var(--line)}
+  .post .footnote hr{display:none}
+  .post-end{margin-top:clamp(40px,6vh,60px);padding-top:24px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px 28px;font-size:var(--fs-small);color:var(--ink-2)}
+  .post-end p{margin:0}
+  .go{display:inline-flex;align-items:baseline;gap:.35em;font-weight:500;text-decoration:none;color:var(--accent)}
+  .go .arr{display:inline-block;transition:transform .25s var(--ease)}
+  .go:hover .arr{transform:translateX(3px)}
+  @media (max-width:600px){.post p,.lead{hyphens:auto;-webkit-hyphens:auto}}
+  @media (max-width:860px){
+    .post-grid{grid-template-columns:minmax(0,1fr);row-gap:26px}
+    .toc{position:static;flex-direction:row;flex-wrap:wrap;gap:4px 16px}
+    .toc>span{width:100%;margin-bottom:2px}
+    .toc a{border-left:0;padding:2px 0;margin:0}
+    .toc a.is-here{color:var(--ink-2)}
+  }
+
+  /* footer */
+  .band{display:flex;height:4px}.band span{display:block;height:100%}
+  .foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding:28px 0 44px;font-size:var(--fs-micro);line-height:1.55;color:var(--ink-3)}
+  .foot-base p{margin:0}
+  .foot-base a{color:var(--ink-2);text-decoration:none}
+  .foot-base a:hover{color:var(--ink)}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+  @media print{.site-head,.band,.toc,.post-end{display:none}.sky,.water{background:none;margin:0;padding:16px 0}.post-grid{display:block}}
+</style>
+<!-- GoatCounter: privacy-friendly visitor stats (dashboard: mlfischer.goatcounter.com) -->
+<script data-goatcounter="https://mlfischer.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</head>
+<body>
+<a class="skip" href="#text">Zum Text</a>
+
+<header class="site-head">
+  <div class="wrap head">
+    <a class="brand" href="/" aria-label="Markus Fischer — home"><svg class="mark" viewBox="0 18.35 120 82.05" aria-hidden="true" focusable="false"><clipPath id="hz-b"><rect width="120" height="96"/></clipPath><g clip-path="url(#hz-b)"><rect class="s s1" x="10" y="86" width="12" height="12"/><rect class="s s2" x="26.5" y="68.5" width="15" height="15" rx="1.88"/><rect class="s s3" x="45.62" y="51.62" width="18.75" height="18.75" rx="4.69"/><rect class="s s4" x="66.28" y="35.28" width="23.44" height="23.44" rx="8.79"/><rect class="s s5" x="87.35" y="19.35" width="29.3" height="29.3" rx="14.65"/></g><rect class="hz" y="96" width="120" height="3.4" rx="1.7"/></svg><span class="brand-name" aria-hidden="true">Markus Fischer</span></a>
+    <nav class="nav" aria-label="Hauptnavigation">
+      <a href="/#ueber">Über</a><a href="/#publikationen">Forschung</a><a href="/#expertise">Expertise</a><a href="/#geonews">GeoNews</a><a href="/#geoblog" aria-current="page">GeoBlog</a><a href="/#geolab">GeoLab</a><a href="/#klettergeologie">GeoCrimps</a>
+    </nav>
+    <a class="back" href="/#geoblog">← GeoBlog</a>
+  </div>
+</header>
+
+<div class="sky"><div class="wrap">
+  <p class="crumbs"><a href="/#geoblog">GeoBlog</a> <a class="other" href="/geoblog/art-of-omission/" hreflang="en" lang="en">English version →</a></p>
+  <h1 class="title">Die Kunst des Weglassens</h1>
+  <p class="lead">Ein Beweis, den eine Maschine prüft, muss nicht schön sein, um zu stimmen. Was heißt das für eine datengetriebene Geowissenschaft, deren Analysen bald niemand mehr ganz überblickt? Ein paar Gedanken zu Verifikation, Interpretation und der Kunst des Weglassens.</p>
+  <p class="byline"><b>Markus Fischer</b>&nbsp;· <time datetime="2026-11-30">30. November 2026</time>&nbsp;· 5 Min. Lesezeit</p>
+</div></div>
+
+<main class="water"><div class="wrap">
+  <div class="post-grid">
+    <nav class="toc" aria-label="Inhalt"><span>Inhalt</span><a href="#wissen-vor-verstehen">Wissen vor Verstehen</a><a href="#was-beweist-unser-code">Was beweist unser Code?</a><a href="#die-karte-als-vorbild">Die Karte als Vorbild</a><a href="#schoenheit-als-werkzeug">Schönheit als Werkzeug</a><a href="#was-daraus-folgt">Was daraus folgt</a></nav>
+    <article class="post" id="text">
+<h2 id="wissen-vor-verstehen">Wissen vor Verstehen</h2>
+<p>Am 20. November 2026 hat der Mathematiker Levent Alpöge einen Beweis der Riemannschen Vermutung veröffentlicht. Dieser wurde über sechs Wochen im Wechselspiel mit dem KI-System Claude entwickelt. Mich hat (offensichtlicherweise) daran weniger die Nachricht selbst beschäftigt als die Art, wie der Beweis geprüft wurde. Er liegt als rund 17 Millionen Zeilen Code in der Beweissprache Lean vor, in der ein Computer jeden einzelnen Schluss nachprüft. Schon am nächsten Tag erklärten die Teams hinter Lean und seiner Mathematikbibliothek Mathlib, sie hätten volles Vertrauen in die Korrektheit des Beweises.</p>
+<p>Zum ersten Mal habe ich wirklich begriffen, was das bedeutet. Es gibt eine mathematische Sprache, deren logische Stringenz sich maschinell überprüfen lässt. Ein Beweis muss darin weder elegant noch schön sein, um zu stimmen. Dieser Beweis ist es ganz klar nicht, zumindest noch nicht: Kritiker fanden in Alpöges vierseitiger Zusammenfassung unsinnige Aussagen. Überzeugend ist vor allem die Formalisierung.</p>
+<p>Der nächste Schritt gehört wieder uns Menschen: den Beweis zu verstehen, zu vereinfachen und vielleicht irgendwann schön zu machen. Trotzdem stehen alle Arbeiten, die die Vermutung als offene Frage behandelt haben, jetzt einer formal bewiesenen Aussage gegenüber. Wir wissen etwas, das wir (noch) nicht verstehen.</p>
+<h2 id="was-beweist-unser-code">Was beweist unser Code?</h2>
+<p>Welche Aufgabe haben wir in der Klimaforschung, wenn wir mit Daten und Code arbeiten? Beweisen wir mit Code? Gilt unser Code als geprüft, weil wir jeden einzelnen Schritt verstehen und dabei trotzdem Fehler und falsche Annahmen einbauen können? Oder weil er getestet ist und mit synthetischen Daten die erwarteten Ergebnisse liefert? Wenn ein Code aber genau das tut, was wir erwarten: Bestätigt er dann mehr als unsere eigene Erwartung?</p>
+<p>Die Modellierung kennt für diese Frage zwei Begriffe. Verifikation prüft, ob wir die Gleichungen richtig lösen. Validierung fragt, ob wir die richtigen Gleichungen lösen. In der Mathematik lässt sich beides weitgehend absichern: Beim Riemann-Beweis wurde zum Beispiel extra geprüft, ob die formalisierte Aussage wirklich die gemeinte ist. Für Modelle natürlicher Systeme gibt es diese Gewissheit nicht. Naomi Oreskes und Kollegen haben schon 1994 argumentiert, dass sie sich nie endgültig verifizieren oder validieren, sondern nur bestätigen lassen, und auch das nur teilweise.</p>
+<p>Es gibt sicher großartige, hochkomplexe Verfahren, die möglichst viele Klimadaten miteinander verschneiden und erklären, warum an einem bestimmten Ort dies oder jenes geschieht: warum wir etwa in den Sedimenten von Chew Bahir in Südäthiopien plötzlich mehr oder weniger Kalium finden, dort ein Maß dafür, wie trocken es war. Aber kaum jemand wird solche Verfahren nutzen, wenn ihre Komplexität zwar Antworten liefert, diese sich aber weder verdichten noch vermitteln lassen.</p>
+<h2 id="die-karte-als-vorbild">Die Karte als Vorbild</h2>
+<p>Als Geograph denke ich hier an die Karte. Eine Karte im Maßstab 1:1 ist vollständig und deswegen nutzlos. Lewis Carroll und Jorge Luis Borges haben diese Idee literarisch durchgespielt. Eine gute Karte ist gut, weil sie weglässt.</p>
+<p>Sie wählt aus, vereinfacht und verdichtet, bis ein Muster sichtbar wird. Etwas, das in der Fülle der Daten und in der Komplexität der Welt verborgen war. Die Kartographie nennt das Generalisierung – ein Handwerk mit eigenen Regeln, das bewusst Information opfert, um Erkenntnis zu gewinnen. Vielleicht brauchen komplexe Analysen genau das: eine gute Karte ihrer selbst.</p>
+<h2 id="schoenheit-als-werkzeug">Schönheit als Werkzeug</h2>
+<p>In der Mathematik ist es oft die Schönheit eines Beweises, die ihn dem menschlichen Denken zugänglich macht. Im Schach ist es ähnlich: Es bleibt ein schöner Denksport, obwohl Computer uns längst überholt haben. So könnte es auch dem wissenschaftlichen Denken gehen. Einen echten Sinn für Ästhetik habe ich bisher in keiner KI gefunden, und ich halte ihn für eine der wesentlichen Bastionen menschlicher Fähigkeiten.</p>
+<p>Beim Programmieren geht es mir genauso. Schöner Code besteht für mich aus wenigen, logisch aufgebauten Befehlen, die in sich schlüssig etwas hervorbringen, das vorher nicht sichtbar war. Komplexe Analysen auf die wesentlichen Schritte ihres Gedankengangs zu destillieren, könnte eine zentrale wissenschaftliche Aufgabe der Zukunft werden. Das dürfen Formeln sein oder einige Zeilen Code, die die Essenz einer Analyse und ihre Logik sichtbar machen.</p>
+<p>Dahinter darf selbstverständlich eine geschlossene, umfangreich getestete und nur noch teilweise nachvollziehbare Analyse stehen. Das entbindet uns aber nicht davon, sie zu prüfen. Im Gegenteil: Ihre zentralen Befehle und Zusammenhänge herauszuarbeiten, sollte ein fester Teil künftiger Methodenarbeit werden.</p>
+<h2 id="was-daraus-folgt">Was daraus folgt</h2>
+<p>Für die Lehre heißt das: Die Handschrift des Programmierens muss weiter gelernt werden. Die Pyramide wissenschaftlicher Erkenntnis braucht ein vollständiges Fundament aus Nullen und Einsen. Studierende sollten den Weg weiterhin selbst gehen, von binären Problemen über Syntax, Schleifen und Funktionen bis zu linearem und verschachteltem Code.</p>
+<p>Wer Geowissenschaften betreibt, braucht dabei nach wie vor kein Detailwissen über funktionale oder objektorientierte Programmierung. Zu wissen, dass es diese Konzepte gibt, bleibt aber wichtig. Wichtiger wird, zu verstehen, wie sich die geschlossene Logik einer Analyse überprüfen lässt. Hier sollten wir Geowissenschaftler uns bei Informatik und Mathematik stets Methoden heranholen, statt darauf zu vertrauen, dass das Audit eines KI-Agenten schon bestmöglich funktioniert.</p>
+<p>Wir sollten den Umgang mit synthetischen, vereinfachten Experimenten und systematischen Code-Kontrollen ausbauen und verallgemeinern. Und wir sollten die Chance nutzen, uns eine eigene wissenschaftliche Nische zu schaffen: Verifikation, Interpretation und Destillation komplexer Analysen. Vielleicht ist das die Neokartographie unserer Zeit: nicht alles zeigen, sondern das Richtige.</p>
+<h2 class="sources" id="quellen">Quellen</h2>
+<ul>
+<li><a href="https://www.quantamagazine.org/update/169054/">Quanta Magazine: Update zu Alpöges Beweis der Riemannschen Vermutung</a></li>
+<li><a href="https://leanprover-community.github.io/blog/posts/riemann-hypothesis/">Lean FRO und Mathlib Initiative: Lean verification of the Riemann Hypothesis (21. November 2026)</a></li>
+<li><a href="https://www.sciencenews.org/article/riemann-hypothesis-solved-math-ai">Science News: Math’s holy grail, the Riemann hypothesis, appears solved with AI’s help</a></li>
+<li>Oreskes, N., Shrader-Frechette, K. und Belitz, K. (1994): Verification, Validation, and Confirmation of Numerical Models in the Earth Sciences. <em>Science</em> 263, 641–646. <a href="https://doi.org/10.1126/science.263.5147.641">doi:10.1126/science.263.5147.641</a></li>
+</ul>
+      <div class="post-end">
+        <p>Gedanken dazu? <a href="mailto:markus.lothar.fischer@uni-potsdam.de?subject=Die%20Kunst%20des%20Weglassens">Schreib mir</a></p>
+        <p><a class="go" href="/#geoblog">Alle Beiträge im GeoBlog<span class="arr" aria-hidden="true">→</span></a></p>
+      </div>
+    </article>
+  </div>
+</div></main>
+
+<footer>
+  <div class="band" aria-hidden="true"><span style="flex:9;background:var(--fr-umber)"></span><span style="flex:12;background:var(--fr-shade)"></span><span style="flex:9;background:var(--fr-slate)"></span><span style="flex:3;background:var(--fr-rust)"></span><span style="flex:9;background:var(--fr-olive)"></span><span style="flex:13;background:var(--fr-sage)"></span><span style="flex:10;background:var(--fr-khaki)"></span><span style="flex:6;background:var(--fr-moss)"></span><span style="flex:14;background:var(--fr-mist)"></span><span style="flex:15;background:var(--fr-cloud)"></span></div>
+  <div class="wrap foot-base">
+    <p>© 2026 Markus Fischer · Universität Potsdam · <a href="/#geoblog">GeoBlog</a> · <a href="/geoblog/feed.xml">Feed</a> · <a href="/">mlfischer.github.io</a></p>
+    <p>Gesetzt in Inter. Farben gemessen an Ernst Haeckels Aquarell „Urwald am Blauen Fluß (Kelany-Ganga)“, Ceylon 1882.</p>
+  </div>
+</footer>
+<script>
+  (function(){var h=document.querySelector('.site-head'),t=false;function f(){if(t)return;t=true;requestAnimationFrame(function(){h.classList.toggle('is-stuck',window.scrollY>6);t=false})}
+  window.addEventListener('scroll',f,{passive:true});f();
+  // contents: mark the section being read
+  var links=[].slice.call(document.querySelectorAll('.toc a')),heads=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1))});
+  if(!('IntersectionObserver' in window)||!links.length)return;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var i=heads.indexOf(e.target);links.forEach(function(a,j){a.classList.toggle('is-here',j===i)})}})},{rootMargin:'-20% 0px -70% 0px'});
+  heads.forEach(function(h){if(h)io.observe(h)});})();
+</script>
+</body>
+</html>

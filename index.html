@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
 <meta name="description" content="Markus Fischer — geoscientist (palaeoclimate), University of Potsdam. Research, the GeoNews weekly palaeoclimate digest, GeoLab research tools, climbing geology (GeoCrimps) and climate music.">
 <link rel="canonical" href="https://mlfischer.github.io/">
+<link rel="alternate" type="application/atom+xml" title="GeoBlog · Markus Fischer" href="/geoblog/feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://mlfischer.github.io/">
 <meta property="og:title" content="Markus Fischer">
@@ -373,7 +374,7 @@ figcaption,.caption{font-size:var(--fs-micro);line-height:1.5;color:var(--ink-3)
 .lead em{font-style:italic;color:var(--ink)}
 
 /* home: index of projects */
-.index{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 32px;max-width:52rem}
+.index{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 40px;max-width:52rem}
 .index a{display:block;height:100%;padding:0 0 8px;color:var(--ink);text-decoration:none}
 .ix-k{display:block;font-size:var(--fs-micro);line-height:1.5;color:var(--ink-3);margin-bottom:6px}
 .ix-t{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-size:var(--fs-lead);line-height:1.25;font-weight:500;letter-spacing:-.018em;transition:color .2s}
@@ -412,6 +413,34 @@ figcaption,.caption{font-size:var(--fs-micro);line-height:1.5;color:var(--ink-3)
 @media (max-width:520px){.embed-start .play{width:48px;height:48px;margin-bottom:4px}.embed-t{font-size:var(--fs-body)}}
 .embed + .note{margin-top:10px}
 
+/* GeoBlog: one post after another, newest on top, older ones below (a classic blog) */
+.gb-post[hidden]{display:none}
+.gb-meta{position:sticky;top:calc(var(--head-h) + 22px);display:flex;flex-direction:column;align-items:flex-start;gap:4px;font-size:var(--fs-micro);line-height:1.45;color:var(--ink-3)}
+.gb-meta time{font-size:var(--fs-small);font-weight:500;color:var(--ink)}
+.gb-meta .tag{margin-top:4px}
+.gb-meta .go{margin-top:10px}
+.gb-draft{border-color:var(--sun);color:var(--ink)}
+.gb-v{max-width:38em}
+.gb-h{font-size:clamp(1.5rem,1.2rem + 1.1vw,2rem);line-height:1.15;letter-spacing:-.024em;font-weight:400;margin:0}
+.gb-h a{color:var(--ink);text-decoration:none;transition:color .2s}
+.gb-sub{display:block;color:var(--ink-2);transition:color .2s}
+.gb-h a:hover,.gb-h a:hover .gb-sub{color:var(--accent)}
+.gb-lead{font-size:var(--fs-lead);line-height:1.5;letter-spacing:-.016em;color:var(--ink-2);margin:16px 0 0}
+.gb-text{margin-top:28px}
+.gb-text p{margin:0 0 1.05em}
+.gb-text h3{font-size:var(--fs-lead);line-height:1.3;letter-spacing:-.018em;font-weight:500;margin:2em 0 .6em;text-wrap:balance}
+.gb-text h3.sources{font-size:var(--fs-small);margin-top:2.6em;padding-top:20px;border-top:1px solid var(--line)}
+.gb-text h3.sources+ul,.gb-text h3.sources+ol{font-size:var(--fs-small);line-height:1.55;color:var(--ink-2)}
+.gb-text ul,.gb-text ol{padding-left:1.25em;margin:0 0 1em}
+.gb-text li{margin:0 0 8px}
+.gb-text li::marker{color:var(--ink-3)}
+.gb-text blockquote{margin:1.4em 0;padding:2px 0 2px 20px;border-left:2px solid var(--sun);color:var(--ink-2)}
+.gb-more{display:block;margin:8px 0 0;appearance:none;font:inherit;font-size:var(--fs-small);font-weight:500;color:var(--ink);background:none;border:1px solid var(--line-2);border-radius:999px;padding:9px 18px;cursor:pointer}
+.gb-more:hover{border-color:var(--ink-3)}
+.gb-feed{margin:clamp(28px,4vh,40px) 0 0;padding-top:22px;border-top:1px solid var(--line);font-size:var(--fs-small)}
+@media (min-width:861px){.gb-more{margin-left:calc((100% - var(--gap)) / 4 + var(--gap))}.gb-feed{padding-left:calc((100% - var(--gap)) / 4 + var(--gap))}}
+@media (max-width:860px){.gb-meta{position:static;flex-direction:row;flex-wrap:wrap;align-items:center;gap:4px 14px}.gb-meta .tag,.gb-meta .go{margin-top:0}}
+@media (max-width:600px){.gb-text p,.gb-lead{hyphens:auto;-webkit-hyphens:auto}}
 </style>
 <!-- GoatCounter: privacy-friendly visitor stats (dashboard: mlfischer.goatcounter.com) -->
 <script data-goatcounter="https://mlfischer.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
@@ -429,6 +458,7 @@ figcaption,.caption{font-size:var(--fs-micro);line-height:1.5;color:var(--ink-3)
       <a href="#publikationen" data-tab="publikationen"><span class="en">Research</span><span class="de">Forschung</span></a>
       <a href="#expertise" data-tab="expertise">Expertise</a>
       <a href="#geonews" data-tab="geonews">GeoNews</a>
+      <a href="#geoblog" data-tab="geoblog">GeoBlog</a>
       <a href="#geolab" data-tab="geolab">GeoLab</a>
       <a href="#klettergeologie" data-tab="klettergeologie">GeoCrimps</a>
     </nav>
@@ -450,6 +480,7 @@ figcaption,.caption{font-size:var(--fs-micro);line-height:1.5;color:var(--ink-3)
       <a href="#publikationen" data-tab="publikationen"><span class="en">Research</span><span class="de">Forschung</span></a>
       <a href="#expertise" data-tab="expertise">Expertise</a>
       <a href="#geonews" data-tab="geonews">GeoNews</a>
+      <a href="#geoblog" data-tab="geoblog">GeoBlog</a>
       <a href="#geolab" data-tab="geolab">GeoLab</a>
       <a href="#klettergeologie" data-tab="klettergeologie">GeoCrimps</a>
     </nav>
@@ -502,6 +533,9 @@ figcaption,.caption{font-size:var(--fs-micro);line-height:1.5;color:var(--ink-3)
             <li><a href="#geonews"><span class="ix-k"><span class="en">Weekly digest</span><span class="de">Wochen-Digest</span></span>
               <span class="ix-t">GeoNews<span class="arr" aria-hidden="true">→</span></span>
               <span class="ix-d"><span class="en">Quaternary palaeoclimate, East African rift dynamics, palaeohydrology and time-series analysis — a new issue every Monday.</span><span class="de">Quartäre Paläoklimaforschung, ostafrikanische Riftdynamik, Paläohydrologie und Zeitreihenanalyse — jeden Montag eine neue Ausgabe.</span></span></a></li>
+            <li><a href="#geoblog"><span class="ix-k"><span class="en">Essays &amp; notes</span><span class="de">Essays &amp; Notizen</span></span>
+              <span class="ix-t">GeoBlog<span class="arr" aria-hidden="true">→</span></span>
+              <span class="ix-d"><span class="en">Short texts on science and technology, from a spatial perspective: what changes when you ask where something happens, and why there?</span><span class="de">Kurze Texte zu Wissenschaft und Technik aus räumlicher Perspektive: Was ändert sich, wenn man fragt, wo etwas geschieht und warum gerade dort?</span></span></a></li>
             <li><a href="#geolab"><span class="ix-k"><span class="en">Open lab</span><span class="de">Offenes Labor</span></span>
               <span class="ix-t">GeoLab<span class="arr" aria-hidden="true">→</span></span>
               <span class="ix-d"><span class="en">Research tools and AI experiments, from a literature map around IODP³ Expedition 506S to climate data turned into music.</span><span class="de">Forschungswerkzeuge und KI-Experimente, von einer Literaturkarte zu IODP³-Expedition 506S bis zu Klimadaten als Musik.</span></span></a></li>
@@ -855,6 +889,27 @@ figcaption,.caption{font-size:var(--fs-micro);line-height:1.5;color:var(--ink-3)
   </section>
   <!-- geonews:end -->
 
+  <!-- ============================== GEOBLOG ============================== -->
+  <section class="panel" id="geoblog" aria-labelledby="t-geoblog">
+    <div class="sky"><div class="wrap">
+      <h1 class="title" id="t-geoblog">GeoBlog</h1>
+      <p class="lead en">Short texts and loose thoughts on science and technology, from a spatial perspective.
+         What changes when you ask where something happens, and why there?</p>
+      <p class="lead de">Kurze Texte und Gedankensplitter zu Wissenschaft und Technik, aus räumlicher Perspektive.
+         Was ändert sich, wenn man fragt, wo etwas geschieht und warum gerade dort?</p>
+      <ul class="facts-line">
+        <li><span class="en">Newest first</span><span class="de">Neueste zuerst</span></li>
+        <li><span class="en">Irregular</span><span class="de">Unregelmäßig</span></li>
+        <li><span class="en">In German and English</span><span class="de">Auf Deutsch und Englisch</span></li>
+      </ul>
+    </div></div>
+    <div class="water"><div class="wrap">
+      <div class="gb-posts" id="gb-list"><p class="gn-ph"><span class="en">Loading posts…</span><span class="de">Beiträge werden geladen…</span></p></div>
+      <p class="gb-feed"><a class="go" href="/geoblog/feed.xml"><span class="en">Follow by feed (Atom)</span><span class="de">Per Feed folgen (Atom)</span><span class="arr" aria-hidden="true">↗</span></a></p>
+    </div></div>
+  </section>
+  <!-- geoblog:end -->
+
   <!-- ============================== GEOLAB ============================== -->
   <section class="panel" id="geolab" aria-labelledby="t-geolab">
     <div class="sky"><div class="wrap">
@@ -1094,7 +1149,7 @@ figcaption,.caption{font-size:var(--fs-micro);line-height:1.5;color:var(--ink-3)
       </div>
       <div>
         <h2><span class="en">Pages</span><span class="de">Seiten</span></h2>
-        <ul><li><a href="#ueber" data-tab="ueber"><span class="en">About</span><span class="de">Über</span></a></li><li><a href="#publikationen" data-tab="publikationen"><span class="en">Research</span><span class="de">Forschung</span></a></li><li><a href="#expertise" data-tab="expertise">Expertise</a></li><li><a href="#geonews" data-tab="geonews">GeoNews</a></li><li><a href="#geolab" data-tab="geolab">GeoLab</a></li><li><a href="#klettergeologie" data-tab="klettergeologie">GeoCrimps</a></li></ul>
+        <ul><li><a href="#ueber" data-tab="ueber"><span class="en">About</span><span class="de">Über</span></a></li><li><a href="#publikationen" data-tab="publikationen"><span class="en">Research</span><span class="de">Forschung</span></a></li><li><a href="#expertise" data-tab="expertise">Expertise</a></li><li><a href="#geonews" data-tab="geonews">GeoNews</a></li><li><a href="#geoblog" data-tab="geoblog">GeoBlog</a></li><li><a href="#geolab" data-tab="geolab">GeoLab</a></li><li><a href="#klettergeologie" data-tab="klettergeologie">GeoCrimps</a></li></ul>
       </div>
       <div>
         <h2><span class="en">Elsewhere</span><span class="de">Anderswo</span></h2>
@@ -1124,7 +1179,7 @@ var lang=function(){return body.classList.contains('lang-de')?'de':'en'};
 var y=$('#y'); if(y) y.textContent=new Date().getFullYear();
 
 /* ---------- language ---------- */
-var TITLES={ueber:null,publikationen:['Research & publications','Forschung & Publikationen'],expertise:['Expertise','Expertise'],
+var TITLES={ueber:null,geoblog:['GeoBlog','GeoBlog'],publikationen:['Research & publications','Forschung & Publikationen'],expertise:['Expertise','Expertise'],
   geonews:['GeoNews','GeoNews'],geolab:['GeoLab','GeoLab'],klettergeologie:['Climbing geology','Klettergeologie']};
 var current='ueber';
 function setTitle(){var t=TITLES[current];document.title=t?t[lang()==='de'?1:0]+' — Markus Fischer':'Markus Fischer';}
@@ -1148,6 +1203,7 @@ function show(id){
   setTitle();
   if(id==='klettergeologie')KG.build();
   if(id==='geonews')GN.load();
+  if(id==='geoblog')GB.load();
 }
 function route(hash,push){
   var hit=panelOf(hash), id=hit?hit.panel.id:'ueber';
@@ -1334,6 +1390,48 @@ var GN=(function(){
         arch.innerHTML='<ol class="gn-list">'+rows+'</ol>';
       });
     }).catch(fail);
+  }
+  return {load:load};
+})();
+
+/* ---------- GeoBlog: reads geoblog/posts.json, so a new post appears on top without touching this page ---------- */
+var GB=(function(){
+  var SRC='/geoblog/posts.json',PAGE=10,loaded=false,host=$('#gb-list');
+  var LANGNAME={de:['German','Deutsch'],en:['English','Englisch']};
+  function nice(ds,l){var p=String(ds).split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);
+    return d.toLocaleDateString(l==='de'?'de-DE':'en-GB',{year:'numeric',month:'long',day:'numeric'});}
+  function title(t){var i=t.indexOf(' – ');   // "Main – Sub": the subtitle on its own line
+    return i<0?esc(t):esc(t.slice(0,i))+'<span class="vh"> – </span><span class="gb-sub">'+esc(t.slice(i+3))+'</span>';}
+  function meta(p,cls){
+    var tag='';
+    if(!cls){var other=p.lang==='de'?'en':'de';tag='<span class="'+other+'"><span class="tag">'+esc(LANGNAME[p.lang][other==='de'?1:0])+'</span></span>';}
+    return '<div class="gb-meta'+(cls?' '+cls:'')+'"><time datetime="'+esc(p.date)+'"><span class="en">'+esc(nice(p.date,'en'))+'</span><span class="de">'+esc(nice(p.date,'de'))+'</span></time>'
+      +'<span><span class="en">'+(+p.minutes)+' min read</span><span class="de">'+(+p.minutes)+' Min. Lesezeit</span></span>'+tag
+      +(p.draft?'<span class="tag gb-draft"><span class="en">Draft</span><span class="de">Entwurf</span></span>':'')
+      +'<a class="go" href="'+esc(p.url)+'"><span class="en">Link to this post</span><span class="de">Link zum Beitrag</span><span class="arr" aria-hidden="true">→</span></a></div>';
+  }
+  function text(p,cls){
+    return '<div class="gb-v'+(cls?' '+cls:'')+'" lang="'+esc(p.lang)+'"><h2 class="gb-h"><a href="'+esc(p.url)+'">'+title(p.title)+'</a></h2>'
+      +'<p class="gb-lead">'+esc(p.lead)+'</p><div class="gb-text">'+(p.html||'')+'</div></div>';
+  }
+  function post(g,i){   // g = one post, or its German and English versions (the page language picks one)
+    var two=g.length>1;
+    return '<article class="row gb-post" id="gb-'+esc(g[0].slug)+'"'+(i>=PAGE?' hidden':'')+'><div class="rubric-col">'
+      +g.map(function(p){return meta(p,two?p.lang:'')}).join('')+'</div><div class="body">'
+      +g.map(function(p){return text(p,two?p.lang:'')}).join('')+'</div></article>';
+  }
+  function load(){
+    if(loaded||!host)return;loaded=true;
+    fetch(SRC+'?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(q){
+      var list=(q.posts||[]).slice().sort(function(a,b){return a.date<b.date?1:a.date>b.date?-1:0}),by={},seen={},groups=[];
+      list.forEach(function(p){by[p.slug]=p});
+      list.forEach(function(p){if(seen[p.slug])return;seen[p.slug]=1;var g=[p];
+        if(p.pair&&by[p.pair]&&!seen[p.pair]){seen[p.pair]=1;g.push(by[p.pair])}groups.push(g)});
+      if(!groups.length){host.innerHTML='<p class="gn-ph"><span class="en">The first post is on its way.</span><span class="de">Der erste Beitrag ist in Arbeit.</span></p>';return;}
+      host.innerHTML=groups.map(post).join('')+(groups.length>PAGE?'<button class="gb-more" type="button"><span class="en">Older posts</span><span class="de">Ältere Beiträge</span></button>':'');
+      var more=$('.gb-more',host);
+      if(more)more.addEventListener('click',function(){$$('.gb-post[hidden]',host).forEach(function(a){a.hidden=false});more.remove()});
+    }).catch(function(){host.innerHTML='<p class="gn-ph"><span class="en">The posts could not be loaded right now.</span><span class="de">Die Beiträge konnten gerade nicht geladen werden.</span></p>'});
   }
   return {load:load};
 })();
