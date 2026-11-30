@@ -2,6 +2,19 @@
   "base_url": "geonews/",
   "issues": [
     {
+      "date": "2026-11-30",
+      "week_de": "KW 49/2026",
+      "week_en": "Week 49/2026",
+      "title_de": "GeoNews — KW 49/2026",
+      "title_en": "GeoNews — Week 49/2026",
+      "teaser_de": "Rund 50 bewertete Arbeiten aus zwei Wochen, davon vier 🔴 Must-reads. Schwerpunkt ist die African Humid Period: Gleich drei Arbeiten befassen sich mit Ausdehnung, Antrieb und Ende der „grünen Sahara\".",
+      "teaser_en": "About 50 scored papers from two weeks, four 🔴 must-reads among them. The focus is the African Humid Period: three papers address the extent, forcing and end of the \"Green Sahara\".",
+      "html_de": "issues/2026-11-30/de.html",
+      "html_en": "issues/2026-11-30/en.html",
+      "pdf_de": "issues/2026-11-30/GeoNews_2026-11-30_DE.pdf",
+      "pdf_en": "issues/2026-11-30/GeoNews_2026-11-30_EN.pdf"
+    },
+    {
       "date": "2026-11-16",
       "week_de": "KW 47/2026",
       "week_en": "Week 47/2026",
@@ -197,5 +210,5 @@
       "pdf_en": "issues/2026-07-20/GeoNews_2026-07-20_EN.pdf"
     }
   ],
-  "updated": "2026-11-16T08:16:15+00:00"
+  "updated": "2026-11-30T08:20:40+00:00"
 }
