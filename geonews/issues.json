@@ -2,6 +2,19 @@
   "base_url": "geonews/",
   "issues": [
     {
+      "date": "2026-12-07",
+      "week_de": "KW 50/2026",
+      "week_en": "Week 50/2026",
+      "title_de": "GeoNews — KW 50/2026",
+      "title_en": "GeoNews — Week 50/2026",
+      "teaser_de": "Eine ruhigere Woche: 34 bewertete Arbeiten, davon fünf 🔴 Must-reads. Zwei Schwerpunkte zeichnen sich ab: afrikanische Seen und Moore als Archive und die Frage, welche Annahmen hinter Chronologien und Proxy-Interpretationen stecken.",
+      "teaser_en": "A quieter week: 34 scored papers, five 🔴 must-reads among them. Two threads stand out: African lakes and peatlands as archives, and the assumptions behind chronologies and proxy interpretations.",
+      "html_de": "issues/2026-12-07/de.html",
+      "html_en": "issues/2026-12-07/en.html",
+      "pdf_de": "issues/2026-12-07/GeoNews_2026-12-07_DE.pdf",
+      "pdf_en": "issues/2026-12-07/GeoNews_2026-12-07_EN.pdf"
+    },
+    {
       "date": "2026-11-30",
       "week_de": "KW 49/2026",
       "week_en": "Week 49/2026",
@@ -210,5 +223,5 @@
       "pdf_en": "issues/2026-07-20/GeoNews_2026-07-20_EN.pdf"
     }
   ],
-  "updated": "2026-11-30T08:20:40+00:00"
+  "updated": "2026-12-06T13:55:18+00:00"
 }
