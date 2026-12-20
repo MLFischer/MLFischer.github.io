@@ -5,8 +5,38 @@
   <link href="https://mlfischer.github.io/geoblog/feed.xml" rel="self"/>
   <link href="https://mlfischer.github.io/#geoblog"/>
   <id>https://mlfischer.github.io/geoblog/</id>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-20T00:00:00Z</updated>
   <author><name>Markus Fischer</name><uri>https://mlfischer.github.io/</uri></author>
+  <entry>
+    <title>Can AI Be Innovative? – Between Interpolation and Interdisciplinary Inspiration</title>
+    <link href="https://mlfischer.github.io/geoblog/can-ai-be-innovative/"/>
+    <id>https://mlfischer.github.io/geoblog/can-ai-be-innovative/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Can artificial intelligence be innovative? Perhaps what matters is less whether AI itself can think innovatively than whether we can think more innovatively with its help. A few thoughts on connecting separate domains of knowledge.</summary>
+    <content type="html">&lt;p&gt;Can artificial intelligence be innovative? A question that has been widely discussed in recent years. It is becoming all the more pressing as the technological capabilities of AI systems continue to advance at an astonishing pace, while humans increasingly feel obsolete in comparison to computers.&lt;/p&gt;
+&lt;p&gt;It is often argued that today's AI systems merely reproduce, combine, and interpolate existing knowledge. I cannot say whether this claim is justified, but I have my doubts, especially now that Millennium Problems are starting to fall. Instead, in my own scientific work, I observe a different form of innovation: the ability to connect bodies of knowledge that have previously had little in common.&lt;/p&gt;
+&lt;p&gt;Science is highly specialized. Earth sciences, geography, and archaeology often investigate related questions, such as the interactions between climate, the environment, and human development. Nevertheless, methods and findings often remain confined to their respective disciplines, partly because connections between them can be difficult to recognize and identify.&lt;/p&gt;
+&lt;p&gt;This is where AI systems transfer concepts and methodological approaches across different disciplines and place them in new contexts. A geoscientific research question, for example, can thus be examined from a social science perspective. The threshold for discovering new perspectives and methodological alternatives is considerably lowered.&lt;/p&gt;
+&lt;p&gt;Perhaps the ongoing wave of connecting existing knowledge from previously separate domains represents a flood of innovation, rearranging established knowledge and examining our questions from unfamiliar yet familiar perspectives.&lt;/p&gt;
+&lt;p&gt;Will this wave continue, or will the recombination of knowledge already be fully calculated by the next-but-one LLM model? Perhaps its most significant contribution at present lies instead in acting as a cognitive catalyst, helping us overcome disciplinary boundaries and making new connections between existing bodies of knowledge visible.&lt;/p&gt;
+&lt;p&gt;Perhaps, however, it does not really matter whether AI itself can think innovatively. Perhaps what still matters is whether we can think more innovatively with the help of AI. After all, a chatbot is a tool, and we provide the intention. And perhaps we are still experiencing a flood of interpolation, making intentional idea generators more indispensable than ever.&lt;/p&gt;</content>
+  </entry>
+  <entry>
+    <title>Kann KI innovativ sein? – Zwischen Interpolation und interdisziplinärer Inspiration</title>
+    <link href="https://mlfischer.github.io/geoblog/kann-ki-innovativ-sein/"/>
+    <id>https://mlfischer.github.io/geoblog/kann-ki-innovativ-sein/</id>
+    <published>2026-12-20T00:00:00Z</published>
+    <updated>2026-12-20T00:00:00Z</updated>
+    <summary>Kann künstliche Intelligenz innovativ sein? Vielleicht zählt weniger, ob KI selbst innovativ denken kann, als ob wir durch KI innovativer denken können. Ein paar Gedanken zur Vernetzung getrennter Wissensräume.</summary>
+    <content type="html">&lt;p&gt;Kann künstliche Intelligenz innovativ sein? Eine Frage, die in den letzten Jahren viel diskutiert wurde. Umso dringender jetzt, wo die technischen Möglichkeiten von KIs immer krasser werden und sich der Mensch vor dem Computer immer obsoleter fühlt.&lt;/p&gt;
+&lt;p&gt;Häufig wird argumentiert, dass heutige KI-Systeme lediglich vorhandenes Wissen reproduzieren, kombinieren und interpolieren. Ob diese Aussage berechtigt ist, kann ich nicht beantworten, habe aber meine Zweifel in Zeiten der fallenden Millennium-Probleme. Vielmehr beobachte ich in meiner eigenen wissenschaftlichen Arbeit eine andere Innovationsleistung: die Fähigkeit, bislang wenig verbundene Wissensbestände miteinander zu verknüpfen.&lt;/p&gt;
+&lt;p&gt;Wissenschaft ist hochgradig spezialisiert. Geowissenschaften, Geographie und Archäologie untersuchen häufig verwandte Fragestellungen, beispielsweise die Wechselwirkungen zwischen Klima, Umwelt und menschlicher Entwicklung. Dennoch bleiben Methoden und Erkenntnisse oft innerhalb ihrer jeweiligen Disziplinen, weil sie teils schwer zu erkennen und zu benennen sind.&lt;/p&gt;
+&lt;p&gt;Hier übertragen KIs Konzepte und methodische Ansätze aus unterschiedlichen Fachrichtungen und stellen diese in neue Zusammenhänge. Eine geowissenschaftliche Fragestellung kann so beispielsweise aus der Perspektive der Sozialwissenschaften betrachtet werden. Die Schwelle, an der neue Perspektiven und methodische Alternativen sichtbar werden, sinkt erheblich.&lt;/p&gt;
+&lt;p&gt;Vielleicht ist die laufende Welle der Vernetzung von vorhandenem Wissen aus ehemals getrennten Wissensräumen eine Innovationsflut, die Bekanntes neu anordnet und unsere Fragen aus bislang ungewohnten, aber bekannten Perspektiven betrachtet.&lt;/p&gt;
+&lt;p&gt;Wird diese Welle anhalten oder ist die Neuvernetzung mit dem übernächsten LLM-Modell durchgerechnet? Vielleicht liegt ihre derzeit bedeutendste Leistung vielmehr darin, als kognitiver Katalysator disziplinäre Grenzen zu überwinden und neue Verbindungen zwischen bestehenden Wissensbeständen sichtbar zu machen.&lt;/p&gt;
+&lt;p&gt;Vielleicht ist das aber auch nicht entscheidend, ob denn KI selbst innovativ denken kann. Vielleicht zählt es nach wie vor, ob wir durch KI innovativer denken können. Denn ein Chatbot ist ein Werkzeug und wir haben die Intention. Und vielleicht erleben wir nach wie vor eine Interpolationsflut und werden intentionelle Ideengeber umso dringender brauchen.&lt;/p&gt;</content>
+  </entry>
   <entry>
     <title>The art of omission</title>
     <link href="https://mlfischer.github.io/geoblog/art-of-omission/"/>
