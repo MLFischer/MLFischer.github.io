@@ -95,7 +95,7 @@ def render(meta, template):
     jsonld = json.dumps({'@context': 'https://schema.org', '@type': 'BlogPosting', 'headline': meta['title'],
                          'description': meta['lead'], 'datePublished': meta['date'], 'inLanguage': lang,
                          'mainEntityOfPage': url, 'url': url,
-                         'author': {'@type': 'Person', 'name': 'Markus Fischer', 'url': SITE + '/'},
+                         'author': {'@type': 'Person', 'name': 'Markus L. Fischer', 'url': SITE + '/'},
                          'isPartOf': {'@type': 'Blog', 'name': 'GeoBlog', 'url': SITE + '/#geoblog'}},
                         ensure_ascii=False).replace('</', '<\\/')
     esc = lambda s: html.escape(s, quote=True)
@@ -145,13 +145,13 @@ def atom(posts):
   </entry>''' for p in posts)
     return f'''<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>GeoBlog · Markus Fischer</title>
+  <title>GeoBlog · Markus L. Fischer</title>
   <subtitle>Short texts on science and technology, from a spatial perspective</subtitle>
   <link href="{SITE}/geoblog/feed.xml" rel="self"/>
   <link href="{SITE}/#geoblog"/>
   <id>{SITE}/geoblog/</id>
   <updated>{now}T00:00:00Z</updated>
-  <author><name>Markus Fischer</name><uri>{SITE}/</uri></author>{entries}
+  <author><name>Markus L. Fischer</name><uri>{SITE}/</uri></author>{entries}
 </feed>
 '''
 

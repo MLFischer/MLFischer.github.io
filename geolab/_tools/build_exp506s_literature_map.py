@@ -349,7 +349,7 @@ PAGE = """<!DOCTYPE html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>$title · Markus Fischer</title>
+<title>$title · Markus L. Fischer</title>
 <meta name="description" content="$description">
 <link rel="canonical" href="$url">
 <meta name="theme-color" content="#e8eef0" media="(prefers-color-scheme: light)">
@@ -359,7 +359,7 @@ PAGE = """<!DOCTYPE html>
 <link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
 <meta property="og:type" content="article">
-<meta property="og:site_name" content="Markus Fischer">
+<meta property="og:site_name" content="Markus L. Fischer">
 <meta property="og:title" content="$title">
 <meta property="og:description" content="$og_description">
 <meta property="og:url" content="$url">
@@ -520,7 +520,7 @@ PAGE = """<!DOCTYPE html>
 
 <header class="site-head">
   <div class="wrap head">
-    <a class="brand" href="/" aria-label="Markus Fischer — home"><svg class="mark" viewBox="0 18.35 120 82.05" aria-hidden="true" focusable="false"><clipPath id="hz-r"><rect width="120" height="96"/></clipPath><g clip-path="url(#hz-r)"><rect class="s s1" x="10" y="86" width="12" height="12"/><rect class="s s2" x="26.5" y="68.5" width="15" height="15" rx="1.88"/><rect class="s s3" x="45.62" y="51.62" width="18.75" height="18.75" rx="4.69"/><rect class="s s4" x="66.28" y="35.28" width="23.44" height="23.44" rx="8.79"/><rect class="s s5" x="87.35" y="19.35" width="29.3" height="29.3" rx="14.65"/></g><rect class="hz" y="96" width="120" height="3.4" rx="1.7"/></svg><span class="brand-name" aria-hidden="true">Markus Fischer</span></a>
+    <a class="brand" href="/" aria-label="Markus L. Fischer — home"><svg class="mark" viewBox="0 18.35 120 82.05" aria-hidden="true" focusable="false"><clipPath id="hz-r"><rect width="120" height="96"/></clipPath><g clip-path="url(#hz-r)"><rect class="s s1" x="10" y="86" width="12" height="12"/><rect class="s s2" x="26.5" y="68.5" width="15" height="15" rx="1.88"/><rect class="s s3" x="45.62" y="51.62" width="18.75" height="18.75" rx="4.69"/><rect class="s s4" x="66.28" y="35.28" width="23.44" height="23.44" rx="8.79"/><rect class="s s5" x="87.35" y="19.35" width="29.3" height="29.3" rx="14.65"/></g><rect class="hz" y="96" width="120" height="3.4" rx="1.7"/></svg><span class="brand-name" aria-hidden="true">Markus L. Fischer</span></a>
     <nav class="nav" aria-label="Main">
       <a href="/#ueber">About</a><a href="/#publikationen">Research</a><a href="/#expertise">Expertise</a><a href="/#geonews">GeoNews</a><a href="/#geoblog">GeoBlog</a><a href="/#geolab" aria-current="page">GeoLab</a><a href="/#klettergeologie">GeoCrimps</a>
     </nav>
@@ -531,7 +531,7 @@ PAGE = """<!DOCTYPE html>
 <div class="sky"><div class="wrap">
   <p class="crumbs"><a href="/#geolab">GeoLab</a><span aria-hidden="true">/</span><a href="/#literatursuche">Literature search</a></p>
   <h1 class="title">$title</h1>
-  <p class="byline">Markus Fischer · As of $asof · Sources: OpenAlex, Crossref, OpenCitations, Semantic Scholar</p>
+  <p class="byline">Markus L. Fischer · As of $asof · Sources: OpenAlex, Crossref, OpenCitations, Semantic Scholar</p>
   <p class="madewith">Made with <b>Claude Science</b> and <b>Claude Opus</b> (Anthropic)</p>
 </div></div>
 
@@ -568,7 +568,7 @@ $body
 <footer>
   <div class="band" aria-hidden="true"><span style="flex:9;background:var(--fr-umber)"></span><span style="flex:12;background:var(--fr-shade)"></span><span style="flex:9;background:var(--fr-slate)"></span><span style="flex:3;background:var(--fr-rust)"></span><span style="flex:9;background:var(--fr-olive)"></span><span style="flex:13;background:var(--fr-sage)"></span><span style="flex:10;background:var(--fr-khaki)"></span><span style="flex:6;background:var(--fr-moss)"></span><span style="flex:14;background:var(--fr-mist)"></span><span style="flex:15;background:var(--fr-cloud)"></span></div>
   <div class="wrap foot-base">
-    <p>© $year Markus Fischer · University of Potsdam · <a href="/#geolab">GeoLab</a> · <a href="/">mlfischer.github.io</a></p>
+    <p>© $year Markus L. Fischer · University of Potsdam · <a href="/#geolab">GeoLab</a> · <a href="/">mlfischer.github.io</a></p>
     <p>Set in Inter. Colours measured from Ernst Haeckel's watercolour “Urwald am Blauen Fluß (Kelany-Ganga)”, Ceylon 1882.</p>
   </div>
 </footer>

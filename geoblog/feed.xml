@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>GeoBlog · Markus Fischer</title>
+  <title>GeoBlog · Markus L. Fischer</title>
   <subtitle>Short texts on science and technology, from a spatial perspective</subtitle>
   <link href="https://mlfischer.github.io/geoblog/feed.xml" rel="self"/>
   <link href="https://mlfischer.github.io/#geoblog"/>
   <id>https://mlfischer.github.io/geoblog/</id>
   <updated>2026-12-20T00:00:00Z</updated>
-  <author><name>Markus Fischer</name><uri>https://mlfischer.github.io/</uri></author>
+  <author><name>Markus L. Fischer</name><uri>https://mlfischer.github.io/</uri></author>
   <entry>
     <title>Can AI Be Innovative? – Between Interpolation and Interdisciplinary Inspiration</title>
     <link href="https://mlfischer.github.io/geoblog/can-ai-be-innovative/"/>
