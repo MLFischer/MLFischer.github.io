@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fill and spill: the rift's lake staircase · Markus L. Fischer</title>
+<meta name="description" content="Interactive animation of the rift lakes Abaya, Chamo, Chew Bahir, Turkana and Suguta: set the rain and watch the basins fill and spill over into the next.">
+<link rel="canonical" href="https://mlfischer.github.io/geolab/rift-lakes/">
+<meta name="theme-color" content="#e8eef0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111523" media="(prefers-color-scheme: dark)">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/assets/favicon.svg?v=3" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png?v=3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Markus L. Fischer">
+<meta property="og:title" content="Fill and spill: the rift's lake staircase">
+<meta property="og:description" content="Interactive animation of the rift lakes Abaya, Chamo, Chew Bahir, Turkana and Suguta: set the rain and watch the basins fill and spill over into the next.">
+<meta property="og:url" content="https://mlfischer.github.io/geolab/rift-lakes/">
+<meta property="og:image" content="https://mlfischer.github.io/geolab/rift-lakes/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Long section through the rift with five lake basins">
+<meta name="twitter:card" content="summary_large_image">
+<!-- GoatCounter: privacy-friendly visitor stats (dashboard: mlfischer.goatcounter.com) -->
+<script data-goatcounter="https://mlfischer.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<style>@font-face{font-family:"Inter";font-weight:100 900;font-display:swap;src:url(/assets/fonts/inter-var.woff2) format("woff2")}
+:root{color-scheme:light dark;
+  --bg:#fbf4ef;--surface:#fffbf8;--soft:#f4ece6;--line:#e7ddd5;--line-2:#d6c9bf;--ink:#2e241e;--ink-2:#5c534c;--ink-3:#675e57;--accent:#33407a;--accent-2:#24306a;--sun:#c0613b;
+  --dry:#dcb77a;--mid:#8ad0f0;--wet:#2257a3;--halo:#f7ece6;--earth-text:#f3e3c6;
+  --font:"Inter",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --fs-micro:.8125rem;--fs-small:.9375rem;--fs-body:clamp(1rem,.97rem + .15vw,1.0625rem);--fs-lead:clamp(1.0625rem,1rem + .35vw,1.25rem);--fs-title:clamp(1.75rem,1.35rem + 1.7vw,2.5rem);
+  --page:1240px;--pad:clamp(20px,4.4vw,56px)}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#171b29;--surface:#1e2233;--soft:#20253a;--line:#2d3245;--line-2:#3c4257;--ink:#efe8df;--ink-2:#c4bfcb;--ink-3:#a7a2b0;--accent:#f3bb93;--accent-2:#f8d0b2;--sun:#ec9577;
+  --dry:#a5834f;--mid:#5fb0e2;--wet:#2f78bd;--halo:#1c1b2f;--earth-text:#dcc7a2}}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:var(--fs-body);line-height:1.6;letter-spacing:-.011em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body:not(.lang-de) .de,body.lang-de .en{display:none!important}
+.wrap{width:100%;max-width:var(--page);margin-inline:auto;padding-inline:var(--pad)}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+button{font:inherit;letter-spacing:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+
+.top{display:flex;align-items:center;gap:14px;padding-block:16px 0}
+.back{flex:none;white-space:nowrap;border:1px solid var(--line-2);border-radius:999px;padding:6px 15px;font-size:var(--fs-small);font-weight:500;color:var(--accent);text-decoration:none;background:var(--surface)}
+.back:hover{background:var(--soft)}
+.tag{font-size:var(--fs-micro);line-height:1.3;color:var(--ink-3);text-wrap:balance}
+.langsw{display:flex;gap:2px;margin-left:auto}
+.langsw button{appearance:none;background:none;border:0;cursor:pointer;font-size:var(--fs-micro);font-weight:500;letter-spacing:.02em;color:var(--ink-3);padding:8px 9px}
+.langsw button:hover,.langsw button[aria-pressed=true]{color:var(--ink)}
+.langsw button[aria-pressed=true]{text-decoration:underline;text-underline-offset:.4em;text-decoration-thickness:2px;text-decoration-color:var(--sun)}
+h1{margin:18px 0 0;font-size:var(--fs-title);line-height:1.1;letter-spacing:-.026em;font-weight:400;text-wrap:balance}
+.lead{margin:10px 0 0;max-width:46em;font-size:var(--fs-lead);line-height:1.45;letter-spacing:-.016em;color:var(--ink-2);text-wrap:pretty}
+.basis{margin:6px 0 18px;font-size:var(--fs-small);line-height:1.45;color:var(--ink-3)}
+a{color:var(--accent);text-underline-offset:.18em}
+
+.show{position:relative;width:min(1400px,100% - 2*clamp(0px,2.2vw,32px));margin-inline:auto}
+.stage{position:relative;overflow:hidden;border-radius:14px;background:var(--soft);touch-action:pan-y}
+canvas{display:block;width:100%;height:100%}
+.labels{position:absolute;inset:0;pointer-events:none;font-size:calc(15px*var(--k,1));line-height:1.25}
+.lab{position:absolute;white-space:nowrap;color:var(--ink);text-shadow:0 0 4px var(--halo),0 0 4px var(--halo),0 0 9px var(--halo),0 0 12px var(--halo)}
+.lab b{display:block;font-weight:600;font-size:1.2em;letter-spacing:-.018em}
+.lab span{display:block;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.lab.center{transform:translate(-50%,-100%);text-align:center}.lab.left{transform:translate(0,-100%)}
+.lab.spills span{color:var(--accent);font-weight:600}
+.lab.framed{display:flex;align-items:baseline;gap:.6em}.lab.framed b{font-size:1.12em}.lab.stack{display:block}
+.note{position:absolute;white-space:nowrap;color:var(--earth-text);font-size:.92em}
+.note.omo{color:var(--accent);font-style:italic;text-shadow:0 0 4px var(--halo),0 0 8px var(--halo)}
+.note.rim{color:var(--accent);opacity:0;transition:opacity .35s;font-size:.8em;font-variant-numeric:tabular-nums}
+.note.omo.above{transform:translateX(-50%)}
+.note.nile{transform:translate(-100%,0);opacity:.72;transition:opacity .4s}.note.nile.on{opacity:1;font-weight:600}
+
+.panel{container-type:inline-size;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.story{margin:0 0 8px;font-size:var(--fs-small);line-height:1.4;color:var(--ink-2);min-height:2.8em;text-wrap:pretty}
+.controls{display:flex;align-items:center;gap:16px}
+.play{flex:none;width:54px;height:54px;border:0;border-radius:50%;background:var(--sun);cursor:pointer;display:grid;place-items:center;transition:transform .15s,background .15s}
+.play:hover{transform:scale(1.05)}.play svg{width:28px;height:28px;fill:#fff}
+@media (prefers-color-scheme:dark){.play svg{fill:#171b29}}
+.play .i-pause,.play.on .i-play{display:none}.play.on .i-pause{display:inline}
+.rain{flex:1;min-width:0}
+.rain-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-size:var(--fs-small)}
+.rain-head label{font-weight:600}.rain-head output{font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap}.rain-head output b{font-weight:600;color:var(--ink)}
+@container (max-width:410px){.rain-head output span{display:none}}
+@container (max-width:345px){.scale .more{display:none}.controls{gap:12px}}
+.rain input{appearance:none;-webkit-appearance:none;display:block;width:100%;height:28px;margin:0;background:none;cursor:pointer}
+.rain input::-webkit-slider-runnable-track{height:7px;border-radius:9px;background:linear-gradient(90deg,var(--dry),var(--mid) 48%,var(--wet))}
+.rain input::-moz-range-track{height:7px;border-radius:9px;background:linear-gradient(90deg,var(--dry),var(--mid) 48%,var(--wet))}
+.rain input::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;margin-top:-8.5px;border-radius:50%;background:var(--surface);border:5px solid var(--accent);box-shadow:0 1px 4px rgba(40,28,20,.3)}
+.rain input::-moz-range-thumb{box-sizing:border-box;width:24px;height:24px;border-radius:50%;background:var(--surface);border:5px solid var(--accent)}
+.scale{position:relative;display:flex;justify-content:space-between;font-size:var(--fs-micro);line-height:1.3;color:var(--ink-3)}
+.scale i{position:absolute;left:calc(12px + (100% - 24px)*25/40);transform:translateX(-50%);font-style:normal;white-space:nowrap}
+.scale::after{content:"";position:absolute;left:calc(12px + (100% - 24px)*20/40);width:calc((100% - 24px)*10/40);top:-8px;height:6px;border:1.5px solid var(--ink-3);border-top:0;border-radius:0 0 3px 3px}   /* bracket: +20 to +30 % */
+.reset{flex:none;width:40px;height:40px;border:1px solid var(--line-2);border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center}
+.reset:hover{background:var(--soft)}.reset svg{width:21px;height:21px;fill:none;stroke:var(--ink-2);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.pace{margin:10px 0 0;font-size:var(--fs-micro);color:var(--ink-3)}
+.wide .panel{position:absolute;left:1.8%;bottom:3.2%;width:clamp(330px,37%,470px);padding:14px 20px 12px 18px;border-radius:14px;box-shadow:0 10px 30px rgba(20,12,6,.28)}
+.narrow{width:100%}.narrow .stage{border-radius:0}.narrow .panel{border-width:1px 0;padding:10px 20px 12px}.narrow .panel>*{max-width:600px;margin-inline:auto}.narrow .pace{margin-top:6px}
+@media (min-height:560px){.narrow .panel{position:sticky;bottom:0;z-index:2}}
+@media (max-width:600px){.lead{font-size:1rem;line-height:1.4;margin:8px 0 0}.basis{margin-bottom:14px}h1{margin-top:14px}}
+
+.notes{padding-block:20px 60px}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:500;padding:6px 0}
+details p{max-width:44em;margin:.6em 0}.fine{font-size:var(--fs-small);color:var(--ink-3)}
+.scroll{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font-size:var(--fs-small);font-variant-numeric:tabular-nums;min-width:760px;width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:right;vertical-align:bottom;line-height:1.3}
+th:first-child,td:first-child{text-align:left;padding-left:0}thead th{font-weight:500;color:var(--ink-3)}tbody th{font-weight:600;white-space:nowrap}thead th:last-child{min-width:13em}
+
+/* only in the website copy: header, sky and footer as on the site's other pages */
+:root{--sky-0:#e8eef0;--sky-1:#f1eef4;--m1:#464549;--m2:#6a675b;--m3:#9a8e75;--m4:#a18b3a;--m5:#c0613b;--m-line:#2e241e;
+  --fr-cloud:#e4d5b0;--fr-mist:#c2bcb0;--fr-shade:#4b3516;--fr-olive:#715c23;--fr-umber:#2d1a0e;--fr-moss:#a18b3a;--fr-khaki:#9a8e75;--fr-sage:#6a675b;--fr-slate:#464549;--fr-rust:#863b1b}
+@media (prefers-color-scheme:dark){:root{--sky-0:#111523;--sky-1:#1c1b2f;--m1:#7d7a86;--m2:#8f8a7c;--m3:#9a8e75;--m4:#c3b063;--m5:#ec9577;--m-line:#efe8df}}
+body{background:var(--bg) linear-gradient(180deg,var(--sky-0) 0,var(--sky-1) 240px,var(--bg) 620px) no-repeat}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:4px;font-size:var(--fs-small);font-weight:500;text-decoration:none}.skip:focus{top:12px}
+.head{display:flex;align-items:center;gap:clamp(14px,2.4vw,36px);height:68px}
+.brand{display:inline-flex;align-items:center;gap:12px;margin-right:auto;color:var(--ink);text-decoration:none}
+.brand .mark{display:block;flex:none;width:48px;height:33px}.brand-name{font-size:1.0625rem;font-weight:600;letter-spacing:-.02em;white-space:nowrap}
+.mark .s1{fill:var(--m1)}.mark .s2{fill:var(--m2)}.mark .s3{fill:var(--m3)}.mark .s4{fill:var(--m4)}.mark .s5{fill:var(--m5)}.mark .hz{fill:var(--m-line)}
+.nav{display:flex;align-items:center;gap:clamp(14px,1.75vw,26px)}
+.nav a{position:relative;color:var(--ink-2);text-decoration:none;font-size:var(--fs-small);letter-spacing:-.006em;padding:8px 0;white-space:nowrap}.nav a:hover,.nav a[aria-current=page]{color:var(--ink)}
+.nav a[aria-current=page]::after{content:"";position:absolute;left:50%;bottom:-3px;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:var(--sun)}
+.langsw{align-items:center;margin-left:0;padding-left:clamp(10px,1.4vw,22px);border-left:1px solid var(--line-2)}.langsw button{padding:8px 6px}.langsw button[aria-pressed=true]{text-decoration:none}
+.back{display:none}
+@media (max-width:1060px){.nav{display:none}.back{display:block}.langsw{padding:0;border:0}}
+@media (max-width:600px){.brand .mark{width:42px;height:29px}}@media (max-width:460px){.brand-name{display:none}}
+h1{margin-top:6px}
+.basis .tag{display:inline-block;margin-right:.5em;border:1px solid var(--line-2);border-radius:999px;padding:1px 9px;line-height:1.4;font-weight:500;color:var(--ink-2)}
+.band{display:flex;height:4px}.band span{display:block;height:100%}
+.foot-base{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 28px;padding-block:28px 44px;font-size:var(--fs-micro);line-height:1.55;color:var(--ink-3)}.foot-base p{margin:0}.foot-base a{color:var(--ink-2);text-decoration:none}.foot-base a:hover{color:var(--ink)}
+</style>
+</head>
+<body class="lang-en">
+<a class="skip" href="#main"><span class="en">Skip to content</span><span class="de">Zum Inhalt springen</span></a>
+<header class="site-head">
+  <div class="wrap head">
+    <a class="brand" href="/" aria-label="Markus L. Fischer — home"><svg class="mark" viewBox="0 18.35 120 82.05" aria-hidden="true" focusable="false"><clipPath id="hz-r"><rect width="120" height="96"/></clipPath><g clip-path="url(#hz-r)"><rect class="s s1" x="10" y="86" width="12" height="12"/><rect class="s s2" x="26.5" y="68.5" width="15" height="15" rx="1.88"/><rect class="s s3" x="45.62" y="51.62" width="18.75" height="18.75" rx="4.69"/><rect class="s s4" x="66.28" y="35.28" width="23.44" height="23.44" rx="8.79"/><rect class="s s5" x="87.35" y="19.35" width="29.3" height="29.3" rx="14.65"/></g><rect class="hz" y="96" width="120" height="3.4" rx="1.7"/></svg><span class="brand-name" aria-hidden="true">Markus L. Fischer</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#ueber"><span class="en">About</span><span class="de">Über</span></a><a href="/#publikationen"><span class="en">Research</span><span class="de">Forschung</span></a><a href="/#expertise">Expertise</a><a href="/#geonews">GeoNews</a><a href="/#geoblog">GeoBlog</a><a href="/#geolab" aria-current="page">GeoLab</a><a href="/#klettergeologie">GeoCrimps</a>
+    </nav>
+    <div class="langsw" role="group" aria-label="Language / Sprache"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="de" aria-pressed="false">DE</button></div>
+    <a class="back" href="/#geolab"><span aria-hidden="true">←</span> GeoLab</a>
+  </div>
+</header>
+<main id="main">
+  <div class="wrap intro">
+    <h1><span class="en">Fill and spill: the rift’s lake staircase</span><span class="de">Fill and Spill: die Seentreppe im Rift</span></h1>
+    <p class="lead en">A long section through the rift, from the Ethiopian Highlands to Lake Turkana. More rain makes the lakes rise. Once a basin is full, it spills over and fills the next.</p>
+    <p class="lead de">Ein Längsschnitt durch das Rift, vom äthiopischen Hochland bis zum Turkanasee. Mehr Regen lässt die Seen steigen. Ist ein Becken voll, läuft es über und füllt das nächste.</p>
+    <p class="basis"><span class="tag"><span class="en">Prototype</span><span class="de">Prototyp</span></span> <span class="en">Based on the lake balance model in </span><span class="de">Grundlage ist das Seebilanzmodell aus </span><a href="https://doi.org/10.3389/feart.2020.00197">Fischer et al. (2020), Frontiers in Earth Science</a></p>
+  </div>
+  <section class="show" aria-labelledby="ctl-title">
+    <div class="stage" id="stage"><canvas id="scene" role="img"></canvas><div class="labels" id="labels" aria-hidden="true"></div></div>
+    <div class="panel" id="panel">
+      <h2 class="vh" id="ctl-title"><span class="en">Controls</span><span class="de">Steuerung</span></h2>
+      <p class="story" id="story" aria-live="polite"></p>
+      <div class="controls">
+        <button type="button" class="play" id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M8 5.2v13.6L19 12z"/><path class="i-pause" d="M7 5.5h3.6v13H7zM13.4 5.5H17v13h-3.6z"/></svg></button>
+        <div class="rain">
+          <div class="rain-head"><label for="rain"><span class="en">Rain</span><span class="de">Regen</span></label><output id="rain-out" for="rain"><b></b><span></span></output></div>
+          <input type="range" id="rain" min="0" max="40" step="1" value="0">
+          <div class="scale" aria-hidden="true"><span class="en">today</span><span class="de">heute</span><i><span class="en"><span class="more">African </span>Humid Period</span><span class="de"><span class="more">Afrikanische </span>Feuchtzeit</span></i></div>
+        </div>
+        <button type="button" class="reset" id="reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.2 12a6.8 6.8 0 1 0 2.3-5.1M5 4.2v4.2h4.2"/></svg></button>
+      </div>
+      <p class="pace"><span class="en">Time lapse: 1 second = 10 years</span><span class="de">Zeitraffer: 1 Sekunde = 10 Jahre</span></p>
+    </div>
+  </section>
+  <div class="wrap notes">
+    <details>
+      <summary><span class="en">How the model works</span><span class="de">So rechnet das Modell</span></summary>
+      <div class="en">
+        <p>Each lake is a tub with a rim. It gains rain, runoff from its catchment and the overflow of the lakes above it. It loses water by evaporation and seepage. Whatever would rise above the rim runs on to the next lake.</p>
+        <p>For Abaya, Chamo and Chew Bahir all values come from the study: catchment, rain, evaporation, seepage and rims. When it rains more there, more water also evaporates on land. The study gives two reasons: denser vegetation (7 to 15% of today’s rain, here 11%) and, at Chew Bahir, a third rainy season (168&nbsp;mm a year). For the slider the model assumes that both grow with the rain and are complete from +20% on.</p>
+        <p>Marked on the slider: 20 to 30% more rain than today. According to the study, Chew Bahir needed this much to spill over in the African Humid Period, about 15,000 to 5,000 years ago. The pace follows the study as well: Chew Bahir fills within decades and, back at today’s rain, dries out in about 45 years.</p>
+        <p>Turkana and Suguta are added with values from other work, without denser vegetation. Both then start to spill over close to the values that Figure 1 of the study compiles (+20% and +21 to 26%).</p>
+      </div>
+      <div class="de">
+        <p>Jeder See ist eine Wanne mit Rand. Er bekommt Regen, Abfluss aus seinem Einzugsgebiet und den Überlauf der Seen darüber. Er verliert Wasser durch Verdunstung und Versickerung. Was über den Rand steigen würde, läuft weiter in den nächsten See.</p>
+        <p>Für Abaya, Chamo und Chew Bahir stammen alle Werte aus der Studie: Einzugsgebiet, Regen, Verdunstung, Versickerung und Ränder. Regnet es dort mehr, verdunstet auch auf dem Land mehr. Die Studie nennt zwei Gründe: dichtere Vegetation (7 bis 15&nbsp;% des heutigen Regens, hier 11&nbsp;%) und am Chew Bahir eine dritte Regenzeit (168&nbsp;mm im Jahr). Für den Regler nimmt das Modell an, dass beides mit dem Regen wächst und ab +20&nbsp;% voll erreicht ist.</p>
+        <p>Am Regler markiert: 20 bis 30&nbsp;% mehr Regen als heute. So viel war nach der Studie nötig, damit Chew Bahir in der Afrikanischen Feuchtzeit überlief, vor etwa 15.000 bis 5.000 Jahren. Auch das Tempo folgt der Studie: Chew Bahir füllt sich in Jahrzehnten und trocknet bei heutigem Regen in etwa 45 Jahren wieder aus.</p>
+        <p>Turkana und Suguta sind mit Werten aus anderen Arbeiten ergänzt, ohne dichtere Vegetation. Beide laufen dann nahe bei den Werten über, die Abbildung 1 der Studie zusammenstellt (+20&nbsp;% und +21 bis 26&nbsp;%).</p>
+      </div>
+      <div class="scroll" tabindex="0"><table id="numbers"></table></div>
+      <p class="fine en">The study: Fischer, M. L., Markowska, M., Bachofer, F., Foerster, V. E., Asrat, A., Zielhofer, C., Trauth, M. H. and Junginger, A. (2020). Determining the Pace and Magnitude of Lake Level Changes in Southern Ethiopia Over the Last 20,000 Years Using Lake Balance Modeling and SEBAL. Frontiers in Earth Science 8, 197. <a href="https://doi.org/10.3389/feart.2020.00197">doi.org/10.3389/feart.2020.00197</a></p>
+      <p class="fine en">Other sources: Junginger &amp; Trauth (2013) for catchment, rain and evaporation of Suguta. Olaka et al. (2010) for the evaporation of Lake Turkana. Rain of Turkana: TRMM 2B31. Catchment of Turkana, rims of Turkana and Suguta: SRTM catchment analysis by Fischer (2022). Section and basin shapes: SRTM elevation, 1 km. Distances and heights are stretched piece by piece so that the small lakes stay visible. Lake beds below today’s surface are simplified.</p>
+      <p class="fine de">Die Studie: Fischer, M. L., Markowska, M., Bachofer, F., Foerster, V. E., Asrat, A., Zielhofer, C., Trauth, M. H. und Junginger, A. (2020). Determining the Pace and Magnitude of Lake Level Changes in Southern Ethiopia Over the Last 20,000 Years Using Lake Balance Modeling and SEBAL. Frontiers in Earth Science 8, 197. <a href="https://doi.org/10.3389/feart.2020.00197">doi.org/10.3389/feart.2020.00197</a></p>
+      <p class="fine de">Weitere Quellen: Junginger &amp; Trauth (2013) für Einzugsgebiet, Regen und Verdunstung von Suguta. Olaka et al. (2010) für die Verdunstung des Turkanasees. Regen von Turkana: TRMM 2B31. Einzugsgebiet von Turkana, Ränder von Turkana und Suguta: Einzugsgebietsanalyse mit SRTM von Fischer (2022). Schnitt und Beckenformen: SRTM-Höhendaten, 1 km. Längen und Höhen sind abschnittsweise gestreckt, damit auch die kleinen Seen zu sehen sind. Seeböden unter dem heutigen Wasserspiegel sind vereinfacht.</p>
+    </details>
+  </div>
+</main>
+<footer>
+  <div class="band" aria-hidden="true"><span style="flex:9;background:var(--fr-umber)"></span><span style="flex:12;background:var(--fr-shade)"></span><span style="flex:9;background:var(--fr-slate)"></span><span style="flex:3;background:var(--fr-rust)"></span><span style="flex:9;background:var(--fr-olive)"></span><span style="flex:13;background:var(--fr-sage)"></span><span style="flex:10;background:var(--fr-khaki)"></span><span style="flex:6;background:var(--fr-moss)"></span><span style="flex:14;background:var(--fr-mist)"></span><span style="flex:15;background:var(--fr-cloud)"></span></div>
+  <div class="wrap foot-base">
+    <p>© 2026 Markus L. Fischer · <span class="en">University of Potsdam</span><span class="de">Universität Potsdam</span> · <a href="/#geolab">GeoLab</a> · <a href="/">mlfischer.github.io</a></p>
+    <p><span class="en">Set in Inter. Colours measured from Ernst Haeckel's watercolour “Urwald am Blauen Fluß (Kelany-Ganga)”, Ceylon 1882.</span><span class="de">Gesetzt in Inter. Farben gemessen an Ernst Haeckels Aquarell „Urwald am Blauen Fluß (Kelany-Ganga)“, Ceylon 1882.</span></p>
+  </div>
+</footer>
+<script>/* made by data-raw/2_sections.js from SRTM 1 km, TRMM 2B31 and data-raw/lakes.json; do not edit */
+var RIFT = {"fullAt":1.2,"lakes":[{"id":"abaya","name":{"en":"Abaya","de":"Abaya"},"to":"chamo","catchment":16203.8,"rainLand":1407,"rainLake":1407,"evap":1513,"seep":260,"vegetation":0.11,"season":0,"src":"F20","rim":1194,"today":1176,"h":[1169,1170,1171,1172,1173,1174,1175,1176,1177,1178,1179,1180,1181,1182,1183,1184,1185,1186,1187,1188,1189,1190,1191,1192,1193,1194],"area":[0,154.4,308.9,463.3,617.8,772.2,926.7,1081.1,1085.8,1097.4,1123,1158.6,1197.8,1236.4,1274.9,1312,1349.2,1384.4,1416,1443.3,1466.7,1487.5,1506.9,1525,1541.8,1557.1],"vol":[0,0.077,0.309,0.695,1.236,1.931,2.78,3.784,5.951,7.048,8.171,9.33,10.528,11.764,13.039,14.351,15.7,17.085,18.501,19.944,21.411,22.898,24.405,25.93,27.472,29.029]},{"id":"chamo","name":{"en":"Chamo","de":"Chamo"},"to":"chewbahir","catchment":1793.2,"rainLand":1210.5,"rainLake":1210.5,"evap":1550,"seep":80,"vegetation":0.11,"season":0,"src":"F20","rim":1123,"today":1109,"h":[1095,1096,1097,1098,1099,1100,1101,1102,1103,1104,1105,1106,1107,1108,1109,1110,1111,1112,1113,1114,1115,1116,1117,1118,1119,1120,1121,1122,1123],"area":[0,22.2,44.4,66.6,88.8,111,133.1,155.3,177.5,199.7,221.9,244.1,266.3,288.5,310.7,311.6,312.9,315.4,319.2,324.5,330.7,337.8,345.8,354.5,363,371.7,379.9,387.7,394.6],"vol":[0,0.011,0.044,0.1,0.178,0.277,0.399,0.544,0.71,0.899,1.11,1.343,1.598,1.875,2.175,2.797,3.11,3.425,3.745,4.069,4.4,4.738,5.083,5.438,5.801,6.173,6.553,6.94,7.335]},{"id":"chewbahir","name":{"en":"Chew Bahir","de":"Chew Bahir"},"to":"turkana","catchment":20649.7,"rainLand":916.5,"rainLake":916.5,"evap":1908,"seep":24.3,"vegetation":0.11,"season":167.6,"src":"F20","rim":543,"today":null,"h":[498,499,500,501,502,503,504,505,506,507,508,509,510,511,512,513,514,515,516,517,518,519,520,521,522,523,524,525,526,527,528,529,530,531,532,533,534,535,536,537,538,539,540,541,542,543],"area":[0,670.1,829.7,960.8,1070.6,1165.6,1245.3,1312.4,1370.1,1420,1464.2,1503,1537.8,1569.8,1600,1629.1,1657.9,1688.3,1721.3,1756.5,1794,1833,1873.2,1912.7,1950.3,1985.4,2017.2,2045.9,2072.2,2097.8,2123.3,2148.3,2173.5,2198.7,2224,2249.4,2274.5,2298.8,2322.1,2345.4,2369.3,2393.1,2416.7,2439.7,2463,2486.2],"vol":[0,1.16,1.989,2.95,4.021,5.187,6.432,7.744,9.114,10.534,11.998,13.502,15.039,16.609,18.209,19.838,21.496,23.185,24.906,26.662,28.456,30.289,32.162,34.075,36.026,38.011,40.028,42.074,44.146,46.244,48.367,50.516,52.689,54.888,57.112,59.361,61.636,63.934,66.257,68.602,70.971,73.364,75.781,78.221,80.684,83.17]},{"id":"turkana","name":{"en":"Turkana","de":"Turkana"},"to":null,"catchment":148447,"rainLand":1151,"rainLake":331,"evap":2300,"seep":0,"vegetation":0,"season":0,"src":"O10","rim":455.75,"today":362,"h":[253,257,261,265,269,273,277,281,285,289,293,297,301,305,309,313,317,321,325,329,333,337,341,345,349,353,357,361,362,364,366,368,370,372,374,376,378,380,382,384,386,388,390,392,394,396,398,400,402,404,406,408,410,412,414,416,418,420,422,424,426,428,430,432,434,436,438,440,442,444,446,448,450,452,454,455.75],"area":[0,3.4,16.8,43.2,84.2,141.4,216,308.9,421.2,553.7,707.2,882.4,1080,1300.7,1544.9,1813.4,2106.6,2425,2769.2,3139.7,3536.9,3961.2,4413.1,4893,5401.3,5938.4,6504.6,7100.4,7254,7410.1,7695.8,8178.4,8800.7,9331,9707.8,10090.5,10457.1,10747,11049.6,11328.4,11605.5,11862.9,12097.4,12329.3,12570.6,12821.2,13114.3,13381.9,13611.2,13857.6,14100.5,14330.6,14568.5,14829.4,15062.1,15330.6,15548,15783.2,16022.8,16274.2,16544.4,16823.9,17111.1,17408.5,17740,18086.9,18466,18933.7,19435.4,19933.7,20341.8,20717.6,21092.6,21487.1,21890.9,22186.6],"vol":[0,0,0,0.2,0.4,0.9,1.6,2.6,4.1,6,8.5,11.7,15.6,20.4,26,32.7,40.6,49.6,60,71.8,85.2,100.2,116.9,135.5,156.1,178.7,203.6,230.8,238,252.7,267.8,283.6,300.6,318.8,337.8,357.6,378.1,399.3,421.1,443.5,466.5,489.9,513.9,538.3,563.2,588.6,614.5,641,668,695.5,723.5,751.9,780.8,810.2,840.1,870.5,901.3,932.7,964.5,996.8,1029.6,1063,1096.9,1131.4,1166.6,1202.4,1238.9,1276.3,1314.7,1354.1,1394.4,1435.4,1477.2,1519.8,1563.2,1601.8]},{"id":"suguta","name":{"en":"Suguta","de":"Suguta"},"to":"turkana","catchment":12986,"rainLand":856.5,"rainLake":856.5,"evap":2209,"seep":0,"vegetation":0,"season":0,"src":"J13","rim":583.7,"today":null,"h":[275,277,279,281,283,285,287,289,291,293,295,297,299,301,303,305,307,309,311,313,315,317,319,321,323,325,327,329,331,333,335,337,339,341,343,345,347,349,351,353,355,357,359,361,363,365,367,369,371,373,375,377,379,381,383,385,387,389,391,393,395,397,399,401,403,405,407,409,411,413,415,417,419,421,423,425,427,429,431,433,435,437,439,441,443,445,447,449,451,453,455,457,459,461,463,465,467,469,471,473,475,477,479,481,483,485,487,489,491,493,495,497,499,501,503,505,507,509,511,513,515,517,519,521,523,525,527,529,531,533,535,537,539,541,543,545,547,549,551,553,555,557,559,561,563,565,567,569,571,573,575,577,579,581,583,583.7],"area":[0,110.2,229,269.1,303.3,319.6,342.6,366.5,392.2,416.1,439.2,459.7,475.9,489.6,511,528,548.6,565.6,582.7,600.7,621.2,634,653.7,673.3,688.7,709.2,724.6,741.7,753.6,769.9,781.8,804.1,816.9,830.6,841.7,869,888.7,909.2,927.1,940.8,961.3,980.1,996.3,1015.1,1033.1,1053.6,1069,1084.4,1104,1121.1,1141.6,1155.3,1167.3,1186.9,1207.4,1218.5,1233.9,1244.2,1261.3,1273.2,1292.9,1305.7,1319.4,1328.8,1340.7,1352.7,1365.5,1374.1,1382.6,1397.1,1405.7,1416.8,1427.9,1439,1445,1451.8,1456.9,1467.2,1474,1482.6,1492,1498.8,1517.6,1525.3,1537.3,1545,1552.7,1562.9,1573.2,1578.3,1588.5,1594.5,1598.8,1609.1,1615.9,1627,1638.1,1648.4,1660.3,1670.6,1675.7,1687.7,1693.7,1700.5,1709.9,1721,1733,1744.9,1751.8,1765.4,1772.3,1776.5,1788.5,1797.1,1801.3,1812.4,1820.1,1830.4,1842.3,1851.7,1863.7,1875.7,1882.5,1890.2,1900.5,1908.1,1916.7,1926.1,1936.3,1945.7,1956.9,1968,1984.2,1995.3,2001.3,2008.1,2018.4,2027.8,2043.2,2055.1,2076.5,2091,2095.3,2104.7,2120.1,2134.6,2146.6,2162,2172.2,2180.8,2189.3,2202.1,2218.4,2234.6,2244.8,2245.7],"vol":[0,0.1,0.5,1,1.5,2.1,2.8,3.5,4.3,5.1,5.9,6.8,7.8,8.7,9.7,10.8,11.9,13,14.1,15.3,16.5,17.8,19.1,20.4,21.8,23.2,24.6,26.1,27.6,29.1,30.6,32.2,33.8,35.5,37.2,38.9,40.6,42.4,44.3,46.1,48,50,51.9,54,56,58.1,60.2,62.4,64.6,66.8,69,71.3,73.7,76,78.4,80.8,83.3,85.8,88.3,90.8,93.4,96,98.6,101.2,103.9,106.6,109.3,112.1,114.8,117.6,120.4,123.2,126.1,128.9,131.8,134.7,137.6,140.6,143.5,146.4,149.4,152.4,155.4,158.5,161.5,164.6,167.7,170.8,174,177.1,180.3,183.5,186.7,189.9,193.1,196.3,199.6,202.9,206.2,209.5,212.9,216.2,219.6,223,226.4,229.9,233.3,236.8,240.3,243.8,247.3,250.9,254.5,258,261.6,265.3,268.9,272.5,276.2,279.9,283.6,287.4,291.1,294.9,298.7,302.5,306.3,310.2,314,317.9,321.8,325.7,329.7,333.7,337.7,341.7,345.7,349.7,353.8,357.9,362,366.2,370.4,374.6,378.8,383.1,387.4,391.7,396,400.3,404.7,409.1,413.5,418,422.5,424]}],"main":{"km":[0,1.3,2.6,3.9,4.8,5.8,6.7,7.6,8.9,10.2,11.1,12.4,13.7,15,15.9,17.3,18.2,19.5,20.4,21.3,22.2,23.2,24.1,25,25.9,27.2,28.2,29.5,30.4,31.3,32.2,33.5,34.8,36.1,37.4,38.7,40,41,41.9,42.8,44.1,45.4,46.7,48,49.3,50.6,51.9,53.2,54.5,55.8,57.1,58.4,59.7,61,62,62.9,63.8,64.7,65.6,66.6,67.9,69.2,70.5,71.4,72.7,74,75.3,76.6,77.9,79.2,80.5,81.8,83.1,84.4,85.7,87,88.3,89.6,90.9,92.2,93.6,94.9,96.2,97.5,98.8,100.1,101.4,102.7,104,105.3,106.6,107.5,108.4,109.3,110.7,112,113.3,114.6,115.5,116.8,118.1,119.4,120.7,122,123.3,124.6,125.9,127.2,128.5,129.8,131.1,132.4,133.7,135,136.3,137.6,138.9,140.2,141.6,142.9,144.2,145.1,146,146.9,147.8,148.8,150.1,151,151.9,152.8,153.8,154.7,155.6,156.5,157.4,158.4,159.3,160.6,161.9,163.2,164.5,165.4,166.3,167.3,168.2,169.5,170.4,171.3,172.6,173.9,174.9,175.8,177.1,178.4,179.3,180.2,181.5,182.8,184.2,185.5,186.8,188.1,189.4,190.7,192,193.3,194.6,195.9,196.8,197.7,198.7,200,200.9,201.8,202.7,203.6,205,206.3,207.2,208.1,209.4,210.7,211.6,212.6,213.5,214.4,215.3,216.6,217.9,219.2,220.2,221.1,222,222.9,223.8,225.1,226.4,227.4,228.3,229.2,230.1,231.1,232,232.9,233.8,235.1,236.4,237.7,239,240.3,241.6,243,243.9,244.8,246.1,247.4,248.7,249.6,250.6,251.5,252.4,253.3,254.2,255.2,256.1,257,257.9,258.8,259.8,260.7,261.6,262.5,263.5,264.4,265.3,266.2,267.1,268.4,269.4,270.3,271.6,272.9,274.2,275.5,276.8,278.1,279.4,280.3,281.3,282.2,283.5,284.8,286.1,287.4,288.3,289.2,290.2,291.1,292,292.9,293.9,294.8,295.7,297,298.3,299.6,300.9,302.2,303.5,304.8,306.1,307.4,308.8,310.1,311.4,312.3,313.6,314.9,315.8,316.7,317.7,318.6,319.5,320.4,321.4,322.3,323.2,324.5,325.4,326.4,327.3,328.2,329.5,330.8,331.7,332.7,333.6,334.5,335.4,336.4,337.3,338.2,339.1,340.1,341,341.9,342.8,343.8,345.1,346,346.9,347.8,348.8,349.7,350.6,351.5,352.8,354.1,355.4,356.7,358.1,359.4,360.7,362,363.3,364.6,365.9,367.2,368.5,369.8,371.1,372.4,373.3,374.2,375.2,376.5,377.4,378.3,379.6,380.9,381.9,382.8,383.7,384.6,385.5,386.5,387.4,388.3,389.2,390.1,391.1,392,392.9,393.8,395.1,396.1,397,398.3,399.6,400.9,402.2,403.5,404.8,406.1,407.4,408.7,410,411.3,412.6,413.6,414.9,415.8,416.7,417.6,418.6,419.5,420.4,421.3,422.2,423.6,424.9,425.8,426.7,427.6,428.5,429.5,430.4,431.3,432.2,433.2,434.1,435,436.3,437.6,438.5,439.8,440.8,441.7,442.6,443.5,444.8,446.1,447.4,448.7,450.1,451.4,452.7,454,455.3,456.2,457.1,458,459,459.9,460.8,461.7,462.6,463.6,464.5,465.4,466.3,467.3,468.2,469.1,470.4,471.7,473,473.9,474.9,476.2,477.5,478.8,480.1,481.4,482.7,484,485.3,486.2,487.5,488.8,490.2,491.1,492,492.9,493.9,494.8,495.7,496.6,497.6,498.9,500.2,501.5,502.8,504.1,505,505.9,506.8,507.8,508.7,509.6,510.5,511.5,512.8,514.1,515.4,516.7,518,519.3,520.6,521.9,523.2,524.5,525.8,527.1,528.4,529.7,531,532.4,533.3,534.2,535.1,536.4,537.7,539,540.3,541.3,542.2,543.1,544,545,546.3,547.6,548.9,549.8,551.1,552.4,553.7,555,556.3,557.6,558.9,560.2,561.5,562.9,564.2,565.5,566.8,568.1,569.4,570.7,572,573.3,574.6,575.9,577.2,578.5,579.8,580.8,581.7,582.6,583.9,585.2,586.1,587.1,588,588.9,589.8,590.7,591.7,592.6,593.5,594.4,595.4,596.3,597.2,598.1,599,600,600.9,601.8,602.7,604,605.3,606.6,607.6,608.5,609.4,610.3,611.3,612.2,613.5,614.8,616.1,617.4,618.7,620,621.3,622.6,623.9,625.2,626.5,627.5,628.4,629.3,630.2,631.5,632.5,633.4,634.3,635.2,636.1,637.1,638,638.9,639.8,640.8,641.7,642.6,643.5,644.4,645.4,646.3,647.2,648.1,649,650,650.9,651.8,652.7,653.7,654.6,655.5,656.4,657.3,658.3,659.2,660.1,661,662,662.9,663.8,664.7,665.6,666.6,667.5,668.4,669.3,670.2,671.2,672.1,673,673.9,674.9,675.8,676.7,677.6,678.5,679.5,680.4,681.3,682.2,683.1,684.1,685.4,686.7,687.6,688.5,689.4,690.8,691.7,692.6,693.5,694.8,695.7,696.7,698,699.3,700.6,701.9,703.2,704.1,705.4,706.3,707.7,709,709.9,711.2,712.5,713.8,714.7,715.6,716.6,717.9,719.2,720.1,721.4,722.7,724,725.3,726.2,727.5,728.9,730.2,731.1,732.4,733.3,734.6,735.5,736.8,737.8,739.1,740.4,741.7,743,744.3,745.6,746.9,747.8,748.7,749.7,750.6,751.5,752.4,753.3,754.7,756,757.3,758.6,759.9,761.2,762.5,763.8,765.1,766.4,767.7,769,770.3,771.6,772.9,773.8,774.8,776.1,777.4,778.3,779.2,780.2,781.1,782,782.9,783.9,785.2,786.1,787,787.9,788.9,789.8,790.7,791.6,792.9,793.9,794.8,795.7,796.6,797.6,798.5,799.4,800.7,802,803.3,804.6,805.9,807.2,808.5,809.8,810.8,812.1,813,813.9,814.8,815.8,816.7,817.6,818.9,820.2,821.5,822.8,824.1,825.4,826.8,828.1,829.4,830.7,831.6,832.5,833.4,834.7,836,837,838.3,839.2,840.1,841.1,842.4,843.3,844.2,845.1,846.4,847.4,848.3,849.2,850.1,851.1,852,852.9,853.8,854.8,855.7,856.6,857.5,858.4,859.4,860.3,861.2,862.1,863.1,864,864.9,865.8,866.8,867.7,868.6,869.5,870.5,871.4,872.3,873.2,874.2,875.1,876,877.3,878.2,879.2,880.1,881,881.9,882.9,883.8,884.7,885.6,886.6,887.5,888.8,889.7,890.6,891.6,892.5,893.4,894.3,895.6,896.9,898.2,899.6,900.9,902.2,903.5,904.4,905.3,906.2,907.5,908.8,910.2,911.5,912.8,914.1,915.4,916.7,918,919.3,920.2,921.5,922.4,923.4,924.3,925.6,926.9,928.2,929.5,930.4,931.7,933,934.3,935.6,936.9,938.3,939.6,940.9,942.2,943.5,944.8,946.1,947.4,948.7,950,951.3,952.2,953.1,954.1,955,955.9,956.8,957.8,958.7],"z":[1670.7,1654.1,1653,1652.4,1660.3,1658,1659.1,1661.5,1674.6,1677.8,1677.3,1679.9,1680.5,1675.4,1676.9,1680.4,1686.6,1691.2,1696.7,1715.3,1729.3,1740.7,1747.6,1749.3,1756.8,1764.9,1765,1765.2,1764.1,1764.8,1764.4,1756.4,1717.2,1695.6,1684,1684,1684,1684,1684,1684,1684.1,1684.7,1684.1,1684.4,1685.7,1700.4,1712.3,1714.1,1734.4,1746.7,1755.5,1792.6,1844.9,1831.5,1836.5,1848.9,1861.4,1868.9,1867.2,1868.2,1875.3,1877.5,1854.9,1856.2,1856.3,1877,1876.7,1835.8,1819.5,1805.3,1753.9,1720.8,1701.1,1685.7,1657.7,1643.9,1616.4,1596.1,1569.7,1519.9,1466.5,1419.4,1394.6,1375.6,1394.3,1363.1,1282,1254.1,1247.3,1242.8,1242.2,1251.7,1267.5,1287.9,1339.5,1359.9,1279.8,1191.5,1178.3,1176,1175.5,1175.1,1174.7,1174.2,1173.8,1173.5,1173.1,1172.7,1172.4,1172.1,1171.8,1171.5,1171.3,1171,1170.8,1170.6,1170.4,1170.2,1170,1169.8,1169.7,1169.6,1169.5,1169.4,1169.4,1169.3,1169.2,1169.2,1169.1,1169.1,1169.1,1169,1169,1169,1169,1169,1169,1169,1169,1169,1169.1,1169.1,1169.2,1169.2,1169.3,1169.3,1169.4,1169.5,1169.6,1169.7,1169.8,1169.9,1170.1,1170.3,1170.4,1170.6,1170.8,1171,1171.3,1171.6,1171.9,1172.1,1172.5,1172.8,1173.1,1173.5,1173.9,1174.3,1174.6,1174.9,1175.2,1175.7,1176,1177.8,1188.9,1193,1193,1193,1193,1193,1194,1146.4,1117.4,1109,1107.3,1105.7,1104.2,1102.3,1100.6,1099.2,1098.2,1097.5,1096.9,1096.3,1095.9,1095.4,1095.1,1095,1095,1095,1095.1,1095.3,1095.6,1096,1096.4,1097.3,1098.3,1099.6,1101.1,1102.9,1104.9,1107.3,1109,1114.4,1116.9,1118.9,1122,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1123,1106,1097.6,1094.4,1066.6,1066.6,1037,995.6,979.7,952.2,952.2,952.2,952.2,952.2,952.2,952.2,952.2,952.2,952.2,952.2,952.2,952.2,952.2,918.7,918.7,885.5,885.5,885.5,847.7,834.3,829.9,829.9,829.9,824.9,824.9,824.9,824.9,824.9,824.9,824.9,824.9,824.9,824.9,824.9,824.9,821.6,808.4,808.4,808.4,808.4,808.4,808.4,808.4,808.4,808.4,808.4,786.6,757.8,757.8,757.8,757.8,757.8,757.8,757.8,757.8,757.8,757.8,674.2,661.6,610.3,610.3,597.2,597.2,597.2,597.2,597.2,597.2,581.5,579.9,577.1,567.6,567.6,567.6,567.6,567.6,567.6,528.6,525.6,524,522.8,521.5,521.3,520,519.9,519.3,517.7,517,519.6,519.2,517.3,516.4,514,510,506,504,503.9,504.2,503.3,502.9,502.8,502.1,501.6,501.3,502.3,501.1,499.7,499.7,499.7,499,498.8,498.5,498.2,498.4,498.9,499,499,499,498.4,499,498,498,498,498.4,498.5,498,498,498.2,498.6,498.8,498.5,498,498,498.3,498.2,498.4,498.7,498.1,498,498,498,498.1,498.1,498,498,498.1,498.3,498.5,498.2,498.1,498.1,498,498.5,498.4,499.6,500.1,500.8,502.2,503.5,504.8,506.2,507.3,508.8,509.9,510.6,511.6,513.5,514.2,515,516.2,517.1,518.7,521.3,523.5,525.7,528.9,537,539.5,539.6,543,542.3,541.4,532.5,532.5,532.5,529.8,529.8,528.3,525.6,523,520.5,515.3,515.2,515.2,512.1,512.1,510.3,510.3,510.3,510.3,500.2,496.5,496.5,492.6,490.9,490.9,490.6,484.8,480.8,480.8,480.8,480.8,477.9,473.1,465,465,465,465,464.2,454.7,446,441.5,433.3,430.1,425.4,420.2,414.4,412.6,409.7,407.8,408.9,397.5,393.1,393.3,388.2,383.8,381.6,379.9,374.5,372.5,370.7,368.9,365.6,362,357.6,353.3,349.1,345,340.9,337,332.9,329.2,325.6,322,318.6,315.3,312,308.9,305.8,302.9,300,297.3,294.6,292,290,288.4,286.7,284.4,282.2,280.7,279.1,277.7,276.4,275,273.8,272.4,271.2,270.1,269,267.8,266.8,265.8,264.9,264,263,262.2,261.4,260.7,259.6,258.7,257.9,257.3,256.7,256.3,255.8,255.4,255,254.5,254.1,253.8,253.5,253.3,253.2,253.1,253,253,253,253.1,253.2,253.3,253.4,253.6,253.9,254.2,254.4,254.8,255.1,255.5,255.9,256.4,256.9,257.4,258,258.6,259.2,259.9,260.6,261.4,262.2,263,263.9,264.8,265.8,266.8,267.8,268.9,270.1,271.2,272.4,273.6,274.9,276.4,277.7,279.1,280.5,282.2,283.7,285.3,286.9,288.5,290.4,292.2,294,295.8,297.7,299.8,301.8,303.8,305.8,308.2,310.3,312.5,314.8,317.1,319.7,322,324.5,327,329.5,332.3,336.1,340,342.8,345.6,348.4,353,355.9,358.9,362,364.6,364.6,365.3,365.3,366.6,366.9,368.1,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.5,368.7,368.7,369,369,369.2,369.3,369.6,369.8,370,370,370.2,370.4,371.2,372,373,373.8,374.9,374.9,374.9,374.9,374.9,374.9,374.9,374.9,375.1,375.5,377.5,379.4,381.3,383.9,388.8,392,399.2,405.3,412.8,419.7,427.2,430.9,431,431.3,434,435.3,435.4,435.6,435.7,435.9,436.1,437,437.7,438.4,438.6,438.8,439.4,439.7,440.1,441.5,442,442.2,443.1,443.6,444.7,445.5,446.4,448.6,449.4,450.7,451.7,451.8,452.2,453.1,453.1,453.1,453.1,453.1,453.1,453.1,453.1,453.1,453.1,453.1,453.1,453.1,453.1,453.1,453.1,453.1,454.1,455.8,454.5,452.5,452,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.8,451.6,449.6,448.8,448.4,448.4,448.1,447.9,447.6,446.9,446.8,446.8,446.8,446.6,446.4,446,445.7,445.7,445.7,445.7,445.5,445.5,445.5,445.5,445.5,445.3,445,445,445,445,445,445,445,445,445,445,445,445,445,445,445,445,445,445,445,445,445,445,445,445,445,445,445,444.6,443.8,442.5,442,441.5,440.4,440.4,440.4,440.4,440.4,439.5,438.2,438.2,438.2,438.2,437,436.7,436.7,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8,435.8],"hill":[1951,1950,1949,1948,1948,1949,1950,1952,1955,1959,1963,1968,1974,1980,1985,1991,1997,2002,2007,2012,2017,2022,2026,2030,2035,2038,2042,2044,2046,2046,2045,2044,2041,2037,2032,2028,2023,2018,2013,2008,2003,1997,1991,1984,1977,1970,1962,1955,1949,1943,1937,1933,1929,1926,1924,1922,1921,1919,1917,1914,1911,1907,1903,1898,1894,1889,1884,1879,1874,1870,1866,1862,1858,1853,1849,1845,1841,1836,1832,1827,1822,1816,1810,1804,1797,1790,1782,1774,1765,1755,1746,1736,1725,1715,1704,1693,1682,1672,1662,1653,1645,1639,1634,1630,1628,1626,1625,1625,1624,1623,1622,1621,1618,1616,1612,1608,1604,1600,1595,1591,1588,1585,1584,1583,1583,1585,1587,1590,1592,1596,1599,1602,1606,1610,1613,1617,1620,1624,1626,1629,1631,1633,1635,1637,1640,1643,1647,1652,1658,1666,1675,1685,1697,1712,1728,1745,1765,1786,1805,1825,1845,1865,1884,1902,1921,1938,1957,1977,1997,2018,2038,2057,2075,2090,2103,2110,2114,2112,2107,2098,2086,2073,2058,2043,2028,2013,1999,1985,1972,1959,1947,1934,1921,1909,1898,1887,1877,1868,1860,1852,1844,1835,1825,1815,1802,1788,1771,1754,1736,1718,1700,1681,1665,1649,1635,1622,1610,1599,1590,1582,1575,1569,1564,1559,1556,1553,1550,1547,1544,1541,1537,1534,1530,1526,1523,1519,1516,1514,1512,1511,1510,1511,1511,1511,1511,1512,1511,1511,1509,1507,1505,1502,1499,1495,1491,1486,1481,1476,1471,1466,1462,1458,1453,1449,1445,1441,1437,1432,1428,1424,1420,1416,1413,1411,1409,1407,1406,1406,1406,1406,1406,1407,1407,1407,1408,1408,1408,1408,1408,1407,1408,1408,1408,1409,1409,1409,1408,1408,1407,1406,1404,1402,1400,1397,1395,1393,1391,1389,1388,1386,1385,1384,1382,1380,1379,1376,1373,1370,1366,1361,1357,1351,1346,1340,1335,1330,1325,1320,1316,1311,1308,1304,1301,1298,1295,1292,1289,1286,1284,1281,1279,1276,1274,1272,1270,1268,1267,1265,1263,1261,1259,1255,1252,1247,1242,1235,1228,1219,1210,1199,1187,1174,1161,1147,1132,1118,1104,1090,1077,1065,1055,1045,1037,1029,1021,1014,1008,1000,993,985,978,970,964,957,951,945,939,932,925,918,909,901,892,882,873,864,856,848,840,832,823,815,806,797,789,780,773,766,760,755,751,747,745,743,741,740,738,737,736,734,733,731,729,728,726,724,722,720,719,717,715,713,712,710,708,706,704,702,700,698,696,694,692,690,687,685,683,681,678,676,674,673,671,670,669,669,669,668,668,668,667,666,664,662,659,656,652,647,642,636,629,621,614,606,599,591,585,579,574,570,567,564,562,561,561,560,561,561,561,560,559,557,555,552,547,543,537,531,525,518,511,504,496,489,481,474,466,460,453,447,441,436,432,428,425,422,420,419,417,416,415,414,414,413,412,411,410,409,408,407,407,406,406,405,405,404,404,404,404,404,404,404,404,404,405,405,405,405,406,406,406,407,408,410,411,414,416,419,422,426,429,433,436,439,441,444,446,448,450,451,452,454,455,456,458,459,461,463,465,467,469,471,473,476,478,480,481,482,484,485,485,486,486,485,485,484,484,483,482,481,480,479,478,477,476,475,474,472,471,470,468,467,465,464,462,460,459,457,456,455,454,453,452,451,450,449,447,445,442,440,437,435,432,430,428,426,425,424,423,423,423,423,424,424,426,427,428,429,430,430,431,431,431,432,433,434,435,437,439,441,443,445,447,449,450,451,452,453,454,455,457,458,460,462,463,464,465,466,466,466,466,466,467,468,470,473,477,482,487,493,500,507,516,524,533,542,552,561,571,580,589,597,605,612,618,623,628,632,635,639,641,644,646,649,651,653,655,656,658,659,660,661,662,662,663,663,664,664,664,664,663,663,662,661,659,658,656,654,652,649,647,643,640,636,632,629,625,621,617,613,609,605,601,596,592,588,584,580,576,572,569,565,562,559,556,554,551,549,546,544,542,540,539,537,536,535,534,533,531,530,529,528,527,526,525,524,523,522,521,520,519,518,517,516,515,514,513,512,510,509,508,506,505,504,503,502,501,500,500,499,499,499,499,499,499,500,501,502,503,504,506,507,509,510,511,512,514,515,516,517,518,519,520,521,522,523,524,525,526,526,527,527,527,527,526,526,525,523,522,520,518,516,513,511,508,505,502,499,497,494,492,490,488,487,485,484,484,483,483,482,482,482],"peak":[2234,2232,2233,2237,2245,2257,2273,2294,2320,2350,2381,2414,2446,2475,2501,2525,2544,2560,2574,2585,2594,2601,2608,2613,2618,2623,2627,2630,2633,2636,2638,2639,2641,2642,2644,2646,2648,2650,2652,2654,2656,2657,2657,2656,2652,2647,2640,2629,2618,2606,2595,2584,2575,2569,2566,2565,2565,2564,2561,2555,2544,2526,2500,2470,2433,2393,2349,2303,2258,2216,2177,2141,2111,2084,2062,2044,2030,2017,2007,2000,1993,1988,1985,1983,1980,1979,1977,1974,1970,1965,1958,1951,1943,1934,1924,1914,1904,1896,1888,1882,1878,1876,1878,1883,1891,1903,1920,1940,1962,1988,2014,2042,2072,2103,2133,2164,2195,2224,2253,2280,2305,2327,2346,2361,2374,2386,2395,2401,2406,2409,2413,2418,2424,2431,2440,2452,2465,2481,2498,2515,2532,2547,2562,2575,2588,2599,2610,2621,2633,2645,2657,2669,2682,2695,2708,2720,2730,2741,2752,2761,2771,2781,2790,2800,2812,2823,2835,2848,2861,2874,2888,2900,2911,2920,2929,2934,2937,2938,2936,2932,2927,2921,2913,2903,2893,2882,2869,2857,2843,2828,2812,2797,2782,2767,2753,2738,2722,2708,2694,2679,2664,2646,2625,2602,2576,2546,2513,2476,2436,2393,2351,2310,2269,2231,2195,2163,2135,2111,2089,2070,2054,2040,2028,2017,2008,2000,1993,1987,1982,1977,1973,1969,1965,1960,1955,1950,1946,1943,1943,1947,1953,1964,1977,1993,2012,2031,2047,2060,2070,2076,2079,2077,2069,2058,2046,2030,2014,1995,1973,1951,1929,1907,1884,1862,1839,1816,1795,1774,1754,1736,1718,1702,1687,1674,1664,1655,1647,1640,1636,1632,1630,1629,1629,1630,1631,1634,1636,1639,1642,1646,1648,1651,1653,1656,1657,1658,1659,1659,1659,1659,1658,1656,1654,1651,1648,1645,1641,1638,1636,1634,1632,1631,1630,1627,1625,1620,1613,1605,1598,1590,1582,1575,1567,1562,1557,1553,1550,1547,1543,1541,1539,1536,1534,1533,1530,1529,1528,1527,1525,1525,1523,1521,1520,1518,1517,1516,1514,1513,1512,1511,1510,1509,1507,1505,1503,1499,1495,1490,1485,1479,1473,1468,1462,1457,1453,1450,1446,1443,1440,1436,1434,1431,1430,1428,1428,1427,1425,1426,1425,1424,1423,1420,1418,1415,1412,1407,1402,1396,1390,1384,1376,1367,1360,1353,1345,1335,1325,1311,1294,1273,1246,1213,1178,1139,1097,1058,1022,989,962,940,922,909,900,892,886,881,876,871,866,860,855,850,844,839,833,829,824,820,815,811,808,804,801,798,796,793,791,790,788,787,787,787,786,786,786,785,784,783,782,780,778,776,774,773,772,771,771,772,772,772,773,773,773,772,771,770,769,767,766,765,764,763,763,764,765,766,767,769,771,773,774,776,777,778,779,779,780,780,779,777,774,769,762,753,742,730,716,702,687,674,661,649,638,628,619,611,604,598,592,587,582,578,574,570,567,563,560,558,556,554,552,550,549,548,548,547,546,546,545,544,544,543,541,539,537,534,532,528,525,522,519,516,514,512,510,509,510,511,513,517,523,529,537,547,557,568,578,589,600,611,622,632,642,652,662,671,679,687,693,699,705,710,714,719,723,727,732,736,739,743,746,749,751,753,754,756,757,757,757,758,757,757,757,756,755,754,753,751,750,748,747,746,744,743,743,742,742,742,742,742,742,742,742,742,742,742,741,740,740,739,737,735,732,728,723,718,711,703,694,686,676,666,656,646,637,628,619,611,606,601,598,596,596,597,600,602,605,608,612,615,619,622,627,633,639,646,653,661,670,678,686,695,704,713,723,735,748,764,783,803,827,853,879,905,929,949,967,982,991,1000,1006,1010,1015,1020,1024,1029,1036,1039,1044,1048,1050,1051,1053,1052,1051,1051,1050,1049,1052,1056,1061,1068,1076,1086,1097,1107,1116,1124,1130,1135,1139,1142,1143,1145,1146,1147,1149,1150,1152,1153,1155,1157,1159,1162,1164,1168,1172,1176,1181,1186,1190,1195,1199,1202,1204,1208,1210,1212,1215,1218,1221,1223,1225,1224,1221,1215,1205,1192,1176,1155,1132,1107,1079,1050,1022,995,970,948,928,913,902,895,891,888,887,888,889,889,889,888,885,881,876,868,858,846,832,816,800,783,766,751,737,724,713,704,695,689,683,679,676,674,674,674,674,676,677,677,678,678,677,676,675,674,673,673,672,673,673,674,675,676,677,677,678,678,679,679,680,681,682,684,685,685,686,685,685,684,683,684,685,689,694,701,709,718,728,739,749,757,766,774,782,789,794,799,801,802,801,796,790,782,771,760,749,737,725,713,702,691,681,672,663,656,651,647,644,642,641,640,641,641],"rain":[1091,1098,1106,1115,1124,1132,1141,1149,1157,1166,1174,1183,1190,1197,1204,1209,1215,1220,1226,1231,1236,1241,1245,1249,1251,1253,1254,1253,1250,1246,1241,1234,1226,1216,1206,1195,1184,1174,1164,1156,1148,1142,1138,1136,1136,1138,1142,1148,1155,1164,1173,1183,1193,1204,1216,1227,1238,1249,1259,1269,1278,1286,1293,1298,1302,1303,1303,1300,1295,1287,1277,1265,1251,1236,1219,1202,1185,1168,1152,1137,1124,1113,1104,1098,1094,1093,1094,1098,1105,1113,1124,1137,1152,1168,1187,1206,1228,1250,1274,1299,1324,1350,1375,1399,1421,1441,1458,1471,1480,1485,1484,1479,1470,1456,1439,1419,1397,1373,1348,1323,1298,1275,1253,1233,1214,1198,1183,1169,1158,1147,1138,1129,1120,1112,1104,1096,1088,1080,1073,1066,1061,1056,1053,1050,1049,1049,1049,1051,1053,1055,1058,1061,1064,1067,1070,1073,1076,1080,1083,1087,1091,1096,1100,1104,1109,1113,1117,1120,1123,1125,1127,1129,1130,1130,1129,1128,1127,1125,1122,1119,1116,1113,1110,1106,1102,1099,1095,1092,1089,1086,1083,1080,1078,1076,1074,1073,1073,1073,1074,1075,1076,1078,1080,1082,1085,1087,1089,1092,1095,1098,1100,1103,1106,1109,1112,1115,1117,1120,1122,1123,1124,1125,1125,1124,1123,1121,1119,1116,1113,1109,1104,1099,1093,1086,1078,1068,1056,1043,1028,1012,994,974,952,929,906,881,857,832,809,785,762,740,719,699,681,665,650,636,623,611,601,591,584,577,571,566,561,558,555,552,550,549,549,549,550,552,556,560,566,573,582,593,606,620,636,653,672,693,714,736,758,781,804,826,847,867,886,903,918,932,944,955,963,969,974,976,977,976,974,969,963,955,946,936,924,912,899,886,874,861,850,839,831,823,817,813,810,808,807,807,808,809,811,812,813,814,814,815,814,814,813,812,810,808,805,802,798,794,789,783,777,770,763,755,747,738,729,720,710,700,690,679,668,657,645,633,621,609,598,586,574,563,552,542,531,522,512,504,496,489,483,479,475,473,471,471,472,473,475,478,481,485,488,492,495,499,502,505,508,510,513,515,516,517,518,519,519,519,519,519,519,519,518,517,515,514,511,509,506,502,499,495,491,487,483,479,475,472,468,465,461,458,454,451,447,442,438,434,429,425,420,416,411,407,402,398,393,389,385,380,376,372,369,365,362,360,358,356,356,355,355,356,357,358,359,360,362,363,364,365,366,366,366,365,365,364,364,363,362,361,360,360,359,359,358,358,357,357,357,357,357,358,358,359,360,361,362,364,365,366,367,367,367,367,366,364,362,359,356,353,349,345,341,338,335,332,331,330,331,332,333,336,339,342,346,350,353,357,361,364,367,371,374,377,379,381,384,386,387,389,390,391,391,391,391,391,389,388,386,383,379,374,369,364,358,352,346,339,333,327,322,318,314,311,308,305,303,302,301,300,299,299,298,298,298,299,299,300,302,304,306,309,313,317,322,328,334,342,349,358,367,376,385,395,404,413,422,431,439,446,453,460,465,470,475,478,482,485,487,489,491,492,493,494,494,495,495,495,495,496,496,496,496,497,497,499,500,502,505,508,512,516,521,527,532,538,543,549,553,557,561,564,566,567,568,568,569,569,569,570,571,571,572,572,573,574,574,574,574,573,572,571,570,569,568,567,565,565,564,563,563,563,564,564,565,566,566,567,568,568,568,568,568,568,567,567,567,567,567,567,568,569,571,573,576,580,584,588,594,600,606,613,620,627,634,642,648,655,662,668,674,680,686,691,696,701,706,711,716,721,725,729,733,736,740,743,746,749,752,754,757,759,762,764,766,768,770,771,772,773,772,771,769,766,762,756,750,742,733,723,713,703,693,684,675,667,661,655,651,648,646,645,645,645,646,648,650,652,654,657,661,665,669,673,678,684,689,695,701,706,711,716,720,723,726,728,729,729,729,729,728,728,727,727,728,729,731,733,736,739,743,746,749,752,755,757,759,760,761,761,761,760,759,758,757,756,755,754,753,752,751,751,752,753,755,757,760,765,770,776,783,790,798,807,816,825,834,843,853,862,871,880,889,898,907,916,924,933,941,948,955,961,966,971,975,977,980,982,983,985,986,988,990,992,994,996,998,1001,1004,1006,1009,1011],"spans":{"abaya":[97,179],"chamo":[182,216],"chewbahir":[330,431],"turkana":[472,745]}},"suguta":{"km":[0,0.9,2.2,3.2,4.1,5.4,6.3,7.2,8.1,9.5,10.4,11.3,12.6,13.5,14.4,15.8,16.7,18,19.3,20.2,21.5,22.4,23.7,24.7,25.6,26.9,27.8,29.1,30,31,31.9,33.2,34.5,35.8,36.7,37.7,38.6,39.5,40.4,41.3,42.6,44,44.9,45.8,46.7,47.6,48.6,49.5,50.4,51.3,52.3,53.2,54.5,55.8,57.1,58.4,59.7,61,62.3,63.6,64.9,66.2,67.2,68.5,69.8,71.1,72.4,73.3,74.2,75.5,76.9,78.2,79.5,80.8,82.1,83.4,84.7,86,87.3,88.6,89.6,90.5,91.4,92.3,93.3,94.6,95.5,96.4,97.3,98.3,99.6,100.9,102.2,103.1,104.1,105.4,106.3,107.2,108.5,109.8,111.1,112,113.4,114.3,115.6,116.5,117.4,118.4,119.7,120.6,121.5,122.4,123.4,124.3,125.2,126.1,127,128,128.9,129.8,131.1,132,133.3,134.7,135.6,136.5,137.8,139.1,140,141,142.3,143.2,144.5,145.4,146.3,147.3,148.2,149.1,150.4,151.3,152.6,153.6,154.5,155.4,156.3,157.2,158.2,159.1,160,160.9,161.9,162.8,163.7,164.6,165.5,166.5,167.4,168.3,169.2,170.1,171.1],"z":[811.7,872.5,855.7,856.4,803.7,669,588.1,567.5,539.6,453,312.3,275.3,276.5,281.1,287.1,276,276.3,276.1,275.6,275.8,276,276.2,276.2,276.1,276.5,276.3,276.4,276.5,276.6,276.9,277.4,277.5,277.5,277.6,277.8,277.8,278.7,279.2,279.4,280,280.6,280.8,281.2,281.9,282.4,282.4,283,283.9,283.9,284.4,284.5,286.3,286.5,288.3,289.3,290.6,291.5,293.4,295.6,297.8,299.7,301,302.6,304.5,306.5,308.8,311.1,313.3,315.2,317.5,320.5,323.5,330.1,336.8,343.7,353,364.6,373.8,380.2,385.6,389.4,391.3,393.7,407.6,431.8,437.5,467.5,462.9,466.1,449.4,467.4,472.4,469.5,477.3,487.6,498.4,507.5,517.7,531.8,543.7,548.8,556.8,583.7,580.4,573.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,567.5,564.5,563.6,562.7,562.7,561.8,559.6,559.6,557.1,555.2,553.1,551.2,549.5,547.1,545.4,544.2,542.8,540.9,538.8,538.2,538.2,538.2,538.2,536.2,529.7,528.5,527.8,527.8,527.8],"hill":[981,983,985,987,990,993,996,1000,1005,1010,1015,1020,1025,1030,1036,1041,1046,1051,1056,1060,1065,1068,1071,1074,1077,1078,1078,1078,1078,1077,1075,1073,1071,1069,1069,1070,1072,1075,1079,1084,1091,1097,1103,1108,1113,1117,1119,1120,1120,1116,1110,1101,1088,1072,1054,1032,1010,987,966,945,926,911,899,889,881,874,870,866,863,859,855,851,847,843,838,832,827,822,816,811,806,800,795,790,785,781,779,776,775,775,775,776,777,778,779,779,779,779,780,781,782,784,788,792,797,802,805,808,809,809,807,803,798,792,787,781,776,772,768,765,762,759,756,753,749,746,743,739,736,733,731,729,727,725,723,722,720,719,717,716,715,713,712,712,711,710,710,710,709,709,709,709,709,708,708,707,707,707,707,706,706],"peak":[1515,1516,1518,1520,1521,1523,1524,1524,1523,1521,1517,1513,1507,1501,1494,1485,1477,1468,1459,1450,1441,1433,1425,1418,1411,1406,1400,1395,1390,1385,1380,1374,1369,1365,1362,1361,1360,1360,1362,1365,1368,1372,1375,1377,1380,1382,1382,1382,1381,1380,1378,1375,1371,1366,1362,1357,1352,1346,1339,1331,1323,1315,1306,1296,1285,1275,1266,1258,1251,1243,1236,1228,1221,1213,1205,1195,1186,1177,1168,1159,1152,1144,1139,1135,1133,1133,1133,1135,1137,1140,1142,1143,1142,1138,1133,1127,1119,1111,1102,1094,1088,1085,1083,1082,1082,1082,1082,1080,1076,1070,1061,1050,1039,1028,1016,1005,995,985,977,969,962,955,948,941,935,930,925,921,919,918,917,917,918,920,923,926,929,933,937,942,948,955,961,969,975,981,987,992,996,999,1000,1002,1003,1004,1004,1004,1004,1003,1003,1003,1002],"rain":[292,291,290,288,286,284,281,278,275,271,267,263,258,254,250,247,244,241,239,237,236,236,236,236,237,238,240,242,245,249,253,259,265,272,281,290,301,313,325,339,353,368,384,399,414,428,441,453,464,472,479,484,486,487,486,484,481,477,473,469,466,463,462,461,462,465,468,473,479,486,493,502,510,519,528,536,545,552,559,566,571,576,580,584,587,589,591,594,596,598,600,603,606,609,612,616,620,625,629,634,640,645,650,655,660,665,670,675,680,684,688,691,694,696,697,697,696,693,689,684,677,670,661,651,640,629,616,603,589,575,560,545,530,515,499,484,470,456,444,432,422,413,406,400,396,394,392,393,394,396,399,402,405,409,412,415,418,421,424,426,428],"spans":{"suguta":[7,101]}}};
+
+// Fill-and-spill model of six rift lakes. Creates one global: RiftModel.
+// A lake is a tub with a rim. Each year it gains runoff from its catchment, rain on its surface and the overflow of
+// the lakes above it. It loses evaporation and seepage. Whatever would rise above the rim runs on to the next lake.
+// Water balance as in Fischer et al. (2020), Front. Earth Sci. 8:197, doi 10.3389/feart.2020.00197.
+// Units: km2, km3, mm per year, years. rain = 1 means today's rain.
+var RiftModel = (function () {
+  "use strict";
+  var MM = 1e-6;                                                       // 1 mm on 1 km2 in km3
+
+  function interp(x, xs, ys) {
+    var n = xs.length, lo = 0, hi = n - 1, m;
+    if (!(x > xs[0])) return ys[0];
+    if (x >= xs[n - 1]) return ys[n - 1];
+    while (hi - lo > 1) { m = (lo + hi) >> 1; if (xs[m] <= x) lo = m; else hi = m; }
+    return ys[lo] + (ys[hi] - ys[lo]) * (x - xs[lo]) / (xs[hi] - xs[lo]);
+  }
+
+  // fullAt: rain from which the extra evaporation on land is complete.
+  function create(lakes, fullAt) {
+    var ids = lakes.map(function (l) { return l.id; });
+    lakes = lakes.map(function (l) {
+      var o = {}, k; for (k in l) o[k] = l[k];
+      var n = o.h.length - 1;
+      o.areaRim = o.area[n]; o.volRim = o.vol[n];
+      o.vol0 = o.today ? interp(o.today, o.h, o.vol) : 0;
+      o.area0 = o.today ? interp(o.today, o.h, o.area) : 0;
+      // Today's runoff is what keeps today's lake in balance at today's rain.
+      o.run0 = (o.evap + o.seep - o.rainLake) * o.area0 / (o.catchment - o.area0);
+      // With more rain more water evaporates on land: denser vegetation (share of today's rain), a third rainy season (mm per year).
+      o.extra = (o.vegetation || 0) * o.rainLand + (o.season || 0);
+      o.next = o.to ? ids.indexOf(o.to) : -1;
+      return o;
+    });
+    // Upstream lakes first.
+    var order = lakes.map(function (l, i) { return i; }), depth = function (i) { var d = 0; while (lakes[i].next >= 0) { i = lakes[i].next; d++; } return d; };
+    order.sort(function (a, b) { return depth(b) - depth(a) || a - b; });
+
+    // Runoff from the land, mm per year. Below zero the land also uses up river water that comes from the lake above.
+    function runoff(l, rain) {
+      var grown = rain >= fullAt ? 1 : Math.max(0, (rain - 1) / (fullAt - 1));
+      return l.run0 + l.rainLand * (rain - 1) - l.extra * grown;
+    }
+    function loss(l, rain) { return l.evap + l.seep - l.rainLake * rain; }
+
+    function zeros() { return lakes.map(function () { return 0; }); }
+    function today() { return {vol: lakes.map(function (l) { return l.vol0; }), spill: zeros(), "in": zeros(), lost: zeros(), left: 0, year: 0}; }
+
+    // One step of dt years. Changes the state in place; the rates in it are km3 per year.
+    function step(s, rain, dt) {
+      if (typeof rain !== "number" || !isFinite(rain)) rain = 1;
+      if (!(dt > 0)) return s;
+      var from = zeros(); s.left = 0;
+      order.forEach(function (i) {
+        var l = lakes[i], a = interp(s.vol[i], l.vol, l.area), land = runoff(l, rain) * (l.catchment - a) * MM, net = loss(l, rain) * a * MM;
+        var gain = Math.max(0, land) + Math.max(0, -net), onTheWay = Math.min(from[i], Math.max(0, -land));
+        var v = s.vol[i] + (gain + from[i] - onTheWay) * dt, lost = Math.min(Math.max(0, net), v / dt);
+        v -= lost * dt;
+        var over = Math.max(0, v - l.volRim) / dt;
+        s.vol[i] = Math.min(v, l.volRim); s.spill[i] = over; s["in"][i] = gain; s.lost[i] = lost + onTheWay;
+        if (l.next >= 0) from[l.next] += over; else s.left += over;
+      });
+      s.year += dt;
+      return s;
+    }
+
+    // Lake levels once nothing changes any more.
+    function steady(rain) {
+      var from = zeros(), area = zeros(), level = zeros(), spill = zeros();
+      order.forEach(function (i) {
+        var l = lakes[i], q = runoff(l, rain), k = q + loss(l, rain), need = (q * l.catchment + from[i] / MM);
+        var a = need <= 0 ? 0 : k > 0 ? need / k : Infinity;
+        if (a >= l.areaRim) { spill[i] = (need - k * l.areaRim) * MM; a = l.areaRim; }
+        area[i] = a; level[i] = a >= l.areaRim ? l.rim : interp(a, l.area, l.h);
+        if (l.next >= 0) from[l.next] += spill[i];
+      });
+      return {area: area, level: level, spill: spill};
+    }
+
+    // Rain (1 = today) at which each lake starts to overflow; null if it does not up to three times today's rain.
+    function thresholds() {
+      var out = {};
+      lakes.forEach(function (l, i) {
+        var a = .5, b = 3, m, k;
+        if (!(steady(b).spill[i] > 0)) { out[l.id] = null; return; }
+        for (k = 0; k < 50; k++) { m = (a + b) / 2; if (steady(m).spill[i] > 0) b = m; else a = m; }
+        out[l.id] = b;
+      });
+      return out;
+    }
+
+    function level(s, id) { var i = ids.indexOf(id), l = lakes[i]; return s.vol[i] >= l.volRim ? l.rim : interp(s.vol[i], l.vol, l.h); }
+    return {lakes: lakes, order: order, today: today, step: step, steady: steady, thresholds: thresholds, level: level, runoff: runoff};
+  }
+  return {create: create, interp: interp};
+})();
+
+// Paints the long section on one canvas: sky, hills, rain, lakes, ground, overflow streams. Creates one global: RiftScene.
+// It knows nothing about the water balance. It is handed lake levels, overflow rates and the rain, and draws them.
+var RiftScene = (function () {
+  "use strict";
+  const TAU = Math.PI * 2, at = RiftModel.interp;
+  const clamp = (v, a, b) => v < a ? a : v > b ? b : v, mix = (a, b, t) => a + (b - a) * t;
+  const ease = (a, b, v) => { const t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  const hex = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16));
+  const frac = v => v - Math.floor(v);
+  const css = (c, a) => "rgba(" + Math.round(c[0]) + "," + Math.round(c[1]) + "," + Math.round(c[2]) + "," + (a === undefined ? 1 : a) + ")";
+  const blend = (a, b, t) => [mix(a[0], b[0], t), mix(a[1], b[1], t), mix(a[2], b[2], t)];
+  const dice = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+
+  const raw = {
+    light: {
+      skyDry: ["#e3ebee", "#f1eef4", "#f9e3d7"], skyWet: ["#8fa3b1", "#b9c6ce", "#dce1df"],
+      peakDry: "#ddd3d3", peakWet: "#a7b7b8", hillDry: "#d2bfa6", hillWet: "#8fa884", haze: "#f6e9e1",
+      earth: ["#a5844f", "#735836", "#3c291a"], lit: "#e6c78f", layer: "#2c1c10",
+      skinDry: "#d6b173", skinWet: "#6d9b45", bed: "#e2d0ab", treeDry: "#a89455", treeWet: "#4e7f3a", trunk: "#6b4f35",
+      water: ["#8ad0f0", "#4497dc", "#2257a3", "#14336b"], shine: "#f4fcff", stream: "#cfeefd", streamEdge: "#4aa0e0",
+      drop: "#4f7096", cloudDry: "#ffffff", cloudWet: "#7f8f9e", cloudTop: "#ffffff", cloudBase: "#1e243c", rim: "#33407a", card: "#fffbf8", line: "#dccfc4", sun: "#f4b183", star: 0
+    },
+    dark: {
+      skyDry: ["#111523", "#221f38", "#4a2f3a"], skyWet: ["#0e1420", "#1a2433", "#2b3743"],
+      peakDry: "#2f2a42", peakWet: "#25323f", hillDry: "#40354a", hillWet: "#2c4340", haze: "#3a2b3a",
+      earth: ["#6b5334", "#453321", "#1d140c"], lit: "#a5834f", layer: "#0e0906",
+      skinDry: "#94784c", skinWet: "#4d7437", bed: "#a08d6c", treeDry: "#6d6138", treeWet: "#3b6330", trunk: "#80664a",
+      water: ["#5fb0e2", "#2f78bd", "#194382", "#0d244f"], shine: "#dff4ff", stream: "#bfe6fb", streamEdge: "#3d8fd0",
+      drop: "#a9c3e2", cloudDry: "#34355a", cloudWet: "#33425a", cloudTop: "#5d6488", cloudBase: "#0b0f1e", rim: "#f3bb93", card: "#1e2233", line: "#3c4257", sun: "#f1e3cf", star: 1
+    }
+  };
+  const THEMES = {};
+  Object.keys(raw).forEach(k => { const o = THEMES[k] = {}; Object.keys(raw[k]).forEach(n => { const v = raw[k][n]; o[n] = Array.isArray(v) ? v.map(hex) : typeof v === "string" ? hex(v) : v; }); });
+
+  // Heights and distances are stretched piece by piece so that the small lakes stay visible.
+  const M = [253, 362, 455.75, 498, 543, 1095, 1123, 1169, 1194, 1900, 3200];
+  const MY = [.925, .815, .685, .655, .555, .405, .335, .312, .235, .135, .04];
+  const MX = { wide: [0, .10, .245, .27, .36, .455, .60, .65, .915, 1], narrow: [0, .075, .24, .27, .375, .46, .62, .665, .93, 1] };
+
+  function create(canvas, data) {
+    const c = canvas.getContext("2d");
+    let W = 0, H = 0, dpr = 1, k = 1, panels = [], lay = null, art = {}, drops = [], rings = [], vapour = [], streams = {}, clouds = [], stars = [], cdfAge = 1;
+
+    // ---- geometry -----------------------------------------------------------------------------------------------------
+    function panel(name, box, X, Y, XI) {
+      const s = data[name], n = Math.round(box.w) + 1, col = f => { const v = new Float32Array(n); for (let i = 0; i < n; i++) v[i] = f(XI(box.x + i)); return v; };
+      const gy = col(km => Y(at(km, s.km, s.z))), g2 = gy.slice(); for (let i = 1; i < n - 1; i++) gy[i] = (g2[i - 1] + 2 * g2[i] + g2[i + 1]) / 4;
+      const p = { name, box, n, gy, hill: col(km => Y(at(km, s.km, s.hill))), peak: col(km => Y(at(km, s.km, s.peak))), rain: col(km => at(km, s.km, s.rain)), lakes: {}, sy: new Float32Array(n), cdf: new Float32Array(n), Y };
+      Object.keys(s.spans).forEach(id => {
+        const L = data.lakes.find(l => l.id === id), rimY = Y(L.rim), [s0, s1] = s.spans[id], edge = q => clamp(Math.round(X(s.km[clamp(q, 0, s.km.length - 1)]) - box.x), 0, n - 1);
+        let a = edge(s0 - 1), b = edge(s1 + 1); gy[b] = rimY; if (a > b) [a, b] = [b, a]; while (a < b && gy[a + 1] <= rimY) a++; while (b > a && gy[b - 1] <= rimY) b--;
+        let f = 0; for (let i = a; i <= b; i++) f = Math.max(f, gy[i]);
+        p.lakes[id] = { id, a, b, xa: box.x + a, xb: box.x + b, rimY, floorY: f, L };
+      });
+      const blur = (v, r) => { let q = v; for (let pass = 0; pass < 2; pass++) { const o = new Float32Array(n); for (let i = 0; i < n; i++) { let t = 0, m = 0; for (let j = -r; j <= r; j += Math.max(1, r >> 3)) { t += q[clamp(i + j, 0, n - 1)]; m++; } o[i] = t / m; } q = o; } return q; };
+      p.hill = blur(p.hill, Math.round((name === "main" ? 15 : 9) * k)); p.peak = blur(p.peak, Math.round((name === "main" ? 20 : 12) * k)); p.tint = blur(p.rain, Math.round((name === "main" ? 70 : 30) * k));
+      const r = dice(name.length * 77), wet = v => ease(330, 1250, v); p.green = wet; p.trees = [];
+      for (let x = 5; x < n - 5; x += (name === "main" ? 5 : 9) + r() * 13 * k) {
+        const i = Math.round(x), inLake = Object.values(p.lakes).some(l => i > l.a - 5 && i < l.b + 5), slope = Math.abs(gy[Math.min(n - 1, i + 4)] - gy[Math.max(0, i - 4)]) / 8, R = p.rain[i];
+        if (inLake || slope > 1.5) continue;
+        p.trees.push({ i, size: (R > 1000 ? 13 : 11) * k * (.7 + r() * .6), need: .03 + .9 * r(), kind: R > 1000 ? (r() < .75 ? 0 : 1) : (r() < .7 ? 1 : 2), flip: r() < .5 ? -1 : 1 });
+      }
+      return p;
+    }
+
+    function resize(w, h, ratio, narrow) {
+      W = w; H = h; dpr = ratio; canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      const top = narrow ? Math.round(H * .07) : 0, mh = H - top; k = narrow ? clamp(Math.min(W / 527, mh / 640), .74, 1.05) : clamp(mh / 700, .68, 1.15);
+      const s = data.main, sp = s.spans, kms = [0].concat(...["abaya", "chamo", "chewbahir", "turkana"].map(id => [s.km[sp[id][0]], s.km[sp[id][1]]]), s.km[s.km.length - 1]);
+      const xs = MX[narrow ? "narrow" : "wide"].map(f => f * W), ys = MY.map(f => top + f * mh);
+      const X = km => at(km, kms, xs), Y = m => at(m, M, ys);
+      panels = [panel("main", { x: 0, y: 0, w: W, h: H, r: 0 }, X, Y, x => at(x, xs, kms))];
+      // Suguta lies beside the section and gets a frame of its own, mirrored so that its outlet faces Lake Turkana
+      const ch = Math.round(narrow ? H * .22 : mh * .36), cw = Math.round(narrow ? Math.min(W * .48, ch * 1.6) : W * .21), head = narrow ? 34 : 46, len = data.suguta.km[data.suguta.km.length - 1];
+      const box = { x: Math.round(narrow ? W - 10 - cw : W * .978 - cw), y: Math.round(narrow ? 10 : mh * .055), w: cw, h: ch, r: narrow ? 8 : 12 };
+      panels.push(panel("suguta", box, km => box.x + (1 - km / len) * box.w, m => box.y + head + (box.h - head - 9) * (1 - (clamp(m, 262, 900) - 262) / (640 - 262)), x => (1 - (x - box.x) / box.w) * len));
+      layout(narrow); art = {}; seed();
+    }
+
+    function layout(narrow) {
+      const [main, sug] = panels, l = main.lakes, g = (narrow ? 14 : 12) * k;
+      const mid = id => (l[id].xa + l[id].xb) / 2;
+      lay = { narrow, k, cards: { suguta: sug.box }, labels: {
+        abaya: { x: mid("abaya"), y: l.abaya.rimY - g, align: "center" }, chamo: { x: mid("chamo") + (narrow ? 9 : 10), y: l.chamo.rimY - g, align: "center" },
+        chewbahir: { x: mid("chewbahir") + (narrow ? 8 : 0), y: l.chewbahir.rimY - g, align: "center" }, turkana: { x: mix(l.turkana.xa, l.turkana.xb, narrow ? .44 : .20), y: l.turkana.rimY - g, align: "center" },
+        suguta: { x: sug.box.x + (narrow ? 8 : 13), y: sug.box.y + (narrow ? 4 : 8), align: "top" } },
+        nile: { x: W - 12, y: main.gy[main.n - 1] + 12 * k }, high: { x: narrow ? 8 : 18, y: narrow ? l.abaya.floorY + 12 : l.abaya.rimY + 18 * k } };
+      const tagged = ["abaya", "chamo", "chewbahir", "turkana"].map(id => lay.labels[id]);                      // no tree behind a label
+      main.trees = main.trees.filter(q => !tagged.some(t => Math.abs(q.i - t.x) < 50 * k + q.size * .7 && main.gy[q.i] > t.y - 44 * k && main.gy[q.i] - q.size * 1.5 < t.y));
+      lay.rims = {}; panels.forEach(p => Object.values(p.lakes).forEach(L => { let i = L.a; while (i < L.b && p.gy[i] < L.rimY + 19 * k) i++; let j = L.b; while (j > i && p.gy[j] < L.rimY + 19 * k) j--; lay.rims[L.id] = { x: p.box.x + i + 5 * k, y: L.rimY + 3, need: 18 * k + 2, room: j - i - 9 * k }; }));
+      // overflow routes: from each rim down to the next lake
+      const along = (p, i0, i1) => { const q = [], d = i1 < i0 ? -1 : 1; for (let i = i0; (i1 - i) * d >= 0; i += 2 * d) q.push([p.box.x + i, p.gy[i]]); q.push([p.box.x + i1, p.gy[i1]]); return q; };
+      const s = (id, pts, to, panel, extra) => { const len = [0]; for (let i = 1; i < pts.length; i++) len.push(len[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1])); streams[id] = Object.assign({ id, pts, len, to, panel, head: 0, tail: 0, q: 0, on: false }, extra); };
+      const old = streams; streams = {};
+      s("abaya", along(main, l.abaya.b, Math.round((l.chamo.a + l.chamo.b) / 2)), "chamo", main);
+      s("chamo", along(main, l.chamo.b, Math.round((l.chewbahir.a + l.chewbahir.b) / 2)), "chewbahir", main);
+      s("chewbahir", along(main, l.chewbahir.b, Math.round((l.turkana.a + l.turkana.b) / 2)), "turkana", main);
+      s("turkana", along(main, l.turkana.b, main.n - 1), null, main);
+      s("suguta", along(sug, sug.lakes.suguta.a, 0), null, sug);
+      const S = [sug.box.x, sug.gy[0]], gx = S[0] - (narrow ? 9 : W * .018), below = sug.box.y + sug.box.h + 6, xT = mix(l.turkana.xa, l.turkana.xb, narrow ? .09 : .42), yT = l.turkana.floorY, link = [], y0 = Math.min(below, S[1] + 60), yC = l.chewbahir.rimY - 62 * k; if (narrow) lay.rims.turkana.x = Math.max(lay.rims.turkana.x, xT + 7 * k);
+      const bez = (p, n) => { for (let i = 0; i <= n; i++) { const t = i / n, u = 1 - t; link.push([0, 1].map(d => u * u * u * p[0][d] + 3 * u * u * t * p[1][d] + 3 * u * t * t * p[2][d] + t * t * t * p[3][d])); } };
+      bez([S, [gx, S[1]], [gx, S[1] + 8], [gx, y0]], 14);
+      if (narrow) { bez([[gx, y0], [gx, mix(y0, yC, .55)], [xT, mix(y0, yC, .45)], [xT, yC]], 30); for (let v = yC + 8; v < yT; v += 8) link.push([xT, v]); link.push([xT, yT]); }      // on phones: between the labels, then straight down
+      else bez([[gx, y0], [gx, mix(below, l.turkana.rimY, .45)], [xT, mix(below, l.turkana.rimY, .3)], [xT, yT]], 46);
+      s("link", link, "turkana", main, { after: "suguta", free: true });
+      Object.keys(streams).forEach(id => { const o = old[id]; if (o && o.on) { streams[id].on = true; streams[id].head = 1e9; streams[id].q = o.q; } });
+    }
+
+    // ---- things painted once ------------------------------------------------------------------------------------------
+    const sheet = (w, h) => { const o = document.createElement("canvas"); o.width = Math.max(1, Math.round(w * dpr)); o.height = Math.max(1, Math.round(h * dpr)); const g = o.getContext("2d"); g.setTransform(dpr, 0, 0, dpr, 0, 0); return [o, g]; };
+    function ground(p, th) {
+      const b = p.box, [o, g] = sheet(b.w, b.h), y = i => p.gy[i] - b.y, line = (d, r) => { g.beginPath(); for (let i = -4; i <= p.n + 3; i += 3) { let v = 0, n = 0; for (let q = -r; q <= r; q += Math.max(1, r >> 2)) { v += y(clamp(i + q, 0, p.n - 1)); n++; } g.lineTo(i, v / n + d); } };
+      const body = () => { g.beginPath(); g.moveTo(-2, b.h + 2); for (let i = 0; i < p.n; i++) g.lineTo(i, y(i)); g.lineTo(p.n + 2, b.h + 2); g.closePath(); };
+      const f = g.createLinearGradient(0, b.h * .2, 0, b.h); f.addColorStop(0, css(th.earth[0])); f.addColorStop(.5, css(th.earth[1])); f.addColorStop(1, css(th.earth[2]));
+      body(); g.fillStyle = f; g.fill(); g.save(); body(); g.clip(); g.lineJoin = "round";
+      [[34, 5], [70, 12], [118, 22], [178, 36], [250, 50]].forEach(([d, r], j) => { line(d * k, r); g.strokeStyle = css(th.layer, .13 - j * .012); g.lineWidth = 1.4; g.stroke(); });
+      for (let w = 170; w > 7; w *= .84) { line(0, w > 60 ? 6 : 1); g.strokeStyle = css(th.lit, .022 + .3 / w); g.lineWidth = w * k; g.stroke(); }
+      const r = dice(5); for (let i = 0; i < b.w * b.h / 90; i++) { g.fillStyle = r() < .5 ? css(th.lit, .07) : css(th.layer, .10); g.fillRect(r() * b.w, r() * b.h, 1 + r() * 1.6, 1); }
+      g.restore(); return o;
+    }
+    function tree(kind, th, tone) {
+      const [o, g] = sheet(40, 40), leaf = blend(th.treeDry, th.treeWet, tone), dot = (x, y, rx, ry, l) => { g.fillStyle = css(blend(leaf, l > 0 ? [255, 255, 235] : [20, 30, 15], Math.abs(l))); g.beginPath(); g.ellipse(x, y, rx, ry, 0, 0, TAU); g.fill(); };
+      g.strokeStyle = css(th.trunk); g.lineCap = "round"; g.lineWidth = 2.4;
+      const stem = (...q) => { g.beginPath(); g.moveTo(q[0], q[1]); for (let i = 2; i < q.length; i += 2) g.lineTo(q[i], q[i + 1]); g.stroke(); };
+      if (kind === 0) { stem(20, 40, 20, 24); dot(20, 17, 11, 12, -.12); dot(13, 21, 8, 8, 0); dot(27, 21, 8, 8, -.05); dot(18, 12, 8, 7, .12); }
+      if (kind === 1) { stem(20, 40, 19, 26, 11, 15); stem(19, 26, 28, 14); g.lineWidth = 1.6; stem(19, 27, 20, 14); dot(20, 13, 18, 4.6, -.1); dot(14, 10, 11, 3.6, .08); dot(28, 10.5, 9, 3.2, .02); }
+      if (kind === 2) { dot(14, 34, 8, 6, -.08); dot(24, 33, 9, 7, 0); dot(19, 30, 6, 5, .1); }
+      return o;
+    }
+    // A cloud: overlapping round puffs on a flat base, lighter on top.
+    function cloud(seedNo, th, col, w, h) {
+      const [o, g] = sheet(w, h), r = dice(seedNo), puffs = [], m = 9;
+      for (let i = 0; i < m; i++) { const t = (i + .5) / m, arch = Math.sin(Math.PI * t); puffs.push([w * (.13 + .74 * t) + (r() - .5) * 12, h * (.74 - .30 * arch * (.55 + .45 * r())), h * (.13 + .17 * arch * (.7 + .5 * r()))]); }
+      const spot = (x, y, R, c1, a, hard) => { const f = g.createRadialGradient(x, y, 0, x, y, R); f.addColorStop(0, css(c1, a)); f.addColorStop(hard, css(c1, a * .8)); f.addColorStop(1, css(c1, 0)); g.fillStyle = f; g.fillRect(x - R, y - R, 2 * R, 2 * R); };
+      puffs.forEach(q => spot(q[0], q[1], q[2] * 1.5, col, .8, .55)); for (let i = 0; i < 7; i++) spot(w * (.2 + .1 * i), h * .8, h * .17, col, .6, .4);
+      g.globalCompositeOperation = "source-atop"; puffs.forEach(q => spot(q[0] - q[2] * .25, q[1] - q[2] * .5, q[2] * 1.05, blend(col, th.cloudTop, .5), .42, .3)); spot(w * .5, h * 1.05, h * .5, blend(col, th.cloudBase, .3), .35, .4);
+      return o;
+    }
+    function painted(dark) {
+      const key = dark ? "dark" : "light"; if (art[key]) return art[key];
+      const th = THEMES[key], a = art[key] = { th, ground: panels.map(p => ground(p, th)), trees: [0, 1, 2].map(j => [tree(j, th, 0), tree(j, th, 1)]), clouds: [0, 1, 2].map(j => [cloud(11 + j, th, th.cloudDry, 330, 130), cloud(11 + j, th, th.cloudWet, 330, 130)]) };
+      return a;
+    }
+
+    function seed() {
+      const r = dice(42), n = lay.narrow;
+      clouds = [[.05, .005, 1.05, 0], [.20, -.03, 1.25, .05], [.36, .0, 1.1, .3], [.52, -.035, 1.3, .5], [.66, .01, 1.0, .62], [.80, -.035, 1.25, .55], [.96, .0, 1.1, .68], [.13, .05, .7, .7], [.46, .06, .75, .78], [.60, .075, .6, .85]].map((q, i) => ({ x: q[0], y: q[1] + (n ? .02 : 0), s: q[2] * (n ? .62 : 1), need: q[3], shape: i % 3, ph: i * 1.7 }));
+      stars = []; for (let i = 0; i < 90; i++) stars.push([r(), r() * .42, .5 + r() * .9, r() * TAU]);
+      drops = []; const add = (p, m) => { for (let i = 0; i < m; i++) drops.push({ p, x: 0, y: 1e9, v: 1, l: 1, near: i % 3 === 0, order: i / m, wait: Math.random() * .8 }); };
+      add(panels[0], n ? 330 : 820); add(panels[1], n ? 24 : 64);
+      rings = []; vapour = []; panels.forEach(p => Object.values(p.lakes).forEach(L => { const m = Math.max(2, Math.round((L.xb - L.xa) / (n ? 26 : 46))); for (let i = 0; i < m; i++) vapour.push({ p, L, x: Math.random(), age: Math.random() * 4, life: 3 + Math.random() * 2.5 }); }));
+      cdfAge = 1;
+    }
+
+    // ---- one picture --------------------------------------------------------------------------------------------------
+    // The change in rain is drawn stronger than it is, so that sky and plants change visibly over the range of the slider.
+    function draw(s) {
+      s = Object.assign({}, s, { rain: 1 + (s.rain - 1) * 1.4 });
+      const A = painted(s.dark), th = A.th, t = s.time, dt = s.dt, rain = s.rain, wet = ease(1, 1.5, rain), cover = mix(.28, 1, ease(.9, 1.45, rain)) * ease(.72, .95, rain), y = {};
+      c.setTransform(dpr, 0, 0, dpr, 0, 0); c.clearRect(0, 0, W, H);
+      panels.forEach(p => { for (const id in p.lakes) y[id] = Math.min(p.Y(s.level[id]), p.lakes[id].floorY + 2); });
+      panels.forEach(p => { p.sy.set(p.gy); for (const id in p.lakes) { const L = p.lakes[id]; for (let i = L.a; i <= L.b; i++) if (y[id] < p.sy[i]) p.sy[i] = y[id]; } });
+      cdfAge += dt; if (cdfAge > .3) { cdfAge = 0; panels.forEach(p => { let q = 0; for (let i = 0; i < p.n; i++) { q += Math.pow(p.rain[i], 1.25) * (.45 + .55 * Math.sin(i / (130 * k) - t * .35) * Math.sin(i / (57 * k) + t * .21)); p.cdf[i] = q; } }); }
+      lay.gap = {}; panels.forEach(p => { for (const id in p.lakes) lay.gap[id] = y[id] - p.lakes[id].rimY; });
+      move(s, y);
+      panels.forEach((p, j) => {
+        const b = p.box; c.save();
+        if (j) { c.shadowColor = "rgba(40,28,20,.20)"; c.shadowBlur = 18; c.shadowOffsetY = 5; round(b); c.fillStyle = css(th.card); c.fill(); c.shadowColor = "transparent"; round(b); c.clip(); }
+        sky(p, th, wet, t, cover, A, j);
+        if (!j) range(p, p.peak, th.peakDry, th.peakWet, th, rain, .55); range(p, p.hill, th.hillDry, th.hillWet, th, rain, .38);
+        if (!j) omo(p, th, y, s, t);
+        rainfall(p, th, rain, false); trees(p, A, rain);
+        for (const id in p.lakes) water(p, p.lakes[id], y[id], th, t, s.still);
+        c.drawImage(A.ground[j], b.x, b.y, b.w, b.h);
+        skin(p, th, y, rain);
+        for (const id in p.lakes) { const L = p.lakes[id]; shine(L, y[id], th, t, s.still); rim(L, y[id], th); }
+        steam(p, th, y, s); for (const id in streams) if (streams[id].panel === p && !streams[id].free) stream(streams[id], th, y, t);
+        rainfall(p, th, rain, true); splashes(p, th);
+        if (j) { round(b); c.strokeStyle = css(th.line); c.lineWidth = 1; c.shadowColor = "transparent"; c.stroke(); }
+        c.restore();
+      });
+      guide(streams.link, th, y); stream(streams.link, th, y, t);
+    }
+    const round = b => { c.beginPath(); if (c.roundRect) c.roundRect(b.x + .5, b.y + .5, b.w - 1, b.h - 1, b.r); else c.rect(b.x + .5, b.y + .5, b.w - 1, b.h - 1); };
+
+    function sky(p, th, wet, t, cover, A, j) {
+      const b = p.box, g = c.createLinearGradient(0, b.y, 0, b.y + b.h * (j ? .9 : lay.narrow ? .75 : .68)); [0, .55, 1].forEach((q, i) => g.addColorStop(q, css(blend(th.skyDry[i], th.skyWet[i], wet)))); c.fillStyle = g; c.fillRect(b.x, b.y, b.w, b.h);
+      if (j) return;
+      if (th.star) { c.fillStyle = css(th.sun); stars.forEach(q => { c.globalAlpha = (1 - cover * .85) * (.35 + .35 * Math.sin(t * .8 + q[3])); c.fillRect(q[0] * W, q[1] * H, q[2], q[2]); }); c.globalAlpha = 1; }
+      const sx = W * (lay.narrow ? .37 : .485), sy = H * (lay.narrow ? .075 : .15), R = 24 * k, a = 1 - wet, h = c.createRadialGradient(sx, sy, R * .6, sx, sy, R * 5); h.addColorStop(0, css(th.sun, (th.star ? .22 : .5) * a)); h.addColorStop(1, css(th.sun, 0));
+      c.fillStyle = h; c.fillRect(sx - R * 5, sy - R * 5, R * 10, R * 10); c.fillStyle = css(th.star ? th.sun : [255, 246, 232], .92 * a); c.beginPath(); c.arc(sx, sy, R, 0, TAU); c.fill();
+      clouds.forEach(q => { const o = ease(q.need - .02, q.need + .3, cover); if (!o) return; const w = 330 * q.s * k, h2 = 130 * q.s * k, x = q.x * W - w / 2 + 16 * Math.sin(t * .06 + q.ph), yy = q.y * H - h2 * .1; c.globalAlpha = o * (1 - wet * .75) * .95; c.drawImage(A.clouds[q.shape][0], x, yy, w, h2); c.globalAlpha = o * wet * .95; c.drawImage(A.clouds[q.shape][1], x, yy, w, h2); }); c.globalAlpha = 1;
+    }
+    function tones(p, dry, wetCol, rain, a) { const g = c.createLinearGradient(p.box.x, 0, p.box.x + p.box.w, 0); for (let i = 0; i <= 30; i++) { const v = p.tint[Math.round(i / 30 * (p.n - 1))]; g.addColorStop(i / 30, css(blend(dry, wetCol, p.green(v * rain)), a)); } return g; }
+    function range(p, arr, dry, wetCol, th, rain, haze) {
+      const b = p.box, path = () => { c.beginPath(); c.moveTo(b.x - 2, b.y + b.h); for (let i = 0; i < p.n; i += 4) c.lineTo(b.x + i, arr[i]); c.lineTo(b.x + b.w + 2, arr[p.n - 1]); c.lineTo(b.x + b.w + 2, b.y + b.h); c.closePath(); };
+      path(); c.fillStyle = tones(p, dry, wetCol, rain); c.fill();
+      let lo = 1e9; for (let i = 0; i < p.n; i += 8) lo = Math.min(lo, arr[i]); const g = c.createLinearGradient(0, lo, 0, lo + b.h * .5); g.addColorStop(0, css(th.haze, 0)); g.addColorStop(1, css(th.haze, haze)); c.fillStyle = g; c.fill();
+    }
+    function trees(p, A, rain) {
+      p.trees.forEach(q => { const g = p.green(p.rain[q.i] * rain), on = ease(q.need - .12, q.need + .1, g); if (on < .03) return; const z = q.size * (.55 + .45 * on) * 1.5, x = p.box.x + q.i, y = p.gy[q.i] + 2; c.save(); c.translate(x, y); c.scale(q.flip, 1); c.globalAlpha = Math.min(1, on * 1.6); c.drawImage(A.trees[q.kind][0], -z / 2, -z, z, z); c.globalAlpha *= ease(.15, .75, g); c.drawImage(A.trees[q.kind][1], -z / 2, -z, z, z); c.restore(); });
+    }
+    const swell = (x, t, still) => still ? 0 : (Math.sin(x * .06 + t * 1.5) * .8 + Math.sin(x * .023 - t * 1.05)) * .75 * k;
+    function water(p, L, y, th, t, still) {
+      if (y > L.floorY - .6) return;
+      c.beginPath(); c.moveTo(L.xa - 1, L.floorY + 3); for (let x = L.xa - 1; x <= L.xb + 1; x += 4) c.lineTo(x, y + swell(x, t, still)); c.lineTo(L.xb + 1, y); c.lineTo(L.xb + 1, L.floorY + 3); c.closePath();
+      const g = c.createLinearGradient(0, y, 0, y + 175 * k); [0, .16, .55, 1].forEach((q, i) => g.addColorStop(q, css(th.water[i]))); c.fillStyle = g; c.fill();
+      c.save(); c.clip(); const w = L.xb - L.xa, d = L.floorY - y;
+      if (d > 34 * k) for (let i = 0; i < 5; i++) { const x = L.xa + w * (.1 + .2 * i) + Math.sin(t * .25 + i * 2) * 16, q = c.createLinearGradient(0, y, 0, y + d); q.addColorStop(0, css(th.shine, .15)); q.addColorStop(1, css(th.shine, 0)); c.fillStyle = q; c.beginPath(); c.moveTo(x, y); c.lineTo(x + 13 * k, y); c.lineTo(x + (13 + 34) * k, y + d); c.lineTo(x + 10 * k, y + d); c.fill(); }
+      c.strokeStyle = css(th.shine, .2); c.lineWidth = 1.2; c.beginPath(); for (let i = 0, m = w / 15; i < m; i++) { const dir = i % 2 ? 1 : -1, x = L.xa + frac(i * .618034 + t * 7 * dir / w) * w, yy = y + 5 * k + frac(i * .754878) * Math.min(38 * k, Math.max(4, d - 4)), l = 6 + i * 5.1 % 15; c.moveTo(x, yy); c.lineTo(x + l, yy); } c.stroke(); c.restore();
+    }
+    function shine(L, y, th, t, still) {
+      if (y > L.floorY - .6) return;
+      const gy = panels.find(p => p.lakes[L.id] === L).gy, x0 = L.xa - L.a; c.beginPath(); let on = false;
+      for (let i = L.a; i <= L.b; i += 2) { const w = gy[i] > y + .4; if (w) { const yy = y + swell(x0 + i, t, still); if (on) c.lineTo(x0 + i, yy); else c.moveTo(x0 + i, yy); } on = w; }
+      c.strokeStyle = css(th.shine, .9); c.lineWidth = 1.7; c.stroke();
+    }
+    function rim(L, y, th) { const a = ease(1, 9, y - L.rimY); if (a <= 0) return; c.strokeStyle = css(th.rim, .62 * a); c.lineWidth = 1.3; c.setLineDash([5, 5]); c.beginPath(); c.moveTo(L.xa, L.rimY); c.lineTo(L.xb, L.rimY); c.stroke(); c.setLineDash([]); }
+    function skin(p, th, y, rain) {
+      const lakes = Object.values(p.lakes), land = new Path2D(), bed = new Path2D(); let was = 0, u = 0, v = 0;      // was: 1 land, 2 dry bed, 0 under water; u, v: the point before
+      for (let i = 0; i < p.n; i += 2) {
+        const L = lakes.find(q => i > q.a && i < q.b), kind = !L ? 1 : p.gy[i] < y[L.id] - 1 || y[L.id] > L.floorY - .6 ? 2 : 0, x = p.box.x + i, h = p.gy[i] + 1.4;
+        if (kind === 1) { if (was === 2) bed.lineTo(x, h); if (was === 1) land.lineTo(x, h); else land.moveTo(x, h); }
+        else if (kind === 2) { if (was !== 2) bed.moveTo(was ? u : x - 1, was ? v : y[L.id]); bed.lineTo(x, h); }      // steep walls: from the rim or from the water, without a gap
+        else if (was === 2) bed.lineTo(x - 1, y[L.id]);
+        was = kind; u = x; v = h;
+      }
+      c.lineJoin = c.lineCap = "round"; c.lineWidth = (p.name === "main" ? 5 : 3.4) * k; c.strokeStyle = tones(p, th.skinDry, th.skinWet, rain); c.stroke(land); c.strokeStyle = css(th.bed, .9); c.stroke(bed);
+    }
+    // The Omo brings most of Turkana's water from the highlands; it comes in from behind the section.
+    function omo(p, th, y, s, t) {
+      const L = p.lakes.turkana, x0 = mix(L.xa, L.xb, .93), x1 = mix(L.xa, L.xb, .53), top = p.hill[Math.round(x0 - p.box.x)], deep = p.Y(362), Q = s.inflow.turkana; if (Q < .05) return;
+      const w = clamp(1 + Math.sqrt(Q) * .8, 0, 9) * k, end = (Math.min(y.turkana, L.floorY) + 3 - top) / (deep - top), f = u => mix(x0, x1, u * u * (1.6 - .6 * u)) + Math.sin(u * 8.5) * 11 * k * (1.1 - .5 * u), wd = u => w * (.16 + .84 * u); if (end < .06) return;
+      const edge = [[], []]; for (let i = 0; i <= 36; i++) { const u = i / 36 * end; edge[0].push([f(u) - wd(u) * 1.5, top + (deep - top) * u]); edge[1].push([f(u) + wd(u) * 1.5, top + (deep - top) * u]); }
+      c.beginPath(); edge[0].concat(edge[1].reverse()).forEach(q => c.lineTo(q[0], q[1])); c.closePath(); c.fillStyle = css(blend(th.water[0], th.water[1], .3), .95); c.fill();
+      lay.omo = lay.narrow ? { x: Math.min(x0, W - 17 * k), y: top - 21 * k, above: true } : { x: f(.12) + 9 * k, y: top + (deep - top) * .10 };
+    }
+
+    // ---- overflow -----------------------------------------------------------------------------------------------------
+    function reach(q, y) { if (!q.to) return q.len.length - 1; const Y = y[q.to]; let i = 0; while (i < q.pts.length - 1 && q.pts[i][1] < Y) i++; return i; }
+    const point = (q, l) => { let i = 0; while (i < q.len.length - 2 && q.len[i + 1] < l) i++; const f = clamp((l - q.len[i]) / (q.len[i + 1] - q.len[i] || 1), 0, 1); return [mix(q.pts[i][0], q.pts[i + 1][0], f), mix(q.pts[i][1], q.pts[i + 1][1], f), i]; };
+    function stream(q, th, y, t) {
+      const end = q.len[reach(q, y)], a = Math.min(q.tail, end), b = Math.min(q.head, end); if (b - a < 1) return;
+      const w = clamp(2 + 1.5 * Math.sqrt(q.q), 2.4, 8.5) * k * (q.panel.name === "main" ? 1 : .7), up = q.free ? 0 : -w * .32, A = point(q, a), B = point(q, b), line = () => { c.beginPath(); c.moveTo(A[0], A[1] + up); for (let i = A[2] + 1; i <= B[2]; i++) c.lineTo(q.pts[i][0], q.pts[i][1] + up); c.lineTo(B[0], B[1] + up); };
+      c.lineJoin = c.lineCap = "round"; line(); c.strokeStyle = css(th.streamEdge, .22); c.lineWidth = w + 9 * k; c.stroke(); c.strokeStyle = css(th.streamEdge); c.lineWidth = w + 1.6; c.stroke(); c.strokeStyle = css(th.stream); c.lineWidth = w * .72; c.stroke();
+      c.lineCap = "butt"; c.setLineDash([5 * k, 13 * k]); c.lineDashOffset = -t * 85 * k; c.strokeStyle = "rgba(255,255,255,.95)"; c.lineWidth = Math.max(1.2, w * .4); c.stroke(); c.setLineDash([]);
+      if (q.to && b >= end - 2) for (let i = 0; i < 3; i++) { const f = (t * .9 + i / 3) % 1; c.strokeStyle = css(th.shine, .8 * (1 - f)); c.lineWidth = 1.4; c.beginPath(); c.ellipse(B[0] + 2, y[q.to], (3 + 15 * f) * k, (1 + 3 * f) * k, 0, 0, TAU); c.stroke(); }
+    }
+    function guide(q, th, y) { const n = reach(q, y), e = q.pts[n]; c.strokeStyle = c.fillStyle = css(th.rim, .5); c.lineWidth = 1.3; c.setLineDash([2, 5]); const v = Math.min(e[1], y.turkana); c.beginPath(); for (let i = 0; i < n; i++) c.lineTo(q.pts[i][0], q.pts[i][1]); c.lineTo(e[0], v - 6 * k); c.stroke(); c.setLineDash([]); c.beginPath(); c.moveTo(e[0], v); c.lineTo(e[0] - 4 * k, v - 8 * k); c.lineTo(e[0] + 4 * k, v - 8 * k); c.fill(); }
+
+    // ---- everything that moves ----------------------------------------------------------------------------------------
+    function move(s, y) {
+      const dt = s.dt, sp = 330 * k;
+      Object.values(streams).forEach(q => {
+        const src = q.after || q.id, first = q.after ? streams[q.after] : null, flow = s.spill[src] > .02 && (!first || first.head >= first.len[first.len.length - 1] - 2); q.q += (s.spill[src] - q.q) * Math.min(1, dt * 2.5); if (flow) q.q = Math.max(q.q, .05);
+        const end = q.len[reach(q, y)];
+        if (flow) { if (!q.on) { q.on = true; q.head = q.tail = 0; } q.head = s.still ? end : Math.min(end, Math.min(q.head, end) + sp * dt); if (q.head >= end - 1 && q.tail === 0) q.head = 1e9; if (q.tail > 0) q.tail = 0; }
+        else if (q.on) { q.head = Math.min(q.head, end); q.tail += sp * dt; if (q.tail >= end || s.still) { q.on = false; q.head = q.tail = 0; } }
+      });
+      if (s.still) return;
+      const heavy = mix(.10, 1, ease(.85, 1.5, s.rain)) * ease(.72, .84, s.rain);
+      drops.forEach(d => {
+        if (d.y > 9e8) { d.wait -= dt; if (d.wait > 0 || d.order > heavy) return; const p = d.p, u = Math.random() * p.cdf[p.n - 1]; let a = 0, b = p.n - 1; while (b - a > 1) { const m = a + b >> 1; if (p.cdf[m] < u) a = m; else b = m; } d.x = b; d.y = p.box.y - Math.random() * 60; if (p === panels[0]) d.y = Math.min(p.peak[b] - 30, H * .08) - Math.random() * 40; d.v = (d.near ? 760 : 560) * k * (.85 + Math.random() * .3) * (p === panels[0] ? 1 : .55); d.l = (d.near ? 17 : 11) * k * (p === panels[0] ? 1 : .6); }
+        d.y += d.v * dt; d.x -= d.v * dt * .1; const i = clamp(Math.round(d.x), 0, d.p.n - 1), g = d.p.sy[i];
+        if (d.y >= g) { if (Math.random() < .5 && rings.length < 90) rings.push({ p: d.p, x: d.p.box.x + i, y: g, wet: g < d.p.gy[i] - 1, age: 0 }); d.y = 1e9; d.wait = Math.random() * .25; }
+      });
+      rings.forEach(r => { r.age += dt * 2.6; }); rings = rings.filter(r => r.age < 1);
+      vapour.forEach(v => { v.age += dt; if (v.age > v.life) { v.age = 0; v.x = Math.random(); } });
+    }
+    function rainfall(p, th, rain, near) { c.beginPath(); drops.forEach(d => { if (d.p !== p || d.near !== near || d.y > 9e8) return; const x = p.box.x + d.x; c.moveTo(x + d.l * .1, d.y - d.l); c.lineTo(x, d.y); }); c.strokeStyle = css(th.drop, near ? .55 : .32); c.lineWidth = near ? 1.3 : 1; c.lineCap = "round"; c.stroke(); }
+    function splashes(p, th) { rings.forEach(r => { if (r.p !== p) return; c.strokeStyle = css(r.wet ? th.shine : th.drop, (r.wet ? .8 : .45) * (1 - r.age)); c.lineWidth = 1; c.beginPath(); if (r.wet) c.ellipse(r.x, r.y + 1.5, (1 + 6 * r.age) * k, (.5 + 1.5 * r.age) * k, 0, 0, TAU); else { c.moveTo(r.x - 1, r.y - 1); c.lineTo(r.x - 1 - 3 * r.age, r.y - 1 - 4 * r.age); c.moveTo(r.x + 1, r.y - 1); c.lineTo(r.x + 1 + 3 * r.age, r.y - 1 - 4 * r.age); } c.stroke(); }); }
+    // Evaporation: thin veils that rise from open water and fade.
+    function steam(p, th, y, s) {
+      if (s.still) return; c.lineWidth = 1.2 * k; c.lineCap = "round";
+      vapour.forEach(v => {
+        if (v.p !== p) return; const L = v.L, yy = y[L.id], i = Math.round(mix(L.a, L.b, v.x)); if (yy > L.floorY - 3 || p.gy[i] < yy + 2) return;
+        const f = v.age / v.life, z = p.name === "main" ? k : k * .6, x = p.box.x + i, h = (4 + 22 * f) * z, l = 26 * z, a = .5 * Math.sin(Math.PI * f) * (1 - .6 * ease(1, 1.5, s.rain)), g = c.createLinearGradient(0, yy - h, 0, yy - h - l);
+        g.addColorStop(0, css(th.shine, 0)); g.addColorStop(.5, css(th.shine, a)); g.addColorStop(1, css(th.shine, 0)); c.strokeStyle = g; c.beginPath(); for (let q = 0; q <= 1.001; q += .1) c.lineTo(x + Math.sin(q * 6 + v.age * 1.3 + v.x * 40) * 2.6 * z, yy - h - l * q); c.stroke();
+      });
+    }
+
+    return { resize, draw, layout: () => lay, streams: () => streams };
+  }
+  return { create };
+})();
+
+// Clock, controls, labels and language. Connects the model (RiftModel) with the picture (RiftScene).
+(function () {
+  "use strict";
+  const YEARS_PER_SECOND = 10, $ = s => document.querySelector(s), body = document.body, root = document.documentElement;
+  const model = RiftModel.create(RIFT.lakes, RIFT.fullAt), scene = RiftScene.create($("#scene"), RIFT), lakes = model.lakes, byId = {}; lakes.forEach((l, i) => { byId[l.id] = i; });
+  const show = $(".show"), stage = $("#stage"), slider = $("#rain"), out = $("#rain-out"), play = $("#play"), reset = $("#reset"), story = $("#story"), box = $("#labels");
+  const dark = matchMedia("(prefers-color-scheme: dark)"), calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const owner = (document.title.match(/ · .+$/) || [""])[0];      // the name behind the title on the website
+  let state = model.today(), rain = 1, playing = false, clock = 0, seconds = 0, last = 0, narrow = false, frozen = false;
+
+  // ---- words ----------------------------------------------------------------------------------------------------------
+  const de = () => root.lang === "de", nf = (v, d) => v.toLocaleString(de() ? "de-DE" : "en-US", { minimumFractionDigits: d || 0, maximumFractionDigits: d || 0 });
+  const T = {
+    today: () => de() ? "Heute läuft kein See über. In Chew Bahir und Suguta steht kaum Wasser." : "Today no lake spills over. Chew Bahir and Suguta hold hardly any water.",
+    more: () => de() ? "Es regnet mehr. Die Seen steigen." : "It rains more. The lakes rise.",
+    humid: () => de() ? "So nass war die Afrikanische Feuchtzeit, vor etwa 15.000 bis 5.000 Jahren." : "As wet as the African Humid Period, about 15,000 to 5,000 years ago.",
+    less: () => de() ? "Es regnet wieder weniger. Die Seen sinken." : "It rains less again. The lakes fall.",
+    abaya: () => de() ? "Abaya läuft über. Das Wasser fließt nach Chamo." : "Abaya spills over. The water flows into Chamo.",
+    chamo: () => de() ? "Chamo läuft über. Das Wasser fließt hinab nach Chew Bahir." : "Chamo spills over. The water runs down to Chew Bahir.",
+    chewbahir: () => de() ? "Chew Bahir läuft über. Das Wasser erreicht den Turkanasee." : "Chew Bahir spills over. The water reaches Lake Turkana.",
+    suguta: () => de() ? "Suguta läuft über. Das Wasser erreicht den Turkanasee." : "Suguta spills over. The water reaches Lake Turkana.",
+    turkana: () => de() ? "Der Turkanasee läuft über. Das Wasser fließt zum Nil." : "Lake Turkana spills over. The water flows to the Nile.",
+    stop: id => de() ? name(id) + " läuft nicht mehr über." : name(id) + " no longer spills over.",
+    dry: id => de() ? name(id) + " ist wieder trocken." : name(id) + " is dry again."
+  };
+  const name = id => lakes[byId[id]].name[de() ? "de" : "en"];
+  function status(i) {
+    const l = lakes[i], h = model.level(state, l.id), gap = l.rim - h;
+    if (state.spill[i] > 0 || gap < .05) return [de() ? "läuft über" : "spills over", true];
+    if (state.vol[i] < l.volRim * .0015) return [de() ? "trocken" : "dry", false];
+    const m = nf(Math.max(1, Math.round(gap)));
+    return [de() ? "noch " + m + " m" : m + " m to go", false];
+  }
+  function percent() { const p = Math.round((rain - 1) * 100); return p === 0 ? [de() ? "wie heute" : "as today", ""] : ["+" + p + (de() ? " %" : "%"), de() ? " gegenüber heute" : " compared with today"]; }
+
+  // ---- labels ---------------------------------------------------------------------------------------------------------
+  const tags = {}; lakes.forEach(l => { const d = document.createElement("div"); d.innerHTML = "<b></b><span></span>"; box.append(d); tags[l.id] = d; });
+  const rims = {}; lakes.forEach(l => { const d = document.createElement("div"); d.className = "note rim"; box.append(d); rims[l.id] = d; });
+  const extra = {}; ["high", "nile", "omo"].forEach(k => { const d = document.createElement("div"); d.className = "note " + k; box.append(d); extra[k] = d; });
+  function place() {
+    const L = scene.layout(); box.style.setProperty("--k", narrow ? Math.max(.7, Math.min(1.02, L.k * 1.08, stage.clientWidth / 487)) : Math.max(.86, Math.min(1.08, L.k)));
+    lakes.forEach(l => { const p = L.labels[l.id], d = tags[l.id]; d.className = "lab " + (p.align === "top" ? "framed" + (L.cards[l.id].w < 176 ? " stack" : "") : p.align); d.style.left = p.x + "px"; d.style.top = p.y + "px"; d.firstChild.textContent = name(l.id); });
+    extra.high.innerHTML = de() ? "Äthiopisches<br>Hochland" : "Ethiopian<br>Highlands";
+    lakes.forEach(l => { const p = L.rims[l.id], d = rims[l.id]; d.style.left = p.x + "px"; d.style.top = p.y + "px"; d.textContent = (narrow ? "" : de() ? "Rand " : "Rim ") + Math.round(l.rim) + " m"; });
+    extra.nile.textContent = narrow ? (de() ? "Nil →" : "Nile →") : de() ? "zum Nil →" : "to the Nile →"; extra.omo.textContent = "Omo";
+    [["high", L.high], ["nile", L.nile]].forEach(([k, p]) => { extra[k].style.left = p.x + "px"; extra[k].style.top = p.y + "px"; });
+  }
+  const table = $("#numbers"), cells = {};
+  function buildTable() {
+    const h = de() ? ["See", "Stand (m)", "Rand (m)", "Fläche (km²)", "Überlauf (km³/Jahr)", "Einzugsgebiet (km²)", "Regen heute (mm/Jahr)", "Seeverdunstung (mm/Jahr)", "Zusätzliche Verdunstung auf dem Land ab +20 % Regen (mm/Jahr)"] : ["Lake", "Level (m)", "Rim (m)", "Area (km²)", "Overflow (km³/yr)", "Catchment (km²)", "Rain today (mm/yr)", "Lake evaporation (mm/yr)", "Extra evaporation on land from +20% rain (mm/yr)"];
+    table.innerHTML = "<thead><tr>" + h.map(x => "<th scope=col>" + x + "</th>").join("") + "</tr></thead><tbody>" + lakes.map(l => "<tr><th scope=row>" + name(l.id) + "</th><td data-c=h></td><td>" + nf(l.rim) + "</td><td data-c=a></td><td data-c=q></td><td>" + nf(Math.round(l.catchment / 10) * 10) + "</td><td>" + nf(l.rainLand) + "</td><td>" + nf(l.evap) + "</td><td>" + (l.extra ? nf(l.extra) : "–") + "</td></tr>").join("") + "</tbody>";
+    lakes.forEach((l, i) => { const r = table.tBodies[0].rows[i]; cells[l.id] = { h: r.querySelector("[data-c=h]"), a: r.querySelector("[data-c=a]"), q: r.querySelector("[data-c=q]") }; });
+  }
+  const put = (el, t) => { if (el.textContent !== t) el.textContent = t; };
+  function write() {
+    lakes.forEach((l, i) => {
+      const [t, on] = status(i), d = tags[l.id]; put(d.lastChild, t); d.classList.toggle("spills", on);
+      const c = cells[l.id], wetBed = state.vol[i] >= l.volRim * .0015; put(c.h, wetBed ? nf(model.level(state, l.id)) : "–"); put(c.a, wetBed ? nf(RiftModel.interp(state.vol[i], l.vol, l.area)) : "0"); put(c.q, nf(state.spill[i], 1));
+    });
+    const L = scene.layout(); lakes.forEach(l => { rims[l.id].style.opacity = L.gap && L.gap[l.id] > L.rims[l.id].need && L.rims[l.id].room > rims[l.id].offsetWidth ? 1 : 0; });
+    extra.nile.classList.toggle("on", state.spill[byId.turkana] > 0);
+    const o = scene.layout().omo; if (o) { extra.omo.classList.toggle("above", !!o.above); extra.omo.style.left = o.x + "px"; extra.omo.style.top = o.y + "px"; }
+    const pc = percent(); put(out.firstChild, pc[0]); put(out.lastChild, pc[1]); slider.setAttribute("aria-valuetext", pc.join(""));
+    if (document.activeElement !== slider || playing) slider.value = Math.round((rain - 1) * 100);
+  }
+
+  // ---- the running comment --------------------------------------------------------------------------------------------
+  const inHumidPeriod = () => rain > 1.195 && rain < 1.305;      // the study: 20 to 30 % more rain than today
+  const fresh = () => lakes.map(() => ({ spill: false, lake: false }));
+  let was = fresh(), humid = false, queue = [], current = ["today"], held = 9;
+  function watch(dt) {
+    lakes.forEach((l, i) => {
+      const spill = state.spill[i] > .02, w = was[i];
+      if (spill && !w.spill) queue.push([l.id]); else if (!spill && w.spill) queue.push(["stop", l.id]);
+      if (!l.today && model.level(state, l.id) > l.h[0] + 5) w.lake = true; else if (w.lake && state.vol[i] < l.volRim * .0015) { queue.push(["dry", l.id]); w.lake = false; }
+      w.spill = spill;
+    });
+    if (inHumidPeriod() && !humid) queue.push(["humid"]);
+    if (humid && !inHumidPeriod()) { queue = queue.filter(q => q[0] !== "humid"); if (current[0] === "humid" && rain > 1.3) queue.unshift(["more"]); }
+    humid = inHumidPeriod();
+    held += dt; if (queue.length > 3) queue = queue.slice(-3);
+    if (queue.length && held > 1.7) { current = queue.shift(); held = 0; tell(); }
+  }
+  const tell = () => put(story, T[current[0]](current[1])), say = id => { queue = []; current = [id]; held = 0; tell(); };
+
+  // ---- the programme behind the play button: a wet spell, seconds -> rain ----------------------------------------------
+  // The short first step lets the upper lakes fill first, so that the staircase spills from top to bottom.
+  const PLAN = [[0, 1], [1.2, 1], [3, 1.08], [7, 1.08], [9, 1.3], [23, 1.3], [33, 1], [54, 1]];
+  function programme(t) { let i = 0; while (i < PLAN.length - 2 && PLAN[i + 1][0] < t) i++; const [a, u] = PLAN[i], [b, v] = PLAN[i + 1], f = Math.min(1, Math.max(0, (t - a) / (b - a))); return u + (v - u) * (3 * f * f - 2 * f * f * f) * .35 + (v - u) * f * .65; }
+  const LENGTH = PLAN[PLAN.length - 1][0], CUES = [[PLAN[1][0], "more"], [PLAN[5][0], "less"], [LENGTH, "today"]];
+  function setPlaying(on) { playing = on; play.classList.toggle("on", on); story.setAttribute("aria-live", on ? "off" : "polite"); words(); }
+  function words() {
+    play.setAttribute("aria-label", playing ? (de() ? "Anhalten" : "Pause") : (de() ? "Regenphase abspielen" : "Play a wet phase"));
+    reset.setAttribute("aria-label", de() ? "Zurück auf heute" : "Back to today"); reset.title = reset.getAttribute("aria-label");
+    $("#scene").setAttribute("aria-label", de() ? "Längsschnitt mit fünf Seebecken. Die Wasserstände folgen dem eingestellten Regen; die Werte stehen in der Tabelle unten." : "Long section with five lake basins. The water levels follow the rain you set; the values are in the table below.");
+    document.title = (de() ? "Fill and Spill: die Seentreppe im Rift" : "Fill and spill: the rift's lake staircase") + owner;
+  }
+
+  // ---- size, clock ----------------------------------------------------------------------------------------------------
+  let size = [0, 0], sharp = 2, slow = 0, inView = true;
+  function resize() {
+    const full = root.clientWidth, above = show.getBoundingClientRect().top + scrollY; narrow = full < 900; show.classList.toggle("narrow", narrow); show.classList.toggle("wide", !narrow);
+    size = [full, innerHeight]; const w = stage.clientWidth, h = Math.round(narrow ? Math.min(w * 1.52, Math.max(540, innerHeight - $("#panel").offsetHeight)) : Math.max(460, Math.min(w * .56, innerHeight - above + 15)));
+    stage.style.height = h + "px"; scene.resize(w, h, Math.min(sharp, devicePixelRatio || 1), narrow); place(); write(); if (!last) return; paint(0);
+  }
+  function advance(years) { const n = Math.ceil(years / .25); for (let i = 0; i < n; i++) model.step(state, rain, years / n); }
+  function paint(dt) {
+    const level = {}, spill = {}, inflow = {}; lakes.forEach((l, i) => { level[l.id] = model.level(state, l.id); spill[l.id] = state.spill[i]; inflow[l.id] = state["in"][i]; });
+    scene.draw({ rain, level, spill, inflow, time: seconds, dt, dark: dark.matches, still: calm.matches });
+  }
+  let sinceText = 0;
+  function frame(now) {
+    const real = last ? (now - last) / 1000 : 0, dt = Math.min(.05, real); last = now; requestAnimationFrame(frame); if (frozen || document.hidden) return;
+    slow = real > .045 && real < .5 ? slow + 1 : Math.max(0, slow - 1); if (slow > 45 && sharp > 1) { sharp = sharp > 1.5 ? 1.5 : 1; slow = 0; resize(); }      // weak computers get a coarser picture; 33 ms is only a power saving mode
+    tick(dt, inView);
+  }
+  function tick(dt, seen) {
+    seconds += dt;
+    if (playing) { CUES.forEach(([at, id]) => { if (clock < at && clock + dt >= at) queue.push([id]); }); clock = (clock + dt) % LENGTH; rain = programme(clock); }
+    advance(dt * YEARS_PER_SECOND); watch(dt); if (seen) paint(dt); sinceText += dt; if (sinceText > .12) { sinceText = 0; write(); }
+  }
+
+  slider.addEventListener("input", () => { if (playing) setPlaying(false); let p = +slider.value; if (Math.abs(p) <= 1 && !slider.matches(":focus-visible")) slider.value = p = 0; const before = rain; rain = 1 + p / 100; if (rain > 1 && current[0] === "today") say("more"); else if (rain === 1 && before > 1) say("less"); write(); });
+  play.addEventListener("click", () => setPlaying(!playing));
+  reset.addEventListener("click", () => { state = model.today(); rain = 1; clock = 0; setPlaying(false); was = fresh(); humid = false; queue = []; current = ["today"]; held = 9; tell(); write(); });
+  function language(l) { root.lang = l; body.classList.toggle("lang-de", l === "de"); body.classList.toggle("lang-en", l !== "de"); document.querySelectorAll(".langsw button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === l))); try { localStorage.setItem("lang", l); } catch (e) { /* private mode */ } buildTable(); resize(); words(); tell(); }
+  document.querySelectorAll(".langsw button").forEach(b => b.addEventListener("click", () => language(b.dataset.lang)));
+
+  let lang = "en"; try { lang = localStorage.getItem("lang") || (/^de/.test(navigator.language) ? "de" : "en"); } catch (e) { /* private mode */ }
+  buildTable(); model.step(state, 1, 1e-6); resize(); language(lang);
+  let timer = 0; addEventListener("resize", () => { if (narrow && root.clientWidth === size[0] && Math.abs(innerHeight - size[1]) < 130) return; clearTimeout(timer); timer = setTimeout(resize, 60); });      // the address bar of a phone comes and goes
+  if (window.IntersectionObserver) new IntersectionObserver(e => { inView = e[e.length - 1].isIntersecting; }).observe(stage);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(resize);
+  requestAnimationFrame(frame); if (!calm.matches) setPlaying(true);
+
+  // for checks: jump to a state, or hold the picture
+  window.Rift = { model, scene, get state() { return state; }, get rain() { return rain; }, get playing() { return playing; },
+    show(percentMore, years, l) { if (l) language(l); setPlaying(false); rain = 1 + percentMore / 100; advance(Math.max(years, 1e-6)); write(); }, play: setPlaying, freeze(v) { frozen = v; },
+    run(sec, each) { for (let i = 0, n = Math.round(sec * 20); i < n; i++) { tick(.05, !each || each.paint); if (each) each(clock, rain, state, story.textContent); } write(); } };
+})();
+</script>
+</body>
+</html>
