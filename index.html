@@ -289,23 +289,67 @@ figcaption,.caption{font-size:var(--fs-micro);line-height:1.5;color:var(--ink-3)
 .steps li.done{color:var(--ink)}
 .steps li.done::before{border-color:var(--sun);background:var(--sun);border-radius:50%}
 
-/* GeoCrimps: reels + crimps */
-.reels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start;max-width:calc((100% - 54px) * .75 + 36px)}  /* reel columns = crimp columns */
-.reel,.crimp{appearance:none;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;color:inherit;display:block;width:100%;border-radius:var(--r)}
-.reel-media{position:relative;display:block;aspect-ratio:9/16;border-radius:var(--r-lg);overflow:hidden;background:var(--soft)}
-.reel-media img,.crimp-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.reel:hover .reel-media img,.crimp:hover .crimp-media img{transform:scale(1.025)}
+/* GeoCrimps: crimps */
+.crimp{appearance:none;background:none;border:0;padding:0;margin:0;text-align:left;cursor:pointer;color:inherit;display:block;width:100%;border-radius:var(--r)}
+.crimp-media img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.crimp:hover .crimp-media img{transform:scale(1.025)}
 .play{position:absolute;right:10px;bottom:10px;width:34px;height:34px;border-radius:50%;background:rgb(251 244 239 / .92);
   display:grid;place-items:center;box-shadow:0 2px 10px rgb(20 14 10 / .25)}
 .play::after{content:"";margin-left:3px;border-style:solid;border-width:6.5px 0 6.5px 10px;border-color:transparent transparent transparent #2e241e}
-.reel-cap,.crimp-cap{display:block;margin-top:10px;font-size:var(--fs-small);line-height:1.4;font-weight:500;letter-spacing:-.008em}
-.reel-cap small,.crimp-cap small{display:block;margin-top:3px;font-size:var(--fs-micro);font-weight:400;color:var(--ink-3)}
+.crimp-cap{display:block;margin-top:10px;font-size:var(--fs-small);line-height:1.4;font-weight:500;letter-spacing:-.008em}
+.crimp-cap small{display:block;margin-top:3px;font-size:var(--fs-micro);font-weight:400;color:var(--ink-3)}
 .crimps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px;align-items:start}
 .crimp-media{display:block;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--soft)}
 @media (max-width:720px){.crimps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:720px){.reels{max-width:none}}
-@media (max-width:520px){.reels{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:46%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;margin-right:calc(-1 * var(--pad));padding-right:var(--pad);scrollbar-width:none}.reels::-webkit-scrollbar{display:none}.reel{scroll-snap-align:start}}
 .empty{font-size:var(--fs-small);color:var(--ink-3);font-style:italic}
+
+/* ---------- GeoCrimps, season 3 "Hand Sample" ---------- */
+.gc3-bild{--bh:236px;--luft:46px;position:relative;height:calc(var(--luft) + var(--bh)*.9);margin:26px 0 0;overflow:hidden}
+.gc3-fels{position:absolute;left:0;right:0;top:var(--luft);height:var(--bh);pointer-events:none;background:url("/assets/geocrimps/absatz.webp") center top/auto 100% repeat-x;mix-blend-mode:multiply;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(#000 62%,transparent 89%);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent 0,#000 8%,#000 92%,transparent 100%),linear-gradient(#000 62%,transparent 89%);mask-composite:intersect}
+.gc3-vier{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:24px}
+.gc3-platz{height:calc(var(--luft) + var(--bh)*.372);display:flex;align-items:flex-end}
+.gc3-figur{position:relative;flex:none;display:block}
+.gc3-figur img{display:block;width:100%;height:auto;-webkit-user-drag:none;user-select:none}
+.gc3-figur .gc3-pup{position:absolute;transform:translate(calc(-50% + var(--px,0px)),calc(-50% + var(--py,0px)))}
+.gc3-figur .gc3-lid,.gc3-figur .gc3-zu{position:absolute;inset:0}
+.gc3-figur .gc3-zu{opacity:0}
+.gc3-figur.zu .gc3-zu{opacity:1}
+.gc3-namen{margin-top:2px}
+.gc3-namen p{font-size:var(--fs-small);line-height:1.5;margin:0;color:var(--ink-2)}
+.gc3-namen b{display:block;font-weight:500;color:var(--ink)}
+.gc3-namen b span.w{font-weight:400;color:var(--ink-3)}
+.gc3-wer .mitbild{align-items:start}
+.gc3-kopfbild{width:72px;height:72px;object-fit:cover;border-radius:var(--r);background:var(--soft);float:right;margin:2px 0 4px 20px}
+.gc3-kapitel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:20px}
+.gc3-kap{min-width:0}
+.gc3-kap-bild{aspect-ratio:512/780;background:url("/assets/geocrimps/wand5.webp") 0 0/500% auto no-repeat;mix-blend-mode:multiply;-webkit-mask-image:linear-gradient(#000 84%,transparent);mask-image:linear-gradient(#000 84%,transparent)}
+.gc3-kap:nth-child(2) .gc3-kap-bild{background-position-x:25%}.gc3-kap:nth-child(3) .gc3-kap-bild{background-position-x:50%}
+.gc3-kap:nth-child(4) .gc3-kap-bild{background-position-x:75%}.gc3-kap:nth-child(5) .gc3-kap-bild{background-position-x:100%}
+.gc3-kap h4{font-size:var(--fs-small);line-height:1.45;font-weight:500;margin:10px 14px 8px 0;color:var(--ink)}
+.gc3-liste{list-style:none;margin:0;padding:0 14px 0 0}
+.gc3-liste li{display:grid;grid-template-columns:1.7em minmax(0,1fr);padding:0 0 8px;font-size:var(--fs-micro);line-height:1.45;color:var(--ink-2)}
+.gc3-liste .num{color:var(--ink-3)}
+.gc3-schritte{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:18px 0 0}
+.gc3-schritte img{width:100%;height:auto;mix-blend-mode:multiply}
+/* dark theme: cut-outs instead of blending */
+@media (prefers-color-scheme:dark){
+  .gc3-fels{background-image:url("/assets/geocrimps/absatz-nacht.webp");mix-blend-mode:normal}
+  .gc3-kap-bild{background-image:url("/assets/geocrimps/wand5-nacht.webp");mix-blend-mode:normal}
+  .gc3-schritte img{mix-blend-mode:normal}
+}
+@media (max-width:640px){
+  .gc3-bild{--bh:172px;--luft:30px}
+  .gc3-vier{column-gap:10px}
+  .gc3-namen{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+  .gc3-kapitel{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}
+  .gc3-kap-bild{aspect-ratio:512/520}
+  .gc3-kap:last-child{grid-column:1/-1;display:grid;grid-template:auto 1fr/repeat(2,minmax(0,1fr))}
+  .gc3-kap:last-child .gc3-kap-bild{grid-row:1/3}
+  .gc3-kap:last-child h4,.gc3-kap:last-child .gc3-liste{padding-left:2px;margin-right:0}
+  .gc3-schritte{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 4px}
+}
 
 /* lightbox */
 .lb{border:0;padding:0;background:transparent;max-width:min(92vw,560px);max-height:92vh;overflow:visible;color:#efe8df}
@@ -541,7 +585,7 @@ figcaption,.caption{font-size:var(--fs-micro);line-height:1.5;color:var(--ink-3)
               <span class="ix-d"><span class="en">Research tools and AI experiments, from a literature map around IODP³ Expedition 506S to climate data turned into music.</span><span class="de">Forschungswerkzeuge und KI-Experimente, von einer Literaturkarte zu IODP³-Expedition 506S bis zu Klimadaten als Musik.</span></span></a></li>
             <li><a href="#klettergeologie"><span class="ix-k">ClimbingEarth &amp; GeoCrimps</span>
               <span class="ix-t"><span><span class="en">Climbing geology</span><span class="de">Klettergeologie</span></span><span class="arr" aria-hidden="true">→</span></span>
-              <span class="ix-d"><span class="en">Why does a rock feel and climb the way it does? A long-read series in Boulder Magazine, plus short reels.</span><span class="de">Warum fühlt sich ein Fels so an — und warum klettert er sich so? Eine Artikelreihe im Boulder Magazine und kurze Reels.</span></span></a></li>
+              <span class="ix-d"><span class="en">Why does a rock feel and climb the way it does? A long-read series in Boulder Magazine, plus short films.</span><span class="de">Warum fühlt sich ein Fels so an — und warum klettert er sich so? Eine Artikelreihe im Boulder Magazine und kurze Filme.</span></span></a></li>
           </ul>
         </div>
       </section>
@@ -1033,12 +1077,8 @@ figcaption,.caption{font-size:var(--fs-micro);line-height:1.5;color:var(--ink-3)
   <section class="panel" id="klettergeologie" aria-labelledby="t-klettergeologie">
     <div class="sky"><div class="wrap">
       <h1 class="title" id="t-klettergeologie"><span class="en">Climbing geology</span><span class="de">Klettergeologie</span></h1>
-      <p class="lead en">Why does a rock feel and climb the way it does? Two formats on the same
-         question: <strong>ClimbingEarth</strong>, a long-read series in Boulder Magazine,
-         and <strong>GeoCrimps</strong>, short reels and illustrated posts.</p>
-      <p class="lead de">Warum fühlt sich ein Fels so an — und warum klettert er sich so? Zwei Formate
-         zur selben Frage: <strong>ClimbingEarth</strong>, eine Artikelreihe im Boulder Magazine,
-         und <strong>GeoCrimps</strong>, kurze Reels und illustrierte Posts.</p>
+      <p class="en lead">Why does a rock feel and climb the way it does? Two formats on the same question: <strong>ClimbingEarth</strong>, a long-read series in Boulder Magazine, and <strong>GeoCrimps</strong>, short animated films.</p>
+<p class="de lead">Warum fühlt sich ein Fels so an — und warum klettert er sich so? Zwei Formate zur selben Frage: <strong>ClimbingEarth</strong>, eine Artikelreihe im Boulder Magazine, und <strong>GeoCrimps</strong>, kurze animierte Filme.</p>
     </div></div>
     <div class="water"><div class="wrap">
 
@@ -1093,32 +1133,37 @@ figcaption,.caption{font-size:var(--fs-micro);line-height:1.5;color:var(--ink-3)
         </div>
       </section>
 
-      <section class="row" id="geocrimps" aria-labelledby="r-gc">
-        <div class="rubric-col">
-          <h2 class="rubric" id="r-gc">GeoCrimps</h2>
-          <p class="rubric-note"><span class="en">New reels on Tuesdays and Fridays</span><span class="de">Neue Reels dienstags und freitags</span></p>
-        </div>
-        <div class="body">
-          <p class="muted en">Started in July 2026 as daily illustrated posts, and continuing since October as
-             animated reels: one rock, one hold, one piece of Earth history at a time. Small holds, big Earth.</p>
-          <p class="muted de">Im Juli 2026 als tägliche illustrierte Posts gestartet, seit Oktober als animierte
-             Reels: ein Gestein, ein Griff, ein Stück Erdgeschichte nach dem anderen. Kleine Griffe, große Erde.</p>
-
-          <h3 class="sub"><span class="en">Featured reels</span><span class="de">Ausgewählte Reels</span></h3>
-          <div class="reels" id="gc-best"></div>
-
-          <h3 class="sub"><span class="en">Latest reels</span><span class="de">Neueste Reels</span></h3>
-          <div class="reels" id="gc-latest"><p class="empty"><span class="en">Loading reels…</span><span class="de">Reels werden geladen…</span></p></div>
-
-          <h3 class="sub"><span class="en">From the crimp archive</span><span class="de">Aus dem Crimp-Archiv</span><span>#001–#050</span></h3>
-          <div class="crimps" id="gc-crimps"></div>
-
-          <div class="actions">
-            <a class="go" href="https://www.instagram.com/geocrimps/" target="_blank" rel="noopener">Instagram @geocrimps<span class="arr" aria-hidden="true">↗</span></a>
-            <a class="go" href="https://bsky.app/profile/geocrimps.bsky.social" target="_blank" rel="noopener">Bluesky @geocrimps<span class="arr" aria-hidden="true">↗</span></a>
-          </div>
-        </div>
-      </section>
+<section class="row" id="geocrimps" aria-labelledby="r-gc">
+<div class="rubric-col"><h2 class="rubric" id="r-gc">GeoCrimps</h2><p class="rubric-note"><span class="en">Season 3, Tuesdays and Fridays from 12 January 2027</span><span class="de">Staffel 3, dienstags und freitags ab dem 12. Januar 2027</span></p></div>
+<div class="body">
+<p class="en muted">Short films on the geology of climbing, about a minute each. Every episode follows a single question on the rock: how the columns at Devils Tower formed, how to tell that a wall is upside down, whether chalk helps at all. Season 3 is called <em>Hand Sample</em>, after the piece of rock that fits in one hand.</p>
+<p class="de muted">Kurze Filme zur Geologie des Kletterns, auf Englisch und jeweils etwa eine Minute lang. Jede Folge geht einer einzelnen Frage am Fels nach: wie die Säulen am Devils Tower entstanden sind, woran man erkennt, dass eine Wand auf dem Kopf steht, ob Chalk überhaupt hilft. Staffel 3 heißt <em>Hand Sample</em>, nach dem Handstück, das in eine Hand passt.</p>
+<p class="en muted">Four rocks lead through the season, each standing for one process: granite for heat, sandstone for water, limestone for life, gneiss for pressure. From episode to episode they argue their case — and hardly any rock has just one maker.</p>
+<p class="de muted">Durch die Staffel führen vier Gesteine, die für vier Prozesse stehen: Granit für Hitze, Sandstein für Wasser, Kalk für Leben, Gneis für Druck. Von Folge zu Folge vertreten sie ihre Sicht — und kaum ein Fels hat nur eine Ursache.</p>
+<div class="gc3-bild">
+<div class="gc3-fels" aria-hidden="true"></div>
+<div class="gc3-vier"><div class="gc3-platz"><span class="gc3-figur" style="width:74%;margin-bottom:-3.72%"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/granite-nacht.webp"><img src="/assets/geocrimps/granite.webp" width="540" height="373" alt="Granite" loading="lazy" decoding="async"></picture><img class="gc3-pup" src="/assets/geocrimps/granite-pupille0.webp" width="67" height="67" alt="" style="left:32.04%;top:38.67%;width:12.59%" data-dx="0.0366" data-dy="0.0529"><img class="gc3-pup" src="/assets/geocrimps/granite-pupille1.webp" width="73" height="73" alt="" style="left:55.37%;top:36.42%;width:13.70%" data-dx="0.0404" data-dy="0.0586"><picture class="gc3-lid"><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/granite-lid-nacht.webp"><img src="/assets/geocrimps/granite-lid.webp" width="540" height="373" alt="" loading="lazy" decoding="async"></picture><picture class="gc3-zu"><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/granite-zu-nacht.webp"><img src="/assets/geocrimps/granite-zu.webp" width="540" height="373" alt="" loading="lazy" decoding="async"></picture></span></div><div class="gc3-platz"><span class="gc3-figur" style="width:71%;margin-bottom:-3.81%"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/sandstone-nacht.webp"><img src="/assets/geocrimps/sandstone.webp" width="518" height="420" alt="Sandstone" loading="lazy" decoding="async"></picture><img class="gc3-pup" src="/assets/geocrimps/sandstone-pupille0.webp" width="52" height="52" alt="" style="left:31.12%;top:34.39%;width:10.04%" data-dx="0.0401" data-dy="0.0534"><img class="gc3-pup" src="/assets/geocrimps/sandstone-pupille1.webp" width="55" height="55" alt="" style="left:53.42%;top:33.39%;width:10.81%" data-dx="0.042" data-dy="0.0557"><picture class="gc3-zu"><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/sandstone-zu-nacht.webp"><img src="/assets/geocrimps/sandstone-zu.webp" width="518" height="420" alt="" loading="lazy" decoding="async"></picture></span></div><div class="gc3-platz"><span class="gc3-figur" style="width:68%;margin-bottom:-3.47%"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/limestone-nacht.webp"><img src="/assets/geocrimps/limestone.webp" width="502" height="533" alt="Limestone" loading="lazy" decoding="async"></picture><img class="gc3-pup" src="/assets/geocrimps/limestone-pupille0.webp" width="59" height="59" alt="" style="left:24.78%;top:35.69%;width:11.95%" data-dx="0.0343" data-dy="0.0323"><img class="gc3-pup" src="/assets/geocrimps/limestone-pupille1.webp" width="64" height="64" alt="" style="left:47.37%;top:34.12%;width:12.75%" data-dx="0.0376" data-dy="0.0355"><picture class="gc3-zu"><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/limestone-zu-nacht.webp"><img src="/assets/geocrimps/limestone-zu.webp" width="502" height="533" alt="" loading="lazy" decoding="async"></picture></span></div><div class="gc3-platz"><span class="gc3-figur" style="width:79%;margin-bottom:-3.63%"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/gneiss-nacht.webp"><img src="/assets/geocrimps/gneiss.webp" width="578" height="328" alt="Gneiss" loading="lazy" decoding="async"></picture><img class="gc3-pup" src="/assets/geocrimps/gneiss-pupille0.webp" width="66" height="66" alt="" style="left:36.16%;top:45.80%;width:11.42%" data-dx="0.0536" data-dy="0.0254"><img class="gc3-pup" src="/assets/geocrimps/gneiss-pupille1.webp" width="69" height="69" alt="" style="left:60.14%;top:40.68%;width:12.11%" data-dx="0.0574" data-dy="0.0269"><picture class="gc3-lid"><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/gneiss-lid-nacht.webp"><img src="/assets/geocrimps/gneiss-lid.webp" width="578" height="328" alt="" loading="lazy" decoding="async"></picture><picture class="gc3-zu"><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/gneiss-zu-nacht.webp"><img src="/assets/geocrimps/gneiss-zu.webp" width="578" height="328" alt="" loading="lazy" decoding="async"></picture></span></div></div>
+</div>
+<div class="gc3-vier gc3-namen"><p><b><span class="en">Granite</span><span class="de">Granit</span>, <span class="w"><span class="en">heat</span><span class="de">Hitze</span></span></b><span class="en">Solidified from melt, with crystals that grew as it cooled slowly.</span><span class="de">Aus Schmelze erstarrt, die Kristalle wuchsen beim langsamen Abkühlen.</span></p><p><b><span class="en">Sandstone</span><span class="de">Sandstein</span>, <span class="w"><span class="en">water</span><span class="de">Wasser</span></span></b><span class="en">Grains sorted and laid down by water and wind.</span><span class="de">Körner, von Wasser und Wind sortiert und abgelagert.</span></p><p><b><span class="en">Limestone</span><span class="de">Kalk</span>, <span class="w"><span class="en">life</span><span class="de">Leben</span></span></b><span class="en">Shells, skeletons and reefs of former seas.</span><span class="de">Schalen, Skelette und Riffe früherer Meere.</span></p><p><b><span class="en">Gneiss</span><span class="de">Gneis</span>, <span class="w"><span class="en">pressure</span><span class="de">Druck</span></span></b><span class="en">Transformed deep inside a mountain belt.</span><span class="de">In der Tiefe eines Gebirges umgewandelt.</span></p></div>
+<p class="en caption">The eyes have real counterparts: feldspar crystals in granite, reduction spots in sandstone, stem plates of sea lilies in limestone, and the feldspars of augen gneiss.</p>
+<p class="de caption">Die Augen haben echte Vorbilder: Feldspäte im Granit, Bleichhöfe im Sandstein, Stielglieder von Seelilien im Kalk und die Feldspäte im Augengneis.</p>
+<h3 class="sub"><span class="en">Format and narration</span><span class="de">Format und Sprecher</span></h3>
+<dl class="modes gc3-wer"><div><dt>Format</dt><dd><span class="en">Vertical video with subtitles, two episodes a week. On Tuesdays the four rocks debate a question, on Fridays I tell the story of a place.</span><span class="de">Hochformat mit Untertiteln, zwei Folgen pro Woche. Dienstags diskutieren die vier Gesteine eine Streitfrage, freitags erzähle ich die Geschichte eines Ortes.</span></dd></div><div><dt><span class="en">Narrator</span><span class="de">Sprecher</span></dt><dd><img class="gc3-kopfbild" src="/assets/portrait.jpg" width="72" height="72" loading="lazy" alt="Markus L. Fischer"><span class="en">I record every episode myself. The rocks answer in speech bubbles.</span><span class="de">Ich spreche alle Folgen selbst ein. Die Gesteine antworten in Sprechblasen.</span></dd></div><div><dt><span class="en">Sources</span><span class="de">Quellen</span></dt><dd><span class="en">The content rests on published research. Where researchers disagree, the episode says so. Wherever possible, a photo of the real rock stands next to the painted one.</span><span class="de">Grundlage sind veröffentlichte Arbeiten. Wo sich die Forschung uneinig ist, sagt die Folge das. Neben dem gemalten Gestein steht, wo möglich, das Foto eines echten.</span></dd></div></dl>
+<h3 class="sub"><span class="en">Topics</span><span class="de">Themen</span><span><span class="en">25 episodes until 6 April 2027</span><span class="de">25 Folgen bis zum 6. April 2027</span></span></h3>
+<p class="en muted">The season follows a rock from its formation to the moment you hold it. The numbers give the order of publication.</p>
+<p class="de muted">Die Staffel folgt dem Gestein von der Entstehung bis zum Griff in der Hand. Die Nummern geben die Reihenfolge der Veröffentlichung an.</p>
+<div class="gc3-kapitel"><div class="gc3-kap"><div class="gc3-kap-bild" aria-hidden="true"></div><h4><span class="en">Formation</span><span class="de">Entstehung</span></h4><ul class="gc3-liste"><li><span class="num">1</span><span><span class="en">Eyes in rock</span><span class="de">Augen im Gestein</span></span></li><li><span class="num">3</span><span><span class="en">Columns at Devils Tower</span><span class="de">Säulen am Devils Tower</span></span></li><li><span class="num">8</span><span><span class="en">Welded ash at Bishop</span><span class="de">Verschweißte Asche in Bishop</span></span></li></ul></div><div class="gc3-kap"><div class="gc3-kap-bild" aria-hidden="true"></div><h4><span class="en">Layers</span><span class="de">Schichten</span></h4><ul class="gc3-liste"><li><span class="num">2</span><span><span class="en">Which way is up in a layer</span><span class="de">Oben und unten in Schichten</span></span></li><li><span class="num">4</span><span><span class="en">Turbidites from Cornwall to the Alps</span><span class="de">Turbidite von Cornwall bis in die Alpen</span></span></li><li><span class="num">6</span><span><span class="en">Where the sand of Zion comes from</span><span class="de">Woher der Sand von Zion stammt</span></span></li><li><span class="num">7</span><span><span class="en">Sponge reefs in the Frankenjura</span><span class="de">Schwammriffe im Frankenjura</span></span></li><li><span class="num">9</span><span><span class="en">Cleavage at Dinorwic</span><span class="de">Schieferung in Dinorwic</span></span></li><li><span class="num">18</span><span><span class="en">A billion missing years at the Grand Canyon</span><span class="de">Eine Milliarde fehlende Jahre am Grand Canyon</span></span></li><li><span class="num">21</span><span><span class="en">Reduction spots, and spots on Mars</span><span class="de">Bleichhöfe und Flecken auf dem Mars</span></span></li></ul></div><div class="gc3-kap"><div class="gc3-kap-bild" aria-hidden="true"></div><h4><span class="en">Fractures</span><span class="de">Brüche</span></h4><ul class="gc3-liste"><li><span class="num">5</span><span><span class="en">Frost cracking</span><span class="de">Frostsprengung</span></span></li><li><span class="num">11</span><span><span class="en">Dykes and joints at Joshua Tree</span><span class="de">Gänge und Klüfte in Joshua Tree</span></span></li><li><span class="num">14</span><span><span class="en">The summit of the Matterhorn</span><span class="de">Der Gipfel des Matterhorns</span></span></li><li><span class="num">15</span><span><span class="en">Sheeting at Half Dome</span><span class="de">Schalen am Half Dome</span></span></li><li><span class="num">16</span><span><span class="en">The Chironico rockslide</span><span class="de">Der Bergsturz von Chironico</span></span></li><li><span class="num">23</span><span><span class="en">The end of the Cretaceous at Gubbio</span><span class="de">Das Ende der Kreidezeit in Gubbio</span></span></li><li><span class="num">24</span><span><span class="en">Crack spacing at Indian Creek</span><span class="de">Rissabstände in Indian Creek</span></span></li></ul></div><div class="gc3-kap"><div class="gc3-kap-bild" aria-hidden="true"></div><h4><span class="en">Erosion</span><span class="de">Abtragung</span></h4><ul class="gc3-liste"><li><span class="num">10</span><span><span class="en">Silica crusts at Fontainebleau</span><span class="de">Silikatkrusten in Fontainebleau</span></span></li><li><span class="num">13</span><span><span class="en">Erratics in Leipzig</span><span class="de">Findlinge in Leipzig</span></span></li><li><span class="num">17</span><span><span class="en">Honeycombs in the Elbe Sandstone</span><span class="de">Waben im Elbsandstein</span></span></li><li><span class="num">19</span><span><span class="en">The gorge at Hell's Gate, Kenya</span><span class="de">Die Schlucht von Hell's Gate, Kenia</span></span></li></ul></div><div class="gc3-kap"><div class="gc3-kap-bild" aria-hidden="true"></div><h4><span class="en">Climbing</span><span class="de">Klettern</span></h4><ul class="gc3-liste"><li><span class="num">12</span><span><span class="en">Chalk and friction</span><span class="de">Chalk und Reibung</span></span></li><li><span class="num">20</span><span><span class="en">Tufas on Kalymnos</span><span class="de">Sinter auf Kalymnos</span></span></li><li><span class="num">22</span><span><span class="en">Wet sandstone</span><span class="de">Nasser Sandstein</span></span></li><li><span class="num">25</span><span><span class="en">Humans as a geological force</span><span class="de">Der Mensch als geologische Kraft</span></span></li></ul></div></div>
+<h3 class="sub"><span class="en">How it is made</span><span class="de">So entsteht es</span><span><span class="en">Vibe coding</span><span class="de">Vibe Coding</span></span></h3>
+<p class="en muted">The animations are made entirely in code, without an image generator, in a back-and-forth with the AI system Claude: I describe what should happen on the paper, Claude writes the Python code, and I check image and content until both are right. The program simulates paper, water and pigment, and it builds each rock by the process that formed it. In granite, crystals grow until they touch; in sandstone, grains settle layer by layer.</p>
+<p class="de muted">Die Animationen entstehen vollständig in Code, ohne Bildgenerator, im Wechselspiel mit dem KI-System Claude: Ich beschreibe, was auf dem Papier passieren soll, Claude schreibt den Python-Code, und ich prüfe Bild und Inhalt, bis beides stimmt. Das Programm simuliert Papier, Wasser und Pigment und baut jedes Gestein nach dem Prozess auf, der es gebildet hat. Im Granit wachsen Kristalle, bis sie sich berühren, im Sandstein lagern sich Körner Lage für Lage ab.</p>
+<div class="gc3-schritte"><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/schritt-1-nacht.webp"><img src="/assets/geocrimps/schritt-1.webp" width="600" height="470" alt="" loading="lazy" decoding="async"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/schritt-2-nacht.webp"><img src="/assets/geocrimps/schritt-2.webp" width="600" height="470" alt="" loading="lazy" decoding="async"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/schritt-3-nacht.webp"><img src="/assets/geocrimps/schritt-3.webp" width="600" height="470" alt="" loading="lazy" decoding="async"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/schritt-4-nacht.webp"><img src="/assets/geocrimps/schritt-4.webp" width="600" height="470" alt="" loading="lazy" decoding="async"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/schritt-5-nacht.webp"><img src="/assets/geocrimps/schritt-5.webp" width="600" height="470" alt="" loading="lazy" decoding="async"></picture><picture><source media="(prefers-color-scheme: dark)" srcset="/assets/geocrimps/schritt-6-nacht.webp"><img src="/assets/geocrimps/schritt-6.webp" width="600" height="470" alt="" loading="lazy" decoding="async"></picture></div>
+<p class="en caption">Granite in six steps: shadow, wash, crystals, light, outline, eyes.</p>
+<p class="de caption">Granit in sechs Schritten: Schatten, Lasur, Kristalle, Licht, Kontur, Augen.</p>
+<div class="actions"><a class="go" href="https://www.instagram.com/geocrimps/" target="_blank" rel="noopener">Instagram @geocrimps<span class="arr" aria-hidden="true">↗</span></a><a class="go" href="https://bsky.app/profile/geocrimps.bsky.social" target="_blank" rel="noopener">Bluesky @geocrimps<span class="arr" aria-hidden="true">↗</span></a><span class="muted"><span class="en">Trailer on 8 January, first episode on 12 January 2027</span><span class="de">Trailer am 8. Januar, erste Folge am 12. Januar 2027</span></span></div>
+<h3 class="sub"><span class="en">From the crimp archive</span><span class="de">Aus dem Crimp-Archiv</span><span>#001–#050</span></h3>
+<div class="crimps" id="gc-crimps"></div>
+</div>
+</section>
 
       <dialog class="lb" id="gc-lightbox" aria-label="GeoCrimps">
         <div class="lb-stage"></div>
@@ -1199,7 +1244,7 @@ function show(id){
   panels.forEach(function(p){p.classList.toggle('is-active',p.id===id)});
   $$('[data-tab]').forEach(function(a){if(a.dataset.tab===id)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
   setTitle();
-  if(id==='klettergeologie')KG.build();
+  if(id==='klettergeologie'){KG.build();GC3.start(document.getElementById('klettergeologie'))}
   if(id==='geonews')GN.load();
   if(id==='geoblog')GB.load();
 }
@@ -1268,18 +1313,10 @@ $$('.seg button').forEach(function(b){b.addEventListener('click',function(){
   pubCount();
 })});
 
-/* ---------- GeoCrimps: reels + crimp archive, shown on-site in a lightbox ----------
+/* ---------- GeoCrimps: crimp archive, shown on-site in a lightbox ----------
    Built on first opening of the tab, so visitors who never open it load none of the media. */
 var KG=(function(){
   var BASE='https://mlfischer.github.io/geocrimps-assets/';
-  // Featured reels: chosen from the Instagram insights report of 26 Oct 2026
-  // (v2/kennzahlen/verlauf.csv): r001 = most views and likes, r002 = best watch-through
-  // and lowest skip rate, r005 = fastest start (views per day). Swap ids here to re-curate.
-  var FEATURED=[
-    {id:'r001',slug:'2026-10-12_whodunit-01',fmt:'WHODUNIT #01',en:'Nobody drilled these holes.',de:'Diese Löcher hat niemand gebohrt.'},
-    {id:'r002',slug:'2026-10-13_holdid-01',fmt:'HOLD ID #01',en:'Why does this edge stick out?',de:'Warum steht diese Leiste vor?'},
-    {id:'r005',slug:'2026-10-23_holdid-02',fmt:'HOLD ID #02',en:'Tufa on limestone: how did this hold form?',de:'Sinter am Kalk: Wie ist dieser Griff entstanden?'}
-  ];
   // Crimp archive (V1 "Bedrock", posts #001–#050): editorial selection across rock, climate and Earth history.
   var CRIMPS=[
     ['001','Why Font feels like glass',1],['007','When the Sahara was green',1],
@@ -1287,68 +1324,69 @@ var KG=(function(){
     ['018',"You're climbing a coral reef",4],['025','Devils Tower is a cracked cooling body',4],
     ['035','800,000 years of air',4],['042','The day the ocean rusted',4]
   ].map(function(a){var n=a[0];return {post:n,title:a[1],slides:a[2]===1?[BASE+'v1/'+n+'.png']:[1,2,3,4].map(function(s){return BASE+'v1/'+n+'_'+s+'.png'})}});
-  var fmtName=function(f){return String(f||'').toLowerCase().replace(/^\w/,function(c){return c.toUpperCase()}).replace(/\bid\b/,'ID')};
   var dlg=$('#gc-lightbox'),stage=$('.lb-stage',dlg),num=$('.lb-num',dlg),ttl=$('.lb-title',dlg),prev=$('.lb-prev',dlg),next=$('.lb-next',dlg);
   var cur=null,idx=0,built=false;
-  function both(en,de){return en===de?esc(en):'<span class="en">'+esc(en)+'</span><span class="de">'+esc(de)+'</span>'}
-  function reelCard(r){
-    var b=document.createElement('button');b.type='button';b.className='reel';
-    b.innerHTML='<span class="reel-media"><img loading="lazy" decoding="async" src="'+esc(BASE+'reels/'+r.slug+'.jpg')+'" alt="">'
-      +'<span class="play" aria-hidden="true"></span></span>'
-      +'<span class="reel-cap">'+both(r.en,r.de)+'<small>'+esc(fmtName(r.fmt))+'</small></span>';
-    b.addEventListener('click',function(){open({kind:'reel',item:r})});
-    return b;
-  }
   function crimpCard(c){
     var b=document.createElement('button');b.type='button';b.className='crimp';
     b.innerHTML='<span class="crimp-media"><img loading="lazy" decoding="async" src="'+esc(c.slides[0])+'" alt=""></span>'
       +'<span class="crimp-cap">'+esc(c.title)+'<small>GeoCrimp #'+esc(c.post)+(c.slides.length>1?' · '+c.slides.length+(lang()==='de'?' Folien':' slides'):'')+'</small></span>';
-    b.addEventListener('click',function(){open({kind:'crimp',item:c})});
+    b.addEventListener('click',function(){open(c)});
     return b;
   }
   function render(){
-    if(cur.kind==='reel'){
-      var r=cur.item;
-      stage.innerHTML='<video controls autoplay playsinline preload="metadata" poster="'+esc(BASE+'reels/'+r.slug+'.jpg')+'">'
-        +'<source src="'+esc(BASE+'reels/'+r.slug+'.mp4')+'" type="video/mp4"></video>';
-      num.textContent=fmtName(r.fmt)+' ·';ttl.textContent=lang()==='de'?r.de:r.en;
-      prev.hidden=next.hidden=true;
-    }else{
-      var c=cur.item,n=c.slides.length;
-      stage.innerHTML='<img src="'+esc(c.slides[idx])+'" alt="'+esc(c.title+(n>1?' — '+(idx+1)+'/'+n:''))+'">';
-      num.textContent='GeoCrimp #'+c.post+(n>1?' · '+(idx+1)+'/'+n:'')+' ·';ttl.textContent=c.title;
-      prev.hidden=next.hidden=n<2;prev.disabled=idx===0;next.disabled=idx===n-1;
-    }
+    var c=cur,n=c.slides.length;
+    stage.innerHTML='<img src="'+esc(c.slides[idx])+'" alt="'+esc(c.title+(n>1?' — '+(idx+1)+'/'+n:''))+'">';
+    num.textContent='GeoCrimp #'+c.post+(n>1?' · '+(idx+1)+'/'+n:'')+' ·';ttl.textContent=c.title;
+    prev.hidden=next.hidden=n<2;prev.disabled=idx===0;next.disabled=idx===n-1;
   }
   function open(o){cur=o;idx=0;render();if(typeof dlg.showModal==='function')dlg.showModal();else dlg.setAttribute('open','');}
-  function close(){$$('video',stage).forEach(function(v){v.pause()});stage.innerHTML='';
+  function close(){stage.innerHTML='';
     if(dlg.open&&typeof dlg.close==='function')dlg.close();else dlg.removeAttribute('open');}
-  function step(d){if(!cur||cur.kind!=='crimp')return;var n=cur.item.slides.length;idx=Math.max(0,Math.min(n-1,idx+d));render();}
+  function step(d){if(!cur)return;var n=cur.slides.length;idx=Math.max(0,Math.min(n-1,idx+d));render();}
   $('.lb-close',dlg).addEventListener('click',close);
   prev.addEventListener('click',function(){step(-1)});next.addEventListener('click',function(){step(1)});
   dlg.addEventListener('click',function(e){if(e.target===dlg)close()});
-  dlg.addEventListener('close',function(){$$('video',stage).forEach(function(v){v.pause()});stage.innerHTML='';});
+  dlg.addEventListener('close',function(){stage.innerHTML='';});
   dlg.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1);});
-  function captionTitle(c){ // "FORMAT #01 · First sentence. Rest…" -> "First sentence."
-    var s=String(c||'').split('\n')[0].replace(/^[^·]*·\s*/,'');
-    var m=s.match(/^.*?[?.!](?=\s|$)/);return (m?m[0]:s).trim();
-  }
   function build(){
     if(built)return;built=true;
-    var best=$('#gc-best'),latest=$('#gc-latest'),crimps=$('#gc-crimps');
-    FEATURED.forEach(function(r){best.appendChild(reelCard(r))});
+    var crimps=$('#gc-crimps');
     CRIMPS.forEach(function(c){crimps.appendChild(crimpCard(c))});
-    fetch(BASE+'v2/reels.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(q){
-      var skip={};FEATURED.forEach(function(f){skip[f.id]=1});
-      var items=(q.reels||[]).filter(function(r){return r&&r.status==='published'&&!r.hold&&r.slug&&!skip[r.id]})
-        .sort(function(a,b){return String(b.published_at||'').localeCompare(String(a.published_at||''))}).slice(0,3)
-        .map(function(r){var t=captionTitle(r.caption);return {id:r.id,slug:r.slug,fmt:(r.format||'Reel')+(r.nr?' #'+String(r.nr).padStart(2,'0'):''),en:t,de:t}});
-      latest.innerHTML='';
-      if(!items.length){latest.innerHTML='<p class="empty"><span class="en">New reels appear here automatically.</span><span class="de">Neue Reels erscheinen hier automatisch.</span></p>';return;}
-      items.forEach(function(r){latest.appendChild(reelCard(r))});
-    }).catch(function(){latest.innerHTML='<p class="empty"><span class="en">Could not load the latest reels — see </span><span class="de">Die neuesten Reels konnten nicht geladen werden — siehe </span><a href="https://www.instagram.com/geocrimps/">@geocrimps</a>.</p>';});
   }
   return {build:build};
+})();
+
+/* GeoCrimps, season 3: the painted rocks blink now and then and look at the pointer while it is over the picture. */
+var GC3=(function(){
+  'use strict';
+  function start(root){
+    var bild=root&&root.querySelector('.gc3-bild');if(!bild||bild.getAttribute('data-an'))return;bild.setAttribute('data-an','1');
+    var ruhig=window.matchMedia('(prefers-reduced-motion: reduce)');if(ruhig.matches)return;
+    var nacht=root.closest('.nacht')?true:root.closest('.morgen')?false:window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var fig=Array.prototype.map.call(bild.querySelectorAll('.gc3-figur'),function(el){
+      return {el:el,x:0,y:0,zx:0,zy:0,pup:Array.prototype.map.call(el.querySelectorAll('.gc3-pup'),function(p){return {el:p,dx:+p.getAttribute('data-dx'),dy:+p.getAttribute('data-dy')}})};
+    });
+    var laeuft=false,wach=!nacht;
+    function takt(){
+      var weiter=false;
+      fig.forEach(function(f){
+        f.x+=(f.zx-f.x)*.2;f.y+=(f.zy-f.y)*.2;if(Math.abs(f.zx-f.x)+Math.abs(f.zy-f.y)>.005)weiter=true;else{f.x=f.zx;f.y=f.zy}
+        var b=f.el.offsetWidth,h=f.el.offsetHeight;f.pup.forEach(function(p){p.el.style.setProperty('--px',(f.x*p.dx*b).toFixed(2)+'px');p.el.style.setProperty('--py',(f.y*p.dy*h).toFixed(2)+'px')});
+      });
+      if(weiter)requestAnimationFrame(takt);else laeuft=false;
+    }
+    function los(){if(!laeuft){laeuft=true;requestAnimationFrame(takt)}}
+    function lider(){fig.forEach(function(f){f.el.classList.toggle('zu',!wach)})}
+    bild.addEventListener('pointermove',function(e){
+      fig.forEach(function(f){var r=f.el.getBoundingClientRect(),x=e.clientX-(r.left+r.width*.45),y=e.clientY-(r.top+r.height*.4),d=Math.hypot(x,y)||1,k=Math.min(1,d/70);f.zx=x/d*k;f.zy=y/d*k});los();
+      if(!wach){wach=true;lider()}
+    },{passive:true});
+    bild.addEventListener('pointerleave',function(){fig.forEach(function(f){f.zx=0;f.zy=0});los();if(nacht){wach=false;setTimeout(function(){if(!wach)lider()},900)}});
+    lider();
+    fig.forEach(function(f,i){(function zwinkern(){setTimeout(function(){
+      if(wach&&!document.hidden){f.el.classList.add('zu');setTimeout(function(){if(wach)f.el.classList.remove('zu')},i===3?380:140)}zwinkern()},4200+Math.random()*7000)})()});
+  }
+  return {start:start};
 })();
 
 /* ---------- GeoNews: loads issues.json live, so each new Monday issue appears automatically ---------- */
